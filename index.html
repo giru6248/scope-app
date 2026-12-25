@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>SCOPE · SPORTS DATA ENGINE</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;1,800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
+  <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;1,800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style id="scope-core-style">
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
@@ -194,13 +194,13 @@
         <!-- 1. 오늘경기 (불타오르는 농구공 아이콘) -->
         <button type="button" data-tab="games" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-white transition-colors cursor-pointer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12.3 1.8C13.7 4.2 12.1 5.8 11.4 6.6C10.9 5.5 10.6 4.7 10.8 3.6C8.1 5.4 6.7 8.1 7.1 10.9C5.9 10.1 5.4 8.9 5.5 7.7C3.9 9.5 3.4 11.8 4 14.1" stroke="#F97316" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M15.6 3.5C17.8 5.2 19.3 7.6 19.4 10.2C19.5 11.2 19.2 12.1 18.8 13" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="12" cy="14.5" r="6.8" stroke="currentColor" stroke-width="1.9" fill="rgba(249,115,22,0.14)"/>
-            <path d="M5.4 14.5H18.6" stroke="currentColor" stroke-width="1.35"/>
-            <path d="M12 7.7V21.3" stroke="currentColor" stroke-width="1.35"/>
-            <path d="M7.6 9.6C9.6 11.7 9.6 17.3 7.6 19.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M16.4 9.6C14.4 11.7 14.4 17.3 16.4 19.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M12.3 1.8C13.7 4.2 12.1 5.8 11.4 6.6C10.9 5.5 10.6 4.7 10.8 3.6C8.1 5.4 6.7 8.1 7.1 10.9C5.9 10.1 5.4 8.9 5.5 7.7C3.9 9.5 3.4 11.8 4 14.1" stroke="#F97316" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M15.6 3.5C17.8 5.2 19.3 7.6 19.4 10.2C19.5 11.2 19.2 12.1 18.8 13" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"></path>
+            <circle cx="12" cy="14.5" r="6.8" stroke="currentColor" stroke-width="1.9" fill="rgba(249,115,22,0.14)"></circle>
+            <path d="M5.4 14.5H18.6" stroke="currentColor" stroke-width="1.35"></path>
+            <path d="M12 7.7V21.3" stroke="currentColor" stroke-width="1.35"></path>
+            <path d="M7.6 9.6C9.6 11.7 9.6 17.3 7.6 19.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+            <path d="M16.4 9.6C14.4 11.7 14.4 17.3 16.4 19.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
           </svg>
           <span class="text-[10px] font-bold">오늘경기</span>
         </button>
@@ -209,9 +209,9 @@
         <button type="button" data-tab="teams" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors relative cursor-pointer">
           <span class="absolute top-0.5 right-1 px-1 py-[0.5px] rounded text-[7.5px] font-extrabold bg-[#0a84ff]/15 text-[#60a5fa] border border-[#0a84ff]/35 leading-none">PRM</span>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="15" width="3" height="5" rx="0.8" fill="currentColor" fill-opacity="0.25"/>
-            <rect x="10.5" y="12.5" width="3" height="7.5" rx="0.8" fill="currentColor" fill-opacity="0.25"/>
-            <rect x="17.5" y="9.5" width="3" height="10.5" rx="0.8" fill="currentColor" fill-opacity="0.25"/>
+            <rect x="3.5" y="15" width="3" height="5" rx="0.8" fill="currentColor" fill-opacity="0.25"></rect>
+            <rect x="10.5" y="12.5" width="3" height="7.5" rx="0.8" fill="currentColor" fill-opacity="0.25"></rect>
+            <rect x="17.5" y="9.5" width="3" height="10.5" rx="0.8" fill="currentColor" fill-opacity="0.25"></rect>
             <polyline points="3.5 11.5 9.5 7.5 14 9.5 20.5 4"></polyline>
             <polyline points="17 4 20.5 4 20.5 7.5"></polyline>
           </svg>
@@ -263,7 +263,7 @@
           <div class="w-40 h-[1px] my-1.5" style="background: linear-gradient(90deg, transparent, rgba(212,175,98,0.88), transparent);"></div>
           <div class="ci-wordmark-sub text-[9px] uppercase leading-none text-[#b8a57a]">SPORTS DATA ENGINE</div>
           <p class="text-[13px] text-[#e5e7eb] mt-5 font-semibold leading-relaxed">
-            객관적인 데이터 분석으로<br/>오늘의 기분 좋은 희망을 전합니다
+            객관적인 데이터 분석으로<br>오늘의 기분 좋은 희망을 전합니다
           </p>
         </div>
 
@@ -277,20 +277,20 @@
                 <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
                   <defs>
                     <radialGradient id="bball_grad" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#FB923C"/>
-                      <stop offset="55%" stop-color="#EA580C"/>
-                      <stop offset="100%" stop-color="#7C2D12"/>
+                      <stop offset="0%" stop-color="#FB923C"></stop>
+                      <stop offset="55%" stop-color="#EA580C"></stop>
+                      <stop offset="100%" stop-color="#7C2D12"></stop>
                     </radialGradient>
-                    <clipPath id="bball_clip"><circle cx="24" cy="24" r="20"/></clipPath>
+                    <clipPath id="bball_clip"><circle cx="24" cy="24" r="20"></circle></clipPath>
                   </defs>
-                  <circle cx="24" cy="24" r="20" fill="url(#bball_grad)" stroke="#431407" stroke-width="1.2"/>
+                  <circle cx="24" cy="24" r="20" fill="url(#bball_grad)" stroke="#431407" stroke-width="1.2"></circle>
                   <g clip-path="url(#bball_clip)" stroke="#27120A" stroke-width="1.7" fill="none">
-                    <path d="M4 24H44"/>
-                    <path d="M24 4V44"/>
-                    <path d="M10 7C17 15 17 33 10 41"/>
-                    <path d="M38 7C31 15 31 33 38 41"/>
+                    <path d="M4 24H44"></path>
+                    <path d="M24 4V44"></path>
+                    <path d="M10 7C17 15 17 33 10 41"></path>
+                    <path d="M38 7C31 15 31 33 38 41"></path>
                   </g>
-                  <ellipse cx="17" cy="14" rx="5" ry="2.6" transform="rotate(-28 17 14)" fill="rgba(255,255,255,0.22)"/>
+                  <ellipse cx="17" cy="14" rx="5" ry="2.6" transform="rotate(-28 17 14)" fill="rgba(255,255,255,0.22)"></ellipse>
                 </svg>
               </div>
               <!-- Left-Aligned Copy -->
@@ -318,18 +318,18 @@
                 <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
                   <defs>
                     <radialGradient id="baseb_grad" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#FFFFFF"/>
-                      <stop offset="65%" stop-color="#E2E8F0"/>
-                      <stop offset="100%" stop-color="#94A3B8"/>
+                      <stop offset="0%" stop-color="#FFFFFF"></stop>
+                      <stop offset="65%" stop-color="#E2E8F0"></stop>
+                      <stop offset="100%" stop-color="#94A3B8"></stop>
                     </radialGradient>
-                    <clipPath id="baseb_clip"><circle cx="24" cy="24" r="20"/></clipPath>
+                    <clipPath id="baseb_clip"><circle cx="24" cy="24" r="20"></circle></clipPath>
                   </defs>
-                  <circle cx="24" cy="24" r="20" fill="url(#baseb_grad)" stroke="#64748B" stroke-width="1"/>
+                  <circle cx="24" cy="24" r="20" fill="url(#baseb_grad)" stroke="#64748B" stroke-width="1"></circle>
                   <g clip-path="url(#baseb_clip)" stroke="#DC2626" stroke-width="1.6" stroke-linecap="round" fill="none">
-                    <path d="M12 7C18.5 15 18.5 33 12 41"/>
-                    <path d="M36 7C29.5 15 29.5 33 36 41"/>
-                    <path d="M12.5 13L16 12M14.5 19L18 18.5M15 25L18.5 25M14 31L17.5 31.5M12 37L15.5 38" stroke-width="1.3"/>
-                    <path d="M35.5 13L32 12M33.5 19L30 18.5M33 25L29.5 25M34 31L30.5 31.5M36 37L32.5 38" stroke-width="1.3"/>
+                    <path d="M12 7C18.5 15 18.5 33 12 41"></path>
+                    <path d="M36 7C29.5 15 29.5 33 36 41"></path>
+                    <path d="M12.5 13L16 12M14.5 19L18 18.5M15 25L18.5 25M14 31L17.5 31.5M12 37L15.5 38" stroke-width="1.3"></path>
+                    <path d="M35.5 13L32 12M33.5 19L30 18.5M33 25L29.5 25M34 31L30.5 31.5M36 37L32.5 38" stroke-width="1.3"></path>
                   </g>
                 </svg>
               </div>
@@ -398,7 +398,7 @@
       <div class="w-full max-w-[345px] bg-[#111318] border border-white/15 rounded-2xl p-5 shadow-2xl">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-[15px] font-extrabold text-white">SCOPE 안내</h3>
-          <button id="close-info-btn" type="button" class="text-[#8e8e93] hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+          <button id="close-info-btn" type="button" class="text-[#8e8e93] hover:text-white text-lg leading-none cursor-pointer">×</button>
         </div>
         <div class="space-y-2.5 text-[12px] text-[#d1d5db] leading-relaxed">
           <p><strong class="text-white">SCOPE · SPORTS DATA ENGINE</strong>은 최근 5경기 폼·6축 지표·일정 피로도·부상자 변수를 반영해 예상 스코어를 산출하는 리얼 블랙 스포츠 분석 엔진입니다.</p>
@@ -421,7 +421,7 @@
         </div>
         <h3 class="text-[16px] font-black text-white mb-1.5">프로 가입 시 확인할 수 있습니다</h3>
         <p class="text-[12px] text-[#9ca3af] leading-relaxed mb-3.5">
-          배정 심판·파울 콜 성향, 6대 전력 육각형 비교,<br/>주전 5인·부상자 출전/결장 실시간 시뮬레이션을 이용하세요.
+          배정 심판·파울 콜 성향, 6대 전력 육각형 비교,<br>주전 5인·부상자 출전/결장 실시간 시뮬레이션을 이용하세요.
         </p>
         <div class="flex flex-col gap-2">
           <button id="watch-ad-unlock-btn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[12px] font-extrabold transition-all cursor-pointer">
@@ -475,7 +475,7 @@
       <div class="w-full max-w-[335px] bg-[#111318] border border-white/15 rounded-2xl p-5 shadow-2xl text-center">
         <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#d4af37]/15 text-[#ead5a3] border border-[#d4af37]/40 mb-2">4월 1일 정식 출시 예정</div>
         <h3 class="text-[16px] font-black text-white mb-1.5">SCOPE 야구 엔진 준비 중!</h3>
-        <p class="text-[12px] text-[#9ca3af] leading-relaxed mb-4">KBO · MLB · NPB 정규시즌 개막에 맞춰<br/>SCOPE 야구 예측 모델이 오픈됩니다.</p>
+        <p class="text-[12px] text-[#9ca3af] leading-relaxed mb-4">KBO · MLB · NPB 정규시즌 개막에 맞춰<br>SCOPE 야구 예측 모델이 오픈됩니다.</p>
         <div class="flex flex-col gap-2">
           <button id="baseball-notify-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[13px] font-extrabold cursor-pointer">4월 1일 야구 오픈 알림 신청</button>
           <button id="baseball-go-basketball-btn" type="button" class="w-full py-2 rounded-xl bg-white/5 text-[#d1d5db] text-[12.5px] font-semibold hover:text-white cursor-pointer">농구 먼저 둘러보기</button>
@@ -494,7 +494,7 @@
               <div class="text-[10px] text-[#60a5fa] font-semibold">24시간 단계별 즉시 응대 · 국내/해외 지원</div>
             </div>
           </div>
-          <button id="close-ai-cs-btn" type="button" class="w-7 h-7 rounded-full bg-white/5 text-[#9ca3af] hover:text-white flex items-center justify-center text-lg leading-none cursor-pointer">&times;</button>
+          <button id="close-ai-cs-btn" type="button" class="w-7 h-7 rounded-full bg-white/5 text-[#9ca3af] hover:text-white flex items-center justify-center text-lg leading-none cursor-pointer">×</button>
         </div>
         <div id="ai-cs-messages" class="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar"></div>
         <div id="ai-cs-actions" class="p-3 bg-[#13161f] border-t border-[#222735] shrink-0"></div>
@@ -506,7 +506,7 @@
       <div class="w-full max-w-[360px] bg-[#111318] border border-[#ef4444]/35 rounded-2xl p-5 shadow-2xl">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-[15px] font-black text-[#f87171]">회원 탈퇴 안내</h3>
-          <button id="close-withdraw-btn" type="button" class="text-[#8e8e93] hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+          <button id="close-withdraw-btn" type="button" class="text-[#8e8e93] hover:text-white text-lg leading-none cursor-pointer">×</button>
         </div>
         <div id="withdraw-step-1">
           <div class="bg-[#0b0d12] border border-white/[0.08] rounded-xl p-3 text-[11.5px] text-[#d1d5db] space-y-1.5 leading-relaxed mb-3.5">
@@ -527,7 +527,7 @@
         </div>
         <div id="withdraw-step-2" class="hidden">
           <p class="text-[12.5px] text-[#e5e7eb] leading-relaxed mb-4">
-            정말로 <strong class="text-[#f87171]">SCOPE 회원 탈퇴</strong>를 진행하시겠습니까?<br/>탈퇴 완료 후에는 동일 계정 데이터 복구가 불가능합니다.
+            정말로 <strong class="text-[#f87171]">SCOPE 회원 탈퇴</strong>를 진행하시겠습니까?<br>탈퇴 완료 후에는 동일 계정 데이터 복구가 불가능합니다.
           </p>
           <div class="grid grid-cols-2 gap-2">
             <button id="back-withdraw-btn" type="button" class="py-2.5 rounded-xl bg-white/5 border border-white/10 text-[12px] font-bold text-[#d1d5db] cursor-pointer">이전으로</button>
@@ -542,7 +542,7 @@
       <div class="w-full max-w-[370px] max-h-[80vh] bg-[#111318] border border-white/15 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
         <div class="px-4 py-3.5 border-b border-[#1f2430] flex items-center justify-between shrink-0">
           <h3 id="doc-modal-title" class="text-[14px] font-extrabold text-white">안내</h3>
-          <button id="close-doc-modal-btn" type="button" class="text-[#8e8e93] hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+          <button id="close-doc-modal-btn" type="button" class="text-[#8e8e93] hover:text-white text-lg leading-none cursor-pointer">×</button>
         </div>
         <div id="doc-modal-body" class="p-4 overflow-y-auto text-[12px] text-[#d1d5db] leading-relaxed space-y-3 no-scrollbar"></div>
         <div class="p-3 border-t border-[#1f2430] shrink-0">
@@ -557,8 +557,89 @@
     </div>
   </div>
 
-  <script>
+  <script id="scope-app-script">
     (() => {
+      // =========================================================================
+      // 0-A. CLEAN SOURCE SNAPSHOT CAPTURE (Before runtime DOM mutations)
+      // =========================================================================
+      const INITIAL_APP_SHELL_HTML = document.getElementById('app-shell')
+        ? document.getElementById('app-shell').outerHTML
+        : '';
+      const INITIAL_SCRIPT_HTML = document.getElementById('scope-app-script')
+        ? document.getElementById('scope-app-script').outerHTML
+        : '';
+
+      function buildCleanIndexHtml() {
+        const headNodes = Array.from(document.head.querySelectorAll('[data-keep="1"]'))
+          .map(el => el.outerHTML.replace(/\sdata-keep="1"/g, ''))
+          .join('\n  ');
+        return [
+          '<!DOCTYPE html>',
+          '<html lang="ko">',
+          '<head>',
+          '  ' + headNodes,
+          '</head>',
+          '<body class="bg-[#000000] text-white min-h-screen flex justify-center">',
+          '',
+          '  <!-- Mobile App Shell -->',
+          '  ' + INITIAL_APP_SHELL_HTML,
+          '',
+          '  ' + INITIAL_SCRIPT_HTML,
+          '</body>',
+          '</html>'
+        ].join('\n');
+      }
+
+      function copyCleanIndexHtml() {
+        try {
+          const cleanCode = buildCleanIndexHtml();
+          const ta = document.createElement('textarea');
+          ta.value = cleanCode;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, cleanCode.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+
+          const btn = document.getElementById('btn-copy-clean-code');
+          if (ok) {
+            const lines = cleanCode.split('\n').length;
+            if (btn) {
+              btn.textContent = `✅ 복사 완료 (${lines}줄)`;
+              setTimeout(() => { btn.textContent = '📋 코드 원클릭 복사'; }, 2200);
+            }
+            showToast(`깨끗한 index.html 전체(${lines}줄) 복사 완료! GitHub에 Ctrl+V 하세요.`);
+          } else {
+            showToast('복사가 차단되었습니다. 오른쪽 [index.html 저장] 버튼을 이용해 주세요.');
+          }
+        } catch (err) {
+          showToast('복사 중 오류가 발생했습니다. [index.html 저장] 버튼을 이용해 주세요.');
+        }
+      }
+
+      function downloadCleanIndexHtml() {
+        try {
+          const cleanCode = buildCleanIndexHtml();
+          const blob = new Blob([cleanCode], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('index.html 파일이 PC 다운로드 폴더에 저장되었습니다.');
+        } catch (err) {
+          showToast('파일 저장 중 오류가 발생했습니다.');
+        }
+      }
+
       // =========================================================================
       // 0. SUPABASE READ-ONLY CONFIG & 3-TIER EMERGENCY FALLBACK CONSTANTS
       // =========================================================================
@@ -2752,6 +2833,17 @@
       // 10. INITIALIZATION & GLOBAL EVENT BINDINGS
       // =========================================================================
       function initApp() {
+        const exportBar = document.getElementById('dev-export-bar');
+        if (exportBar && window.location.hostname.includes('github.io')) {
+          exportBar.remove();
+        }
+        const copyCodeBtn = document.getElementById('btn-copy-clean-code');
+        if (copyCodeBtn) copyCodeBtn.onclick = copyCleanIndexHtml;
+        const dlHtmlBtn = document.getElementById('btn-download-clean-html');
+        if (dlHtmlBtn) dlHtmlBtn.onclick = downloadCleanIndexHtml;
+        const hideBarBtn = document.getElementById('btn-hide-export-bar');
+        if (hideBarBtn && exportBar) hideBarBtn.onclick = () => exportBar.classList.add('hidden');
+
         const entrySym = document.getElementById('entry-ci-symbol');
         const hdrSym = document.getElementById('header-ci-symbol');
         if (entrySym) entrySym.innerHTML = getScopeL35Svg('entry_gold');
