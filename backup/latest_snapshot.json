@@ -1,0 +1,2691 @@
+{
+  "savedAt": "15:34",
+  "generatedAt": "2026-12-25T06:34:54.737Z",
+  "snaps": [
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:00",
+      "home_team_code": "NBA_WAS",
+      "away_team_code": "NBA_CLE",
+      "matchup": "워싱턴 위저즈 (홈) vs 클리블랜드 캐벌리어스 (원정)",
+      "home_proj_score": 110.6,
+      "away_proj_score": 117.3,
+      "proj_total": 227.8,
+      "final_margin": -6.7,
+      "predicted_winner": "클리블랜드 캐벌리어스",
+      "home_b2b": true,
+      "away_b2b": false,
+      "status_note": "부상반영(변동없음) | GTD 원:Watson(-0.7), 홈:Davis(-5.0)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:00",
+      "home_team_code": "NBA_ORL",
+      "away_team_code": "NBA_CHA",
+      "matchup": "올랜도 매직 (홈) vs 샬럿 호네츠 (원정)",
+      "home_proj_score": 107.5,
+      "away_proj_score": 107.8,
+      "proj_total": 215.2,
+      "final_margin": -0.3,
+      "predicted_winner": "샬럿 호네츠",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈-3.0/원-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:00",
+      "home_team_code": "NBA_ATL",
+      "away_team_code": "NBA_DET",
+      "matchup": "애틀랜타 호크스 (홈) vs 디트로이트 피스톤스 (원정)",
+      "home_proj_score": 112.8,
+      "away_proj_score": 109.6,
+      "proj_total": 222.4,
+      "final_margin": 3.2,
+      "predicted_winner": "애틀랜타 호크스",
+      "home_b2b": false,
+      "away_b2b": true,
+      "status_note": "부상반영(홈-0.7/원-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:30",
+      "home_team_code": "NBA_MIA",
+      "away_team_code": "NBA_CHI",
+      "matchup": "마이애미 히트 (홈) vs 시카고 불스 (원정)",
+      "home_proj_score": 118.5,
+      "away_proj_score": 116,
+      "proj_total": 234.4,
+      "final_margin": 2.5,
+      "predicted_winner": "마이애미 히트",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈0.0/원-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:30",
+      "home_team_code": "NBA_PHI",
+      "away_team_code": "NBA_HOU",
+      "matchup": "필라델피아 세븐티식서스 (홈) vs 휴스턴 로키츠 (원정)",
+      "home_proj_score": 104.8,
+      "away_proj_score": 120.4,
+      "proj_total": 225.1,
+      "final_margin": -15.6,
+      "predicted_winner": "휴스턴 로키츠",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈-5.0/원-1.5) | GTD 원:Eason(-1.5), 원:Smart(-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:30",
+      "home_team_code": "NBA_BOS",
+      "away_team_code": "NBA_POR",
+      "matchup": "보스턴 셀틱스 (홈) vs 포틀랜드 트레일블레이저스 (원정)",
+      "home_proj_score": 117.4,
+      "away_proj_score": 103.7,
+      "proj_total": 221,
+      "final_margin": 13.7,
+      "predicted_winner": "보스턴 셀틱스",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈0.0/원-3.5) | GTD 홈:Queta(-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:30",
+      "home_team_code": "NBA_BKN",
+      "away_team_code": "NBA_SAS",
+      "matchup": "브루클린 네츠 (홈) vs 샌안토니오 스퍼스 (원정)",
+      "home_proj_score": 108.4,
+      "away_proj_score": 115.6,
+      "proj_total": 223.9,
+      "final_margin": -7.2,
+      "predicted_winner": "샌안토니오 스퍼스",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(변동없음)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "09:30",
+      "home_team_code": "NBA_NYK",
+      "away_team_code": "NBA_UTA",
+      "matchup": "뉴욕 닉스 (홈) vs 유타 재즈 (원정)",
+      "home_proj_score": 113.1,
+      "away_proj_score": 108.8,
+      "proj_total": 221.9,
+      "final_margin": 4.3,
+      "predicted_winner": "뉴욕 닉스",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈-1.5/원0.0)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "10:00",
+      "home_team_code": "NBA_MEM",
+      "away_team_code": "NBA_TOR",
+      "matchup": "멤피스 그리즐리스 (홈) vs 토론토 랩터스 (원정)",
+      "home_proj_score": 117.6,
+      "away_proj_score": 105.8,
+      "proj_total": 223.3,
+      "final_margin": 11.8,
+      "predicted_winner": "멤피스 그리즐리스",
+      "home_b2b": false,
+      "away_b2b": true,
+      "status_note": "부상반영(홈0.0/원-3.5) | GTD 원:Battle(-0.7), 원:Poeltl(-1.5), 홈:Coward(-5.0)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "10:00",
+      "home_team_code": "NBA_NOP",
+      "away_team_code": "NBA_OKC",
+      "matchup": "뉴올리언스 펠리컨스 (홈) vs 오클라호마시티 썬더 (원정)",
+      "home_proj_score": 111.6,
+      "away_proj_score": 116.7,
+      "proj_total": 228.2,
+      "final_margin": -5.1,
+      "predicted_winner": "오클라호마시티 썬더",
+      "home_b2b": false,
+      "away_b2b": true,
+      "status_note": "부상반영(홈-3.5/원-1.5)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "10:00",
+      "home_team_code": "NBA_MIL",
+      "away_team_code": "NBA_MIN",
+      "matchup": "밀워키 벅스 (홈) vs 미네소타 팀버울브스 (원정)",
+      "home_proj_score": 106.8,
+      "away_proj_score": 120.7,
+      "proj_total": 227.4,
+      "final_margin": -13.9,
+      "predicted_winner": "미네소타 팀버울브스",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈-5.0/원-1.5) | GTD 원:Hyland(-1.5), 홈:Ament(-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "11:00",
+      "home_team_code": "NBA_PHX",
+      "away_team_code": "NBA_IND",
+      "matchup": "피닉스 선즈 (홈) vs 인디애나 페이서스 (원정)",
+      "home_proj_score": 115,
+      "away_proj_score": 112.4,
+      "proj_total": 227.4,
+      "final_margin": 2.6,
+      "predicted_winner": "피닉스 선즈",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈-3.0/원-3.5) | GTD 원:Oubre(-1.5), 원:Zubac(-3.5), 홈:Bridges(-3.5)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "12:00",
+      "home_team_code": "NBA_LAL",
+      "away_team_code": "NBA_DEN",
+      "matchup": "LA 레이커스 (홈) vs 덴버 너기츠 (원정)",
+      "home_proj_score": 116.4,
+      "away_proj_score": 113.8,
+      "proj_total": 230.1,
+      "final_margin": 2.6,
+      "predicted_winner": "LA 레이커스",
+      "home_b2b": false,
+      "away_b2b": false,
+      "status_note": "부상반영(홈0.0/원-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "12:00",
+      "home_team_code": "NBA_SAC",
+      "away_team_code": "NBA_DAL",
+      "matchup": "새크라멘토 킹스 (홈) vs 댈러스 매버릭스 (원정)",
+      "home_proj_score": 108.5,
+      "away_proj_score": 117.4,
+      "proj_total": 225.8,
+      "final_margin": -8.9,
+      "predicted_winner": "댈러스 매버릭스",
+      "home_b2b": false,
+      "away_b2b": true,
+      "status_note": "부상반영(홈0.0/원-2.2) | GTD 원:Marshall(-0.7)",
+      "is_locked": true
+    },
+    {
+      "league": "NBA",
+      "game_date": "2026-12-24",
+      "tipoff_kst": "12:30",
+      "home_team_code": "NBA_LAC",
+      "away_team_code": "NBA_GSW",
+      "matchup": "LA 클리퍼스 (홈) vs 골든스테이트 워리어스 (원정)",
+      "home_proj_score": 113.3,
+      "away_proj_score": 112.4,
+      "proj_total": 225.7,
+      "final_margin": 0.9,
+      "predicted_winner": "LA 클리퍼스",
+      "home_b2b": false,
+      "away_b2b": true,
+      "status_note": "부상반영(홈-0.7/원-1.5) | GTD 원:Curry(-5.0)",
+      "is_locked": true
+    }
+  ],
+  "revs": [
+    {
+      "game_id": "NBA_20261224_ATL_DET",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_ATL",
+      "away_team_code": "NBA_DET",
+      "pred_home_score": 112.8,
+      "pred_away_score": 109.6,
+      "pred_margin": 3.2,
+      "pred_total": 222.4,
+      "pred_winner": "NBA_ATL",
+      "actual_home_score": 129,
+      "actual_away_score": 102,
+      "actual_margin": 27,
+      "actual_total": 231,
+      "actual_winner": "NBA_ATL",
+      "mae": 23.8,
+      "total_error": 8.6,
+      "is_winner_hit": true,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_LAC_GSW",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_LAC",
+      "away_team_code": "NBA_GSW",
+      "pred_home_score": 113.3,
+      "pred_away_score": 112.4,
+      "pred_margin": 0.9,
+      "pred_total": 225.7,
+      "pred_winner": "NBA_LAC",
+      "actual_home_score": 114,
+      "actual_away_score": 109,
+      "actual_margin": 5,
+      "actual_total": 223,
+      "actual_winner": "NBA_LAC",
+      "mae": 4.1,
+      "total_error": 2.7,
+      "is_winner_hit": true,
+      "is_big_miss": false,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_LAL_DEN",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_LAL",
+      "away_team_code": "NBA_DEN",
+      "pred_home_score": 116.4,
+      "pred_away_score": 113.8,
+      "pred_margin": 2.6,
+      "pred_total": 230.1,
+      "pred_winner": "NBA_LAL",
+      "actual_home_score": 110,
+      "actual_away_score": 132,
+      "actual_margin": -22,
+      "actual_total": 242,
+      "actual_winner": "NBA_DEN",
+      "mae": 24.6,
+      "total_error": 11.9,
+      "is_winner_hit": false,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_SAC_DAL",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_SAC",
+      "away_team_code": "NBA_DAL",
+      "pred_home_score": 108.5,
+      "pred_away_score": 117.4,
+      "pred_margin": -8.9,
+      "pred_total": 225.8,
+      "pred_winner": "NBA_DAL",
+      "actual_home_score": 111,
+      "actual_away_score": 117,
+      "actual_margin": -6,
+      "actual_total": 228,
+      "actual_winner": "NBA_DAL",
+      "mae": 2.9,
+      "total_error": 2.2,
+      "is_winner_hit": true,
+      "is_big_miss": false,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_PHX_IND",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_PHX",
+      "away_team_code": "NBA_IND",
+      "pred_home_score": 115,
+      "pred_away_score": 112.4,
+      "pred_margin": 2.6,
+      "pred_total": 227.4,
+      "pred_winner": "NBA_PHX",
+      "actual_home_score": 82,
+      "actual_away_score": 111,
+      "actual_margin": -29,
+      "actual_total": 193,
+      "actual_winner": "NBA_IND",
+      "mae": 31.6,
+      "total_error": 34.4,
+      "is_winner_hit": false,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_NOP_OKC",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_NOP",
+      "away_team_code": "NBA_OKC",
+      "pred_home_score": 111.6,
+      "pred_away_score": 116.7,
+      "pred_margin": -5.1,
+      "pred_total": 228.2,
+      "pred_winner": "NBA_OKC",
+      "actual_home_score": 98,
+      "actual_away_score": 108,
+      "actual_margin": -10,
+      "actual_total": 206,
+      "actual_winner": "NBA_OKC",
+      "mae": 4.9,
+      "total_error": 22.2,
+      "is_winner_hit": true,
+      "is_big_miss": false,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_MIL_MIN",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_MIL",
+      "away_team_code": "NBA_MIN",
+      "pred_home_score": 106.8,
+      "pred_away_score": 120.7,
+      "pred_margin": -13.9,
+      "pred_total": 227.4,
+      "pred_winner": "NBA_MIN",
+      "actual_home_score": 96,
+      "actual_away_score": 104,
+      "actual_margin": -8,
+      "actual_total": 200,
+      "actual_winner": "NBA_MIN",
+      "mae": 5.9,
+      "total_error": 27.4,
+      "is_winner_hit": true,
+      "is_big_miss": false,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_MEM_TOR",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_MEM",
+      "away_team_code": "NBA_TOR",
+      "pred_home_score": 117.6,
+      "pred_away_score": 105.8,
+      "pred_margin": 11.8,
+      "pred_total": 223.3,
+      "pred_winner": "NBA_MEM",
+      "actual_home_score": 141,
+      "actual_away_score": 104,
+      "actual_margin": 37,
+      "actual_total": 245,
+      "actual_winner": "NBA_MEM",
+      "mae": 25.2,
+      "total_error": 21.7,
+      "is_winner_hit": true,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_PHI_HOU",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_PHI",
+      "away_team_code": "NBA_HOU",
+      "pred_home_score": 104.8,
+      "pred_away_score": 120.4,
+      "pred_margin": -15.6,
+      "pred_total": 225.1,
+      "pred_winner": "NBA_HOU",
+      "actual_home_score": 97,
+      "actual_away_score": 124,
+      "actual_margin": -27,
+      "actual_total": 221,
+      "actual_winner": "NBA_HOU",
+      "mae": 11.4,
+      "total_error": 4.1,
+      "is_winner_hit": true,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_NYK_UTA",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_NYK",
+      "away_team_code": "NBA_UTA",
+      "pred_home_score": 113.1,
+      "pred_away_score": 108.8,
+      "pred_margin": 4.3,
+      "pred_total": 221.9,
+      "pred_winner": "NBA_NYK",
+      "actual_home_score": 114,
+      "actual_away_score": 127,
+      "actual_margin": -13,
+      "actual_total": 241,
+      "actual_winner": "NBA_UTA",
+      "mae": 17.3,
+      "total_error": 19.1,
+      "is_winner_hit": false,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_MIA_CHI",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_MIA",
+      "away_team_code": "NBA_CHI",
+      "pred_home_score": 118.5,
+      "pred_away_score": 116,
+      "pred_margin": 2.5,
+      "pred_total": 234.4,
+      "pred_winner": "NBA_MIA",
+      "actual_home_score": 110,
+      "actual_away_score": 143,
+      "actual_margin": -33,
+      "actual_total": 253,
+      "actual_winner": "NBA_CHI",
+      "mae": 35.5,
+      "total_error": 18.6,
+      "is_winner_hit": false,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_BKN_SAS",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_BKN",
+      "away_team_code": "NBA_SAS",
+      "pred_home_score": 108.4,
+      "pred_away_score": 115.6,
+      "pred_margin": -7.2,
+      "pred_total": 223.9,
+      "pred_winner": "NBA_SAS",
+      "actual_home_score": 90,
+      "actual_away_score": 94,
+      "actual_margin": -4,
+      "actual_total": 184,
+      "actual_winner": "NBA_SAS",
+      "mae": 3.2,
+      "total_error": 39.9,
+      "is_winner_hit": true,
+      "is_big_miss": false,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_BOS_POR",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_BOS",
+      "away_team_code": "NBA_POR",
+      "pred_home_score": 117.4,
+      "pred_away_score": 103.7,
+      "pred_margin": 13.7,
+      "pred_total": 221,
+      "pred_winner": "NBA_BOS",
+      "actual_home_score": 107,
+      "actual_away_score": 104,
+      "actual_margin": 3,
+      "actual_total": 211,
+      "actual_winner": "NBA_BOS",
+      "mae": 10.7,
+      "total_error": 10,
+      "is_winner_hit": true,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_WAS_CLE",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_WAS",
+      "away_team_code": "NBA_CLE",
+      "pred_home_score": 110.6,
+      "pred_away_score": 117.3,
+      "pred_margin": -6.7,
+      "pred_total": 227.8,
+      "pred_winner": "NBA_CLE",
+      "actual_home_score": 112,
+      "actual_away_score": 125,
+      "actual_margin": -13,
+      "actual_total": 237,
+      "actual_winner": "NBA_CLE",
+      "mae": 6.3,
+      "total_error": 9.2,
+      "is_winner_hit": true,
+      "is_big_miss": false,
+      "axis_4_6_impact": null
+    },
+    {
+      "game_id": "NBA_20261224_ORL_CHA",
+      "game_date": "2026-12-24",
+      "home_team_code": "NBA_ORL",
+      "away_team_code": "NBA_CHA",
+      "pred_home_score": 107.5,
+      "pred_away_score": 107.8,
+      "pred_margin": -0.3,
+      "pred_total": 215.2,
+      "pred_winner": "NBA_CHA",
+      "actual_home_score": 114,
+      "actual_away_score": 129,
+      "actual_margin": -15,
+      "actual_total": 243,
+      "actual_winner": "NBA_CHA",
+      "mae": 14.7,
+      "total_error": 27.8,
+      "is_winner_hit": true,
+      "is_big_miss": true,
+      "axis_4_6_impact": null
+    }
+  ],
+  "summary": {
+    "league": "NBA",
+    "total_games": 15,
+    "hit_games": 11,
+    "hit_rate_pct": 73.3,
+    "avg_margin_error_mae": 14.81,
+    "avg_total_error_mae": 17.32,
+    "high_conf_games": 8,
+    "high_conf_hits": 8,
+    "big_miss_review_targets": 9,
+    "window_start_date": "2026-12-24",
+    "window_end_date": "2026-12-24"
+  },
+  "rosters": [],
+  "injuries": [
+    {
+      "id": 160544,
+      "league_code": "NBA",
+      "team_name": "애틀랜타",
+      "player_name": "Jalen Johnson",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160545,
+      "league_code": "NBA",
+      "team_name": "애틀랜타",
+      "player_name": "CJ McCollum",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Calf",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160546,
+      "league_code": "NBA",
+      "team_name": "애틀랜타",
+      "player_name": "Aaron Wiggins",
+      "status": "Expected to be out until at least Jan 10",
+      "detail": "Achilles",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160547,
+      "league_code": "NBA",
+      "team_name": "애틀랜타",
+      "player_name": "Mouhamed Gueye",
+      "status": "Expected to be out until at least Jan 7",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160548,
+      "league_code": "NBA",
+      "team_name": "애틀랜타",
+      "player_name": "Asa Newell",
+      "status": "Expected to be out until at least Mar 17",
+      "detail": "Toe",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160549,
+      "league_code": "NBA",
+      "team_name": "애틀랜타",
+      "player_name": "Henri Veesaar",
+      "status": "Out for the season",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160550,
+      "league_code": "NBA",
+      "team_name": "보스턴",
+      "player_name": "Amari Williams",
+      "status": "Expected to be out until at least Dec 28",
+      "detail": "Teeth",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160551,
+      "league_code": "NBA",
+      "team_name": "브루클린",
+      "player_name": "Nolan Traore",
+      "status": "Expected to be out until at least Jan 27",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160552,
+      "league_code": "NBA",
+      "team_name": "샬럿",
+      "player_name": "Grayson Allen",
+      "status": "Game Time Decision",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160553,
+      "league_code": "NBA",
+      "team_name": "샬럿",
+      "player_name": "Coby White",
+      "status": "Game Time Decision",
+      "detail": "Groin",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160554,
+      "league_code": "NBA",
+      "team_name": "샬럿",
+      "player_name": "Moussa Diabate",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Concussion",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160555,
+      "league_code": "NBA",
+      "team_name": "샬럿",
+      "player_name": "Kon Knueppel",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160556,
+      "league_code": "NBA",
+      "team_name": "시카고",
+      "player_name": "Noa Essengue",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Hip",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160557,
+      "league_code": "NBA",
+      "team_name": "시카고",
+      "player_name": "Patrick Williams",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160558,
+      "league_code": "NBA",
+      "team_name": "시카고",
+      "player_name": "Caleb Wilson",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Hand",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160559,
+      "league_code": "NBA",
+      "team_name": "시카고",
+      "player_name": "Jalen Smith",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Calf",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160560,
+      "league_code": "NBA",
+      "team_name": "클리블랜드",
+      "player_name": "Jaylon Tyson",
+      "status": "Expected to be out until at least Dec 31",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160561,
+      "league_code": "NBA",
+      "team_name": "클리블랜드",
+      "player_name": "Nae'Qwan Tomlin",
+      "status": "Expected to be out until at least Jan 6",
+      "detail": "Back",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160562,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "Jett Howard",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160563,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "Tobi Lawal",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160564,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "Dereck Lively II",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160565,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "Tarik Biberovic",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Heel",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160566,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "PJ Washington",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Finger",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160567,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "Naji Marshall",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Shoulder",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160568,
+      "league_code": "NBA",
+      "team_name": "댈러스",
+      "player_name": "Kyrie Irving",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160569,
+      "league_code": "NBA",
+      "team_name": "덴버",
+      "player_name": "Spencer Jones",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Thumb",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160570,
+      "league_code": "NBA",
+      "team_name": "덴버",
+      "player_name": "Trevon Brazile",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Thumb",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160571,
+      "league_code": "NBA",
+      "team_name": "덴버",
+      "player_name": "DeMar DeRozan",
+      "status": "Expected to be out until at least Jan 2",
+      "detail": "Personal",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160572,
+      "league_code": "NBA",
+      "team_name": "디트로이트",
+      "player_name": "Jalen Duren",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160573,
+      "league_code": "NBA",
+      "team_name": "디트로이트",
+      "player_name": "Cade Cunningham",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160574,
+      "league_code": "NBA",
+      "team_name": "디트로이트",
+      "player_name": "Taurean Prince",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160575,
+      "league_code": "NBA",
+      "team_name": "Golden St.",
+      "player_name": "De'Anthony Melton",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160576,
+      "league_code": "NBA",
+      "team_name": "Golden St.",
+      "player_name": "Stephen Curry",
+      "status": "Game Time Decision",
+      "detail": "Elbow",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160577,
+      "league_code": "NBA",
+      "team_name": "Golden St.",
+      "player_name": "Draymond Green",
+      "status": "Game Time Decision",
+      "detail": "Abdomen",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160578,
+      "league_code": "NBA",
+      "team_name": "Golden St.",
+      "player_name": "Jimmy Butler",
+      "status": "Expected to be out until at least Jan 15",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160579,
+      "league_code": "NBA",
+      "team_name": "Golden St.",
+      "player_name": "Moses Moody",
+      "status": "Expected to be out until at least Jan 15",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160580,
+      "league_code": "NBA",
+      "team_name": "Golden St.",
+      "player_name": "Kristaps Porzingis",
+      "status": "Expected to be out until at least Jan 2",
+      "detail": "Illness",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160581,
+      "league_code": "NBA",
+      "team_name": "휴스턴",
+      "player_name": "Jabari Smith",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160582,
+      "league_code": "NBA",
+      "team_name": "인디애나",
+      "player_name": "Braden Smith",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Illness",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160583,
+      "league_code": "NBA",
+      "team_name": "인디애나",
+      "player_name": "Tyrese Haliburton",
+      "status": "Expected to be out until at least Jan 9",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160584,
+      "league_code": "NBA",
+      "team_name": "인디애나",
+      "player_name": "Quenton Jackson",
+      "status": "Expected to be out until at least Mar 2",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160585,
+      "league_code": "NBA",
+      "team_name": "인디애나",
+      "player_name": "Ben Sheppard",
+      "status": "Expected to be out until at least Jan 2",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160586,
+      "league_code": "NBA",
+      "team_name": "LA 클리퍼스",
+      "player_name": "Darius Garland",
+      "status": "Game Time Decision",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160587,
+      "league_code": "NBA",
+      "team_name": "LA 클리퍼스",
+      "player_name": "Keaton Wagler",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Groin",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160588,
+      "league_code": "NBA",
+      "team_name": "LA 클리퍼스",
+      "player_name": "Isaiah Jackson",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Illness",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160589,
+      "league_code": "NBA",
+      "team_name": "LA 클리퍼스",
+      "player_name": "Bradley Beal",
+      "status": "Expected to be out until at least Dec 31",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160590,
+      "league_code": "NBA",
+      "team_name": "LA 클리퍼스",
+      "player_name": "Jordan Miller",
+      "status": "Expected to be out until at least Mar 2",
+      "detail": "Shoulder",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160591,
+      "league_code": "NBA",
+      "team_name": "LA 레이커스",
+      "player_name": "Luka Doncic",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Quadriceps",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160592,
+      "league_code": "NBA",
+      "team_name": "멤피스",
+      "player_name": "Quinten Post",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160593,
+      "league_code": "NBA",
+      "team_name": "멤피스",
+      "player_name": "Karim Lopez",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160594,
+      "league_code": "NBA",
+      "team_name": "멤피스",
+      "player_name": "Ty Jerome",
+      "status": "Expected to be out until at least Jan 3",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160595,
+      "league_code": "NBA",
+      "team_name": "멤피스",
+      "player_name": "Richie Saunders",
+      "status": "Expected to be out until at least Jan 18",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160596,
+      "league_code": "NBA",
+      "team_name": "멤피스",
+      "player_name": "Gregory Jackson",
+      "status": "Expected to be out until at least Jan 18",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160597,
+      "league_code": "NBA",
+      "team_name": "밀워키",
+      "player_name": "Tyler Herro",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Back",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160598,
+      "league_code": "NBA",
+      "team_name": "밀워키",
+      "player_name": "Nate Ament",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Back",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160599,
+      "league_code": "NBA",
+      "team_name": "밀워키",
+      "player_name": "Jaime Jaquez Jr.",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160600,
+      "league_code": "NBA",
+      "team_name": "밀워키",
+      "player_name": "Caris LeVert",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160601,
+      "league_code": "NBA",
+      "team_name": "밀워키",
+      "player_name": "Myles Turner",
+      "status": "Expected to be out until at least Jan 12",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160602,
+      "league_code": "NBA",
+      "team_name": "미네소타",
+      "player_name": "Donte DiVincenzo",
+      "status": "Game Time Decision",
+      "detail": "Achilles",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160603,
+      "league_code": "NBA",
+      "team_name": "미네소타",
+      "player_name": "Terrence Shannon Jr.",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Wrist",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160604,
+      "league_code": "NBA",
+      "team_name": "미네소타",
+      "player_name": "Bones Hyland",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160605,
+      "league_code": "NBA",
+      "team_name": "미네소타",
+      "player_name": "Jonathan Kuminga",
+      "status": "Game Time Decision",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160606,
+      "league_code": "NBA",
+      "team_name": "미네소타",
+      "player_name": "Anthony Edwards",
+      "status": "Expected to be out until at least Jan 18",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160607,
+      "league_code": "NBA",
+      "team_name": "미네소타",
+      "player_name": "Joan Beringer",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160608,
+      "league_code": "NBA",
+      "team_name": "뉴올리언스",
+      "player_name": "Bennedict Mathurin",
+      "status": "Expected to be out until at least Dec 28",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160609,
+      "league_code": "NBA",
+      "team_name": "뉴올리언스",
+      "player_name": "Zion Williamson",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Personal",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160610,
+      "league_code": "NBA",
+      "team_name": "뉴올리언스",
+      "player_name": "Karlo Matkovic",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Achilles",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160611,
+      "league_code": "NBA",
+      "team_name": "뉴욕",
+      "player_name": "Miles McBride",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Groin",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160612,
+      "league_code": "NBA",
+      "team_name": "뉴욕",
+      "player_name": "Landry Shamet",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Calf",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160613,
+      "league_code": "NBA",
+      "team_name": "뉴욕",
+      "player_name": "Jordan Clarkson",
+      "status": "Game Time Decision",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160614,
+      "league_code": "NBA",
+      "team_name": "뉴욕",
+      "player_name": "Mohamed Diawara",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Calf",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160615,
+      "league_code": "NBA",
+      "team_name": "오클라호마시티",
+      "player_name": "Jaylin Williams",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Illness",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160616,
+      "league_code": "NBA",
+      "team_name": "오클라호마시티",
+      "player_name": "Ajay Mitchell",
+      "status": "Out for the season",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160617,
+      "league_code": "NBA",
+      "team_name": "오클라호마시티",
+      "player_name": "Thomas Sorber",
+      "status": "Expected to be out until at least Jan 31",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160618,
+      "league_code": "NBA",
+      "team_name": "오클라호마시티",
+      "player_name": "Chet Holmgren",
+      "status": "Expected to be out until at least Jan 2",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160619,
+      "league_code": "NBA",
+      "team_name": "오클라호마시티",
+      "player_name": "Jalen Williams",
+      "status": "Expected to be out until at least Mar 2",
+      "detail": "Leg",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160620,
+      "league_code": "NBA",
+      "team_name": "오클라호마시티",
+      "player_name": "Cason Wallace",
+      "status": "Expected to be out until at least Mar 2",
+      "detail": "Shoulder",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160621,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Jase Richardson",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Concussion",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160622,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Paolo Banchero",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160623,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Franz Wagner",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160624,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Goga Bitadze",
+      "status": "Out for the season",
+      "detail": "Pectoral",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160625,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Jonathan Isaac",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160626,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Noah Penda",
+      "status": "Expected to be out until at least Jan 6",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160627,
+      "league_code": "NBA",
+      "team_name": "올랜도",
+      "player_name": "Izaiyah Nelson",
+      "status": "Expected to be out until at least Jan 1",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160628,
+      "league_code": "NBA",
+      "team_name": "필라델피아",
+      "player_name": "LeBron James",
+      "status": "Game Time Decision",
+      "detail": "Back",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160629,
+      "league_code": "NBA",
+      "team_name": "필라델피아",
+      "player_name": "Adem Bona",
+      "status": "Game Time Decision",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160630,
+      "league_code": "NBA",
+      "team_name": "필라델피아",
+      "player_name": "Joel Embiid",
+      "status": "Expected to be out until at least Dec 29",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160631,
+      "league_code": "NBA",
+      "team_name": "필라델피아",
+      "player_name": "Ariel Hukporti",
+      "status": "Out for the season",
+      "detail": "Achilles",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160632,
+      "league_code": "NBA",
+      "team_name": "피닉스",
+      "player_name": "Dillon Brooks",
+      "status": "Expected to be out until at least Dec 30",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160633,
+      "league_code": "NBA",
+      "team_name": "피닉스",
+      "player_name": "Koa Peat",
+      "status": "Expected to be out until at least Dec 30",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160634,
+      "league_code": "NBA",
+      "team_name": "피닉스",
+      "player_name": "Collin Gillespie",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160635,
+      "league_code": "NBA",
+      "team_name": "피닉스",
+      "player_name": "Mark Williams",
+      "status": "Expected to be out until at least Feb 3",
+      "detail": "Shoulder",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160636,
+      "league_code": "NBA",
+      "team_name": "포틀랜드",
+      "player_name": "Ja Morant",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Nose",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160637,
+      "league_code": "NBA",
+      "team_name": "포틀랜드",
+      "player_name": "Damian Lillard",
+      "status": "Expected to be out until at least Jan 2",
+      "detail": "Calf",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160638,
+      "league_code": "NBA",
+      "team_name": "포틀랜드",
+      "player_name": "Vit Krejci",
+      "status": "Expected to be out until at least Jan 12",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160639,
+      "league_code": "NBA",
+      "team_name": "포틀랜드",
+      "player_name": "Shaedon Sharpe",
+      "status": "Expected to be out until at least Mar 2",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160640,
+      "league_code": "NBA",
+      "team_name": "새크라멘토",
+      "player_name": "Leaky Black",
+      "status": "Expected to be out until at least Dec 27",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160641,
+      "league_code": "NBA",
+      "team_name": "새크라멘토",
+      "player_name": "Keegan Murray",
+      "status": "Expected to be out until at least Dec 31",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160642,
+      "league_code": "NBA",
+      "team_name": "새크라멘토",
+      "player_name": "Ben Simmons",
+      "status": "Out for the season",
+      "detail": "Achilles",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160643,
+      "league_code": "NBA",
+      "team_name": "샌안토니오",
+      "player_name": "Maliq Brown",
+      "status": "Game Time Decision",
+      "detail": "Lower Leg",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160644,
+      "league_code": "NBA",
+      "team_name": "샌안토니오",
+      "player_name": "De'Aaron Fox",
+      "status": "Expected to be out until at least Jan 6",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160645,
+      "league_code": "NBA",
+      "team_name": "샌안토니오",
+      "player_name": "Jayden Quaintance",
+      "status": "Expected to be out until at least Jan 1",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160646,
+      "league_code": "NBA",
+      "team_name": "샌안토니오",
+      "player_name": "Keldon Johnson",
+      "status": "Expected to be out until at least Jan 1",
+      "detail": "Hamstring",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160647,
+      "league_code": "NBA",
+      "team_name": "토론토",
+      "player_name": "Jamison Battle",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160648,
+      "league_code": "NBA",
+      "team_name": "토론토",
+      "player_name": "Jakob Poeltl",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Oblique",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160649,
+      "league_code": "NBA",
+      "team_name": "토론토",
+      "player_name": "Trayce Jackson-Davis",
+      "status": "Expected to be out until at least Dec 28",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160650,
+      "league_code": "NBA",
+      "team_name": "토론토",
+      "player_name": "Scottie Barnes",
+      "status": "Expected to be out until at least Dec 28",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160651,
+      "league_code": "NBA",
+      "team_name": "토론토",
+      "player_name": "Kawhi Leonard",
+      "status": "Expected to be out until at least Feb 26",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160652,
+      "league_code": "NBA",
+      "team_name": "유타",
+      "player_name": "Josh Green",
+      "status": "Expected to be out until at least Dec 30",
+      "detail": "Ankle",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160653,
+      "league_code": "NBA",
+      "team_name": "유타",
+      "player_name": "Darryn Peterson",
+      "status": "Expected to be out until at least Dec 30",
+      "detail": "Groin",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160654,
+      "league_code": "NBA",
+      "team_name": "워싱턴",
+      "player_name": "Anthony Davis",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Back",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160655,
+      "league_code": "NBA",
+      "team_name": "워싱턴",
+      "player_name": "Tristan Vukcevic",
+      "status": "Expected to be out until at least Dec 26",
+      "detail": "Hip",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160656,
+      "league_code": "NBA",
+      "team_name": "워싱턴",
+      "player_name": "Justin Champagnie",
+      "status": "Expected to be out until at least Feb 25",
+      "detail": "Foot",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160657,
+      "league_code": "NBA",
+      "team_name": "워싱턴",
+      "player_name": "Jamir Watkins",
+      "status": "Expected to be out until at least Apr 2",
+      "detail": "Knee",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160658,
+      "league_code": "BLEAGUE",
+      "team_name": "10月1日/12月25日",
+      "player_name": "10月1日",
+      "status": "IL (공식결장)",
+      "detail": "10月31日 / B.PREMIER / 横浜ビー・コルセアーズ / Kameron McGusty / 右⼤腿四頭筋断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160659,
+      "league_code": "BLEAGUE",
+      "team_name": "12月24日/",
+      "player_name": "12月24日",
+      "status": "IL (공식결장)",
+      "detail": "1月23日 / B.PREMIER / 大阪エヴェッサ / D. J. Stephens / 右下腿肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160660,
+      "league_code": "BLEAGUE",
+      "team_name": "12月21日/",
+      "player_name": "12月21日",
+      "status": "IL (공식결장)",
+      "detail": "1月20日 / B.PREMIER / 群馬クレインサンダーズ / Trey Jones / 左腓腹筋肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160661,
+      "league_code": "BLEAGUE",
+      "team_name": "12月17日/",
+      "player_name": "12月17日",
+      "status": "IL (공식결장)",
+      "detail": "1月16日 / B.ONE / 立川ダイス / Jordan Brown / 左大腿四頭筋肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160662,
+      "league_code": "BLEAGUE",
+      "team_name": "12月15日/",
+      "player_name": "12月15日",
+      "status": "IL (공식결장)",
+      "detail": "1月14日 / B.PREMIER / 千葉ジェッツ / ウィリアムス ニカ / 右ハムストリング筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160663,
+      "league_code": "BLEAGUE",
+      "team_name": "12月11日/",
+      "player_name": "12月10日",
+      "status": "IL (공식결장)",
+      "detail": "1月9日 / B.PREMIER / 宇都宮ブレックス / Trey Kell III / 右第4中手骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160664,
+      "league_code": "BLEAGUE",
+      "team_name": "12月10日/",
+      "player_name": "12月10日",
+      "status": "IL (공식결장)",
+      "detail": "1月9日 / B.PREMIER / 島根スサノオマジック / 介川 アンソニー翔 / 左膝前十字靭帯損傷、左膝関節内側側副靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160665,
+      "league_code": "BLEAGUE",
+      "team_name": "12月10日/",
+      "player_name": "12月9日",
+      "status": "IL (공식결장)",
+      "detail": "1月8日 / B.PREMIER / 三遠ネオフェニックス / Terence Davis / 左大腿二頭筋筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160666,
+      "league_code": "BLEAGUE",
+      "team_name": "12月8日/",
+      "player_name": "12月8日",
+      "status": "IL (공식결장)",
+      "detail": "1月7日 / B.PREMIER / アルティーリ千葉 / D.J. Newbill / 右膝前十字靭帯断裂、右外側半月板損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160667,
+      "league_code": "BLEAGUE",
+      "team_name": "12月4日/",
+      "player_name": "12月4日",
+      "status": "IL (공식결장)",
+      "detail": "1月3日 / B.ONE / バンビシャス奈良 / 元澤 誠 / 右アキレス腱断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160668,
+      "league_code": "BLEAGUE",
+      "team_name": "11月27日/",
+      "player_name": "11月26日",
+      "status": "IL (공식결장)",
+      "detail": "12月26日 / B.NEXT / ヴィアティン三重 / 宮﨑 恭行 / 右膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160669,
+      "league_code": "BLEAGUE",
+      "team_name": "11月20日/",
+      "player_name": "11月20日",
+      "status": "IL (공식결장)",
+      "detail": "12月20日 / B.ONE / 熊本ヴォルターズ / 澤邉 圭太 / 右膝後十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160670,
+      "league_code": "BLEAGUE",
+      "team_name": "11月18日/",
+      "player_name": "11月18日",
+      "status": "IL (공식결장)",
+      "detail": "12月18日 / B.PREMIER / 茨城ロボッツ / Vic Law / 左手舟状骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160671,
+      "league_code": "BLEAGUE",
+      "team_name": "11月12日/",
+      "player_name": "11月11日",
+      "status": "IL (공식결장)",
+      "detail": "12月11日 / B.ONE / 東京八王子ビートレインズ / Nathan Laszewski / 右第1CM関節脱臼骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160672,
+      "league_code": "BLEAGUE",
+      "team_name": "11月6日/",
+      "player_name": "11月6日",
+      "status": "IL (공식결장)",
+      "detail": "12月6日 / B.ONE / ファイティングイーグルス名古屋 / Nelson Phillips / 左ハムストリング肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160673,
+      "league_code": "BLEAGUE",
+      "team_name": "10月30日/",
+      "player_name": "10月30日",
+      "status": "IL (공식결장)",
+      "detail": "11月29日 / B.PREMIER / 大阪エヴェッサ / Sebastian Saiz / 右膝外側半月板損傷、右大腿骨外側顆軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160674,
+      "league_code": "BLEAGUE",
+      "team_name": "10月21日/",
+      "player_name": "10月21日",
+      "status": "IL (공식결장)",
+      "detail": "11月20日 / B.ONE / 山形ワイヴァンズ / Jonghyun Lee / 左長腓骨筋腱断裂、左陣旧性足関節外側靱帯複合体損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160675,
+      "league_code": "BLEAGUE",
+      "team_name": "10月20日/",
+      "player_name": "10月19日",
+      "status": "IL (공식결장)",
+      "detail": "11月18日 / B.PREMIER / 佐賀バルーナーズ / David Dudzinski / 右膝後十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160676,
+      "league_code": "BLEAGUE",
+      "team_name": "10月16日/",
+      "player_name": "10月16日",
+      "status": "IL (공식결장)",
+      "detail": "11月15日 / B.ONE / トライフープ岡山 / 横川 俊樹 / 右膝前十字靱帯断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160677,
+      "league_code": "BLEAGUE",
+      "team_name": "9月18日/",
+      "player_name": "9月18日",
+      "status": "IL (공식결장)",
+      "detail": "10月18日 / B.ONE / 熊本ヴォルターズ / モッチ ラミン / 右膝外側半月板損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160678,
+      "league_code": "BLEAGUE",
+      "team_name": "9月10日/",
+      "player_name": "9月9日",
+      "status": "IL (공식결장)",
+      "detail": "10月9日 / B.PREMIER / 琉球ゴールデンキングス / Grant Jerrett / 右下肢静脈血栓症",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160679,
+      "league_code": "BLEAGUE",
+      "team_name": "8月18日/",
+      "player_name": "8月18日",
+      "status": "IL (공식결장)",
+      "detail": "9月17日 / B.ONE / 新潟アルビレックスBB / Justin Burrell / 右膝外側半月板断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160680,
+      "league_code": "BLEAGUE",
+      "team_name": "7月23日/",
+      "player_name": "7月22日",
+      "status": "IL (공식결장)",
+      "detail": "8月21日 / B.ONE / 金沢サムライズ / 松尾 河秋 / 左大腿骨内顆軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160681,
+      "league_code": "BLEAGUE",
+      "team_name": "7月21日/",
+      "player_name": "7月21日",
+      "status": "IL (공식결장)",
+      "detail": "8月20日 / B.PREMIER / 島根スサノオマジック / James Michael McAdoo / 左手根不安定症（外傷性）",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160682,
+      "league_code": "BLEAGUE",
+      "team_name": "7月10日/",
+      "player_name": "7月10日",
+      "status": "IL (공식결장)",
+      "detail": "8月9日 / B.ONE / さいたまブロンコス / 栗原 ルイス / 左アキレス腱断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160683,
+      "league_code": "BLEAGUE",
+      "team_name": "6月26日/",
+      "player_name": "6月26日",
+      "status": "IL (공식결장)",
+      "detail": "7月26日 / B3 / 東京ユナイテッドバスケットボールクラブ / Bula Busana Glorida / 第5腰椎分離症",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160684,
+      "league_code": "BLEAGUE",
+      "team_name": "6月15日/",
+      "player_name": "6月15日",
+      "status": "IL (공식결장)",
+      "detail": "7月15日 / B2 / 愛媛オレンジバイキングス / Matt Haarms / 右アキレス腱断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160685,
+      "league_code": "BLEAGUE",
+      "team_name": "2月25日/",
+      "player_name": "2月25日",
+      "status": "IL (공식결장)",
+      "detail": "3月27日 / B1 / ファイティングイーグルス名古屋 / マイロ・マーフィー / 左慢性下腿コンパートメント症候群",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160686,
+      "league_code": "BLEAGUE",
+      "team_name": "11月28日/",
+      "player_name": "11月28日",
+      "status": "IL (공식결장)",
+      "detail": "12月28日 / B1 / アルティーリ千葉 / Brandon Ashley / 左アキレス腱付着部症",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160687,
+      "league_code": "BLEAGUE",
+      "team_name": "9月16日/12月23日",
+      "player_name": "9月16日",
+      "status": "IL (공식결장)",
+      "detail": "10月16日 / B.ONE / ライジングゼファー福岡 / Sage Tolbert III / 右膝蓋腱断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160688,
+      "league_code": "BLEAGUE",
+      "team_name": "9月28日/12月18日",
+      "player_name": "9月28日",
+      "status": "IL (공식결장)",
+      "detail": "10月28日 / B.ONE / 福井ブローウィンズ / 藤永 佳昭 / 右脛骨内果骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160689,
+      "league_code": "BLEAGUE",
+      "team_name": "11月6日/12月17日",
+      "player_name": "11月6日",
+      "status": "IL (공식결장)",
+      "detail": "12月6日 / B.ONE / 福島ファイヤーボンズ / Patrick Gardner / 右ハムストリング肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160690,
+      "league_code": "BLEAGUE",
+      "team_name": "11月5日/12月14日",
+      "player_name": "11月5日",
+      "status": "IL (공식결장)",
+      "detail": "12月5日 / B.PREMIER / 秋田ノーザンハピネッツ / Reid Travis / 腰椎椎間関節骨挫傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160691,
+      "league_code": "BLEAGUE",
+      "team_name": "10月30日/12月11日",
+      "player_name": "10月30日",
+      "status": "IL (공식결장)",
+      "detail": "11月29日 / B.ONE / 越谷アルファーズ / 四家 魁人 / 左大腿部筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160692,
+      "league_code": "BLEAGUE",
+      "team_name": "10月28日/12月11日",
+      "player_name": "10月28日",
+      "status": "IL (공식결장)",
+      "detail": "11月27日 / B.ONE / ベルテックス静岡 / 橋本 竜馬 / 恥骨結合炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160693,
+      "league_code": "BLEAGUE",
+      "team_name": "7月10日/12月10日",
+      "player_name": "7月10日",
+      "status": "IL (공식결장)",
+      "detail": "8月9日 / B.PREMIER / 島根スサノオマジック / 北川 弘 / 左膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160694,
+      "league_code": "BLEAGUE",
+      "team_name": "11月11日/12月4日",
+      "player_name": "11月10日",
+      "status": "IL (공식결장)",
+      "detail": "12月10日 / B.ONE / 岐阜スゥープス / Erik McCree / 右アキレス腱断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160695,
+      "league_code": "BLEAGUE",
+      "team_name": "11月9日/12月4日",
+      "player_name": "11月9日",
+      "status": "IL (공식결장)",
+      "detail": "12月9日 / B.PREMIER / 千葉ジェッツ / Nate Williams / 右肩関節不安定症",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160696,
+      "league_code": "BLEAGUE",
+      "team_name": "10月5日/12月3日",
+      "player_name": "10月5日",
+      "status": "IL (공식결장)",
+      "detail": "11月4日 / B.PREMIER / アルバルク東京 / Lachlan Olbrich / 左内側側副靱帯損傷、左脛⾻⾻挫傷、左⼤腿⾻⾻挫傷、 左前下脛腓靱帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160697,
+      "league_code": "BLEAGUE",
+      "team_name": "8月19日/11月30日",
+      "player_name": "8月19日",
+      "status": "IL (공식결장)",
+      "detail": "9月18日 / B.PREMIER / アルティーリ千葉 / エヴァンス ルーク / 右下腿筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160698,
+      "league_code": "BLEAGUE",
+      "team_name": "10月23日/11月27日",
+      "player_name": "10月23日",
+      "status": "IL (공식결장)",
+      "detail": "11月22日 / B.ONE / ベルテックス静岡 / Solomon Young / 右足関節外側靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160699,
+      "league_code": "BLEAGUE",
+      "team_name": "10月26日/11月27日",
+      "player_name": "10月26日",
+      "status": "IL (공식결장)",
+      "detail": "11月25日 / B.ONE / 愛媛オレンジバイキングス / Mitchell Watt / 右膝蓋大腿関節軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160700,
+      "league_code": "BLEAGUE",
+      "team_name": "10月23日/11月26日",
+      "player_name": "10月23日",
+      "status": "IL (공식결장)",
+      "detail": "11月22日 / B.ONE / ライジングゼファー福岡 / Roosevelt Adams / 右足関節三角靱帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160701,
+      "league_code": "BLEAGUE",
+      "team_name": "10月16日/11月20日",
+      "player_name": "10月15日",
+      "status": "IL (공식결장)",
+      "detail": "11月14日 / B.ONE / アースフレンズ東京Z / Brandon Walters / 肩鎖関節脫臼",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160702,
+      "league_code": "BLEAGUE",
+      "team_name": "9月29日/11月10日",
+      "player_name": "9月29日",
+      "status": "IL (공식결장)",
+      "detail": "10月29日 / B.PREMIER / 長崎ヴェルカ / Akil Mitchell / 右大腿二頭筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160703,
+      "league_code": "BLEAGUE",
+      "team_name": "9月29日/11月9日",
+      "player_name": "9月29日",
+      "status": "IL (공식결장)",
+      "detail": "10月29日 / B.PREMIER / 千葉ジェッツ / Matt Costello / 左第4･5中足骨骨間靭帯損傷、腓骨筋炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160704,
+      "league_code": "BLEAGUE",
+      "team_name": "9月25日/11月9日",
+      "player_name": "9月25日",
+      "status": "IL (공식결장)",
+      "detail": "10月25日 / B.PREMIER / 大阪エヴェッサ / Volodymyr Gerun / 左第4中手骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160705,
+      "league_code": "BLEAGUE",
+      "team_name": "9月30日/11月6日",
+      "player_name": "9月30日",
+      "status": "IL (공식결장)",
+      "detail": "10月30日 / B.NEXT / 山口パッツファイブ / Hayden Diekhans / 左膝蓋骨軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160706,
+      "league_code": "BLEAGUE",
+      "team_name": "9月10日/11月5日",
+      "player_name": "9月9日",
+      "status": "IL (공식결장)",
+      "detail": "10月9日 / B.PREMIER / 千葉ジェッツ / Brandon Randolph / 左ハムストリング筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160707,
+      "league_code": "BLEAGUE",
+      "team_name": "9月25日/11月5日",
+      "player_name": "9月25日",
+      "status": "IL (공식결장)",
+      "detail": "10月25日 / B.PREMIER / 秋田ノーザンハピネッツ / Angelo Chol / 左膝蓋腱炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160708,
+      "league_code": "BLEAGUE",
+      "team_name": "9月28日/10月30日",
+      "player_name": "9月28日",
+      "status": "IL (공식결장)",
+      "detail": "10月28日 / B.ONE / 福島ファイヤーボンズ / Jack Nunge / 左第5趾基節骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160709,
+      "league_code": "BLEAGUE",
+      "team_name": "7月1日/10月1日",
+      "player_name": "7月1日",
+      "status": "IL (공식결장)",
+      "detail": "7月31日 / B.PREMIER / 茨城ロボッツ / 中村 功平 / 右膝外側半月板損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160710,
+      "league_code": "BLEAGUE",
+      "team_name": "7月1日/9月4日",
+      "player_name": "7月1日",
+      "status": "IL (공식결장)",
+      "detail": "7月31日 / B.PREMIER / 秋田ノーザンハピネッツ / Angelo Chol / 右大腿骨外顆骨挫傷、右腔骨骨挫傷、右膝軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160711,
+      "league_code": "BLEAGUE",
+      "team_name": "9月4日/8月28日",
+      "player_name": "9月4日",
+      "status": "IL (공식결장)",
+      "detail": "10月4日 / B1 / 長崎ヴェルカ / 森川 正明 / 左膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160712,
+      "league_code": "BLEAGUE",
+      "team_name": "11月10日/8月21日",
+      "player_name": "11月10日",
+      "status": "IL (공식결장)",
+      "detail": "12月10日 / B1 / 秋田ノーザンハピネッツ / 田口 成浩 / 右膝前十字靭帯断裂、右外側半月板損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160713,
+      "league_code": "BLEAGUE",
+      "team_name": "3月17日/8月21日",
+      "player_name": "3月17日",
+      "status": "IL (공식결장)",
+      "detail": "4月16日 / B2 / ベルテックス静岡 / 橋本 竜馬 / 左腓骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160714,
+      "league_code": "BLEAGUE",
+      "team_name": "3月12日/7月24日",
+      "player_name": "3月12日",
+      "status": "IL (공식결장)",
+      "detail": "4月11日 / B2 / バンビシャス奈良 / 間山 柊 / 右下腿三頭筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160715,
+      "league_code": "BLEAGUE",
+      "team_name": "11月28日/7月2日",
+      "player_name": "11月27日",
+      "status": "IL (공식결장)",
+      "detail": "12月27日 / B2 / 鹿児島レブナイズ / 多田 武史 / 右肩関節脱臼、右肩関節唇損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160716,
+      "league_code": "BLEAGUE",
+      "team_name": "1月23日/6月15日",
+      "player_name": "1月23日",
+      "status": "IL (공식결장)",
+      "detail": "2月22日 / B1 / 千葉ジェッツ / John Patrick Mooney / 右舟状月状間靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160717,
+      "league_code": "BLEAGUE",
+      "team_name": "3月18日/5月1日",
+      "player_name": "3月17日",
+      "status": "IL (공식결장)",
+      "detail": "4月16日 / B1 / 秋田ノーザンハピネッツ / Jamel Mclean / 右中指、環指中手骨基部骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160718,
+      "league_code": "BLEAGUE",
+      "team_name": "11月20日/6月8日",
+      "player_name": "11月20日",
+      "status": "IL (공식결장)",
+      "detail": "12月20日 / B1 / 島根スサノオマジック / 横地 聖真 / 左膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160719,
+      "league_code": "BLEAGUE",
+      "team_name": "3月6日/5月15日",
+      "player_name": "3月6日",
+      "status": "IL (공식결장)",
+      "detail": "4月5日 / B1 / アルバルク東京 / Chase Fieler / 左膝関節炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160720,
+      "league_code": "BLEAGUE",
+      "team_name": "10月27日/5月13日",
+      "player_name": "10月27日",
+      "status": "IL (공식결장)",
+      "detail": "11月26日 / B1 / 富山グラウジーズ / 野﨑 由之 / 右膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160721,
+      "league_code": "BLEAGUE",
+      "team_name": "3月10日/5月12日",
+      "player_name": "3月10日",
+      "status": "IL (공식결장)",
+      "detail": "4月9日 / B1 / 越谷アルファーズ / Jarell Martin / 右半膜様筋筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160722,
+      "league_code": "BLEAGUE",
+      "team_name": "3月11日/5月8日",
+      "player_name": "3月11日",
+      "status": "IL (공식결장)",
+      "detail": "4月10日 / B1 / ファイティングイーグルス名古屋 / Jeremy Jones / 右大腿四頭筋腱炎、左膝関節軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160723,
+      "league_code": "BLEAGUE",
+      "team_name": "3月12日/5月7日",
+      "player_name": "3月12日",
+      "status": "IL (공식결장)",
+      "detail": "4月11日 / B2 / バンビシャス奈良 / Nigel Spikes / 右下腿三頭筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160724,
+      "league_code": "BLEAGUE",
+      "team_name": "2月19日/5月7日",
+      "player_name": "2月19日",
+      "status": "IL (공식결장)",
+      "detail": "3月21日 / B2 / 横浜エクセレンス / Karim Ezzeddine / 右大腿四頭筋腱炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160725,
+      "league_code": "BLEAGUE",
+      "team_name": "3月17日/4月21日",
+      "player_name": "3月16日",
+      "status": "IL (공식결장)",
+      "detail": "4月15日 / B1 / 長崎ヴェルカ / Akil Mitchell / 左下腿三頭筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160726,
+      "league_code": "BLEAGUE",
+      "team_name": "3月13日/4月17日",
+      "player_name": "3月12日",
+      "status": "IL (공식결장)",
+      "detail": "4月11日 / B1 / レバンガ北海道 / John Harrar / 喉頭外傷、甲状軟骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160727,
+      "league_code": "BLEAGUE",
+      "team_name": "3月18日/4月17日",
+      "player_name": "3月17日",
+      "status": "IL (공식결장)",
+      "detail": "4月16日 / B1 / 佐賀バルーナーズ / Reynaldo Garcia / 左大腿ハムストリング筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160728,
+      "league_code": "BLEAGUE",
+      "team_name": "8月27日/4月10日",
+      "player_name": "8月27日",
+      "status": "IL (공식결장)",
+      "detail": "9月26日 / B1 / 横浜ビー・コルセアーズ / Maik Kotsar / 左肩後方関節唇損傷、左肩関節後方不安定症",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160729,
+      "league_code": "BLEAGUE",
+      "team_name": "2月6日/4月10日",
+      "player_name": "2月6日",
+      "status": "IL (공식결장)",
+      "detail": "3月8日 / B2 / 横浜エクセレンス / Benjamin Lawson / 左第4中⼿⾻⾻折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160730,
+      "league_code": "BLEAGUE",
+      "team_name": "3月6日/4月7日",
+      "player_name": "3月6日",
+      "status": "IL (공식결장)",
+      "detail": "4月5日 / B1 / アルバルク東京 / ライアン・ロシター / 左太腿部動脈損傷、左太腿部血腫",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160731,
+      "league_code": "BLEAGUE",
+      "team_name": "3月2日/4月2日",
+      "player_name": "3月2日",
+      "status": "IL (공식결장)",
+      "detail": "4月1日 / B2 / ベルテックス静岡 / バローン マーテル / 左膝関節内側側副靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160732,
+      "league_code": "BLEAGUE",
+      "team_name": "2月3日/3月27日",
+      "player_name": "2月3日",
+      "status": "IL (공식결장)",
+      "detail": "3月5日 / B1 / 大阪エヴェッサ / Volodymyr Gerun / 右アキレス腱部分損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160733,
+      "league_code": "BLEAGUE",
+      "team_name": "2月12日/3月27日",
+      "player_name": "2月12日",
+      "status": "IL (공식결장)",
+      "detail": "3月14日 / B2 / 山形ワイヴァンズ / 村上 慎也 / 左大腿二頭筋部分断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160734,
+      "league_code": "BLEAGUE",
+      "team_name": "11月25日/3月18日",
+      "player_name": "11月25日",
+      "status": "IL (공식결장)",
+      "detail": "12月25日 / B1 / 秋田ノーザンハピネッツ / Tanner Leissner / 脳振盪",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160735,
+      "league_code": "BLEAGUE",
+      "team_name": "2月5日/3月17日",
+      "player_name": "2月5日",
+      "status": "IL (공식결장)",
+      "detail": "3月7日 / B2 / ベルテックス静岡 / 柏倉 哲平 / 右膝外側半月板損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160736,
+      "league_code": "BLEAGUE",
+      "team_name": "2月13日/3月17日",
+      "player_name": "2月13日",
+      "status": "IL (공식결장)",
+      "detail": "3月15日 / B2 / 青森ワッツ / Rashard Kelly / 右ハムストリング肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160737,
+      "league_code": "BLEAGUE",
+      "team_name": "10月10日/3月11日",
+      "player_name": "10月10日",
+      "status": "IL (공식결장)",
+      "detail": "11月9日 / B1 / ファイティングイーグルス名古屋 / 宇都宮 陸 / 右足関節脱臼骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160738,
+      "league_code": "BLEAGUE",
+      "team_name": "1月23日/3月10日",
+      "player_name": "1月23日",
+      "status": "IL (공식결장)",
+      "detail": "2月22日 / B1 / 広島ドラゴンフライズ / メイヨ ニック / 左膝蓋骨骨挫傷、左膝蓋大腿関節障害、左膝蓋骨剝離骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160739,
+      "league_code": "BLEAGUE",
+      "team_name": "1月5日/3月6日",
+      "player_name": "1月5日",
+      "status": "IL (공식결장)",
+      "detail": "2月4日 / B1 / アルバルク東京 / Michael Ou / 左内側側副靭帯損傷、脛骨骨挫傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160740,
+      "league_code": "BLEAGUE",
+      "team_name": "11月4日/3月6日",
+      "player_name": "11月2日",
+      "status": "IL (공식결장)",
+      "detail": "12月2日 / B1 / アルバルク東京 / Brandon Davies / 左腓腹筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160741,
+      "league_code": "BLEAGUE",
+      "team_name": "2月4日/3月6日",
+      "player_name": "2月3日",
+      "status": "IL (공식결장)",
+      "detail": "3月5日 / B1 / レバンガ北海道 / Kevin Jones / 左母指末節骨骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160742,
+      "league_code": "BLEAGUE",
+      "team_name": "1月30日/3月6日",
+      "player_name": "1月30日",
+      "status": "IL (공식결장)",
+      "detail": "3月1日 / B1 / 群馬クレインサンダーズ / Trey Jones / 左長内転筋肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160743,
+      "league_code": "BLEAGUE",
+      "team_name": "11月4日/3月6日",
+      "player_name": "11月3日",
+      "status": "IL (공식결장)",
+      "detail": "12月3日 / B1 / サンロッカーズ渋谷 / Didi Louzada / 腰椎椎間板ヘルニアの疑い",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160744,
+      "league_code": "BLEAGUE",
+      "team_name": "12月23日/3月6日",
+      "player_name": "12月23日",
+      "status": "IL (공식결장)",
+      "detail": "1月22日 / B1 / 越谷アルファーズ / Sekou Doumbouya / 右足足底腱膜損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160745,
+      "league_code": "BLEAGUE",
+      "team_name": "1月6日/3月2日",
+      "player_name": "1月6日",
+      "status": "IL (공식결장)",
+      "detail": "2月5日 / B2 / ベルテックス静岡 / 加納 誠也 / 左膝外側半月板変性断裂、左膝関節滑膜炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160746,
+      "league_code": "BLEAGUE",
+      "team_name": "9月19日/2月13日",
+      "player_name": "9月19日",
+      "status": "IL (공식결장)",
+      "detail": "10月19日 / B1 / 川崎ブレイブサンダース / 米須 玲音 / 右肩関節脱臼",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160747,
+      "league_code": "BLEAGUE",
+      "team_name": "7月1日/2月6日",
+      "player_name": "7月1日",
+      "status": "IL (공식결장)",
+      "detail": "7月31日 / B1 / 名古屋ダイヤモンドドルフィンズ / 佐藤 卓磨 / 右膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160748,
+      "league_code": "BLEAGUE",
+      "team_name": "11月5日/1月30日",
+      "player_name": "11月4日",
+      "status": "IL (공식결장)",
+      "detail": "12月4日 / B1 / 群馬クレインサンダーズ / Johannes Thieman / 脳振盪",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160749,
+      "league_code": "BLEAGUE",
+      "team_name": "12月9日/1月23日",
+      "player_name": "12月8日",
+      "status": "IL (공식결장)",
+      "detail": "1月7日 / B1 / 群馬クレインサンダーズ / Trey Jones / 右足関節外側側副靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160750,
+      "league_code": "BLEAGUE",
+      "team_name": "12月19日/1月23日",
+      "player_name": "12月19日",
+      "status": "IL (공식결장)",
+      "detail": "1月18日 / B1 / 大阪エヴェッサ / Matt Bonds / 右足関節捻挫、内果骨棘骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160751,
+      "league_code": "BLEAGUE",
+      "team_name": "10月31日/1月23日",
+      "player_name": "10月31日",
+      "status": "IL (공식결장)",
+      "detail": "11月30日 / B1 / 三遠ネオフェニックス / Yante Maten / 右大腿骨滑車部軟骨損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160752,
+      "league_code": "BLEAGUE",
+      "team_name": "12月16日/1月23日",
+      "player_name": "12月16日",
+      "status": "IL (공식결장)",
+      "detail": "1月15日 / B1 / サンロッカーズ渋谷 / Thomas Welsh / 左腓骨筋腱損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160753,
+      "league_code": "BLEAGUE",
+      "team_name": "1月8日/1月23日",
+      "player_name": "1月8日",
+      "status": "IL (공식결장)",
+      "detail": "2月7日 / B1 / 越谷アルファーズ / Kai Sotto / 左膝前十字靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160754,
+      "league_code": "BLEAGUE",
+      "team_name": "12月23日/1月23日",
+      "player_name": "12月23日",
+      "status": "IL (공식결장)",
+      "detail": "12月29日 / B1 / 京都ハンナリーズ / Charles Jackson / 右大腿部筋間血腫",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160755,
+      "league_code": "BLEAGUE",
+      "team_name": "12月12日/1月22日",
+      "player_name": "12月12日",
+      "status": "IL (공식결장)",
+      "detail": "1月11日 / B2 / ライジングゼファー福岡 / Justin Burrell / 右足底腱膜部分断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160756,
+      "league_code": "BLEAGUE",
+      "team_name": "12月19日/1月19日",
+      "player_name": "12月19日",
+      "status": "IL (공식결장)",
+      "detail": "1月18日 / B1 / アルバルク東京 / Frank Kaminsky / 右膝関節炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160757,
+      "league_code": "BLEAGUE",
+      "team_name": "10月14日/12月25日",
+      "player_name": "10月14日",
+      "status": "IL (공식결장)",
+      "detail": "11月13日 / B1 / 京都ハンナリーズ / Angelo Caloiaro / 右三角線維軟骨複合体損傷、尺骨茎状突起骨挫傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160758,
+      "league_code": "BLEAGUE",
+      "team_name": "11月21日/12月23日",
+      "player_name": "11月21日",
+      "status": "IL (공식결장)",
+      "detail": "12月21日 / B1 / 広島ドラゴンフライズ / 寺嶋 良 / 右大腿骨滑車部損傷、右膝関節内遊離体摘出",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160759,
+      "league_code": "BLEAGUE",
+      "team_name": "10月24日/12月19日",
+      "player_name": "10月24日",
+      "status": "IL (공식결장)",
+      "detail": "11月23日 / B1 / 佐賀バルーナーズ / Reynaldo Garcia / 右大腿直筋筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160760,
+      "league_code": "BLEAGUE",
+      "team_name": "11月19日/12月19日",
+      "player_name": "11月18日",
+      "status": "IL (공식결장)",
+      "detail": "12月18日 / B2 / 信州ブレイブウォリアーズ / 小栗 瑛哉 / 右ハムストリング肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160761,
+      "league_code": "BLEAGUE",
+      "team_name": "11月5日/12月19日",
+      "player_name": "11月5日",
+      "status": "IL (공식결장)",
+      "detail": "12月5日 / B2 / 岩手ビッグブルズ / Marko Tejic / 右足関節外果骨折",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160762,
+      "league_code": "BLEAGUE",
+      "team_name": "11月14日/12月18日",
+      "player_name": "11月14日",
+      "status": "IL (공식결장)",
+      "detail": "12月14日 / B2 / ベルテックス静岡 / Chris-Ebou Ndow / 右長内転筋肉離れ",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160763,
+      "league_code": "BLEAGUE",
+      "team_name": "10月14日/12月5日",
+      "player_name": "10月10日",
+      "status": "IL (공식결장)",
+      "detail": "11月9日 / B1 / 宇都宮ブレックス / Grant Jerrett / 右足関節距骨骨軟骨損傷、右脛骨内果骨挫傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160764,
+      "league_code": "BLEAGUE",
+      "team_name": "10月24日/12月5日",
+      "player_name": "10月24日",
+      "status": "IL (공식결장)",
+      "detail": "11月23日 / B1 / 三遠ネオフェニックス / Darius Days / 右大腿二頭筋腱損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160765,
+      "league_code": "BLEAGUE",
+      "team_name": "11月4日/12月5日",
+      "player_name": "11月4日",
+      "status": "IL (공식결장)",
+      "detail": "12月4日 / B1 / 千葉ジェッツ / Nassir Shamai Little / 左大腿二頭筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160766,
+      "league_code": "BLEAGUE",
+      "team_name": "10月30日/12月5日",
+      "player_name": "10月30日",
+      "status": "IL (공식결장)",
+      "detail": "11月29日 / B1 / 島根スサノオマジック / Coty Clarke / 長内転筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160767,
+      "league_code": "BLEAGUE",
+      "team_name": "11月5日/12月5日",
+      "player_name": "11月4日",
+      "status": "IL (공식결장)",
+      "detail": "12月4日 / B1 / 大阪エヴェッサ / Volodymyr Gerun / 右アキレス腱炎",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160768,
+      "league_code": "BLEAGUE",
+      "team_name": "9月19日/12月4日",
+      "player_name": "9月19日",
+      "status": "IL (공식결장)",
+      "detail": "10月19日 / B1 / 広島ドラゴンフライズ / 渡部 琉 / 左肩腱板断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160769,
+      "league_code": "BLEAGUE",
+      "team_name": "9月16日/11月28日",
+      "player_name": "9月12日",
+      "status": "IL (공식결장)",
+      "detail": "10月12日 / B2 / 信州ブレイブウォリアーズ / 栗原 ルイス / 右肘内側側副靱帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160770,
+      "league_code": "BLEAGUE",
+      "team_name": "11月4日/11月13日",
+      "player_name": "11月4日",
+      "status": "IL (공식결장)",
+      "detail": "12月4日 / B1 / 宇都宮ブレックス / Justin Harper / 左遠位上腕二頭筋断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160771,
+      "league_code": "BLEAGUE",
+      "team_name": "9月12日/10月31日",
+      "player_name": "9月11日",
+      "status": "IL (공식결장)",
+      "detail": "10月11日 / B2 / バンビシャス奈良 / Viacheslav Petrov / 右膝内側側副靭帯損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160772,
+      "league_code": "BLEAGUE",
+      "team_name": "9月8日/10月24日",
+      "player_name": "9月5日",
+      "status": "IL (공식결장)",
+      "detail": "10月5日 / B1 / アルバルク東京 / Brandon Davies / 左腓腹筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160773,
+      "league_code": "BLEAGUE",
+      "team_name": "12月16日/10月24日",
+      "player_name": "12月13日",
+      "status": "IL (공식결장)",
+      "detail": "1月12日 / B1 / 佐賀バルーナーズ / Chase Fieler / 左膝前十字靭帯断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160774,
+      "league_code": "BLEAGUE",
+      "team_name": "9月16日/10月24日",
+      "player_name": "9月14日",
+      "status": "IL (공식결장)",
+      "detail": "10月14日 / B1 / 横浜ビー・コルセアーズ / Kaleb Tarczewski / 肋骨骨折、外傷性気胸",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160775,
+      "league_code": "BLEAGUE",
+      "team_name": "9月16日/10月17日",
+      "player_name": "9月13日",
+      "status": "IL (공식결장)",
+      "detail": "10月13日 / B1 / アルバルク東京 / ライアン・ロシター / 左大腿二頭筋筋損傷",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    },
+    {
+      "id": 160776,
+      "league_code": "BLEAGUE",
+      "team_name": "1月14日/8月27日",
+      "player_name": "1月14日",
+      "status": "IL (공식결장)",
+      "detail": "2月13日 / B2 / ベルテックス静岡 / 鍋田 隆征 / 左アキレス腱断裂",
+      "updated_at": "2026-12-25T06:21:08.559+00:00"
+    }
+  ]
+}
