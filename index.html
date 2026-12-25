@@ -10,16 +10,15 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #0D0E12;
-      --surface-2: #15171E;
-      --border: #232631;
+      --surface: #0C0D11;
+      --surface-2: #14161D;
+      --border: #222530;
       --silver: #E5E7EB;
       --silver-dim: #9CA3AF;
       --gold: #D4AF37;
       --gold-soft: rgba(212, 175, 55, 0.14);
       --green: #22C55E;
       --red: #EF4444;
-      --blue: #3B82F6;
       --header-h: 62px;
       --nav-h: 64px;
     }
@@ -34,11 +33,12 @@
       min-height: 100vh;
     }
 
+    /* 상단 고정 헤더: SCOPE · SPORTS DATA ENGINE (실버×골드 CI) */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
       height: var(--header-h);
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -49,26 +49,25 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 30px; height: 30px;
-      border-radius: 8px;
+      width: 32px; height: 32px;
+      border-radius: 9px;
       border: 1.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 30%, rgba(212,175,55,0.28), #09090B 75%);
+      background: radial-gradient(circle at 30% 30%, rgba(212,175,55,0.28), #08080A 75%);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 15px; color: var(--gold);
-      letter-spacing: -0.5px;
+      font-weight: 900; font-size: 16px; color: var(--gold);
     }
     .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
     .brand-title {
-      font-size: 18px; font-weight: 900; letter-spacing: 2.5px;
-      background: linear-gradient(90deg, #FFFFFF 0%, #D4AF37 100%);
+      font-size: 18px; font-weight: 900; letter-spacing: 2.8px;
+      background: linear-gradient(90deg, #F3F4F6 0%, #D4AF37 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .brand-sub {
-      font-size: 9px; font-weight: 600; letter-spacing: 1.8px; color: var(--silver-dim);
+      font-size: 9px; font-weight: 700; letter-spacing: 1.9px; color: var(--silver-dim);
       margin-top: 2px;
     }
     .status-pill {
-      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
       display: flex; align-items: center; gap: 6px; cursor: pointer;
     }
@@ -133,9 +132,9 @@
     }
     .team-col { display: flex; flex-direction: column; gap: 3px; }
     .team-col.right { text-align: right; align-items: flex-end; }
-    .team-code { font-size: 15px; font-weight: 800; color: #FFFFFF; }
+    .team-code { font-size: 16px; font-weight: 800; color: #FFFFFF; }
     .team-role { font-size: 10px; color: var(--silver-dim); }
-    .team-score { font-size: 24px; font-weight: 900; color: var(--gold); margin-top: 2px; }
+    .team-score { font-size: 25px; font-weight: 900; color: var(--gold); margin-top: 2px; }
     .vs-box { text-align: center; }
     .vs-margin { font-size: 12px; font-weight: 800; color: #FFFFFF; }
     .vs-total { font-size: 11px; color: var(--silver-dim); margin-top: 2px; }
@@ -164,6 +163,12 @@
     .rev-col span:first-child { font-size: 10px; color: var(--silver-dim); }
     .rev-col span:last-child { font-weight: 700; color: #FFFFFF; }
 
+    .bar-track {
+      width: 100%; height: 6px; background: var(--surface-2); border-radius: 999px;
+      overflow: hidden; margin-top: 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #9CA3AF, #D4AF37); }
+
     .input {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: #FFFFFF; padding: 10px 12px; border-radius: 10px; font-size: 13px;
@@ -179,15 +184,19 @@
       background: transparent; border: 1px solid var(--border); color: var(--silver); margin-top: 8px;
     }
 
+    .sim-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); margin-bottom: 12px; }
+
     .empty {
       text-align: center; padding: 36px 16px; color: var(--silver-dim); font-size: 13px; line-height: 1.6;
     }
 
+    /* 하단 5탭: 오늘경기 · 팀차트 · 라이브랩 · 복기 · 마이 */
     nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
       height: var(--nav-h);
-      background: rgba(8, 9, 12, 0.96);
+      background: rgba(6, 7, 10, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
@@ -197,7 +206,7 @@
     .nav-btn {
       background: none; border: none; color: var(--silver-dim);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+      gap: 4px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .nav-btn .ico { font-size: 17px; }
     .nav-btn.active { color: var(--gold); }
@@ -213,26 +222,65 @@
         <div class="brand-sub">SPORTS DATA ENGINE</div>
       </div>
     </div>
-    <div class="status-pill" onclick="switchTab('settings')">
+    <div class="status-pill" onclick="switchTab('my')">
       <span id="connDot" class="dot"></span>
       <span id="connText">연결 확인</span>
     </div>
   </header>
 
   <main>
-    <!-- 1. 오늘 경기 탭 -->
-    <section id="tab-games" class="tab-view active">
+    <!-- 1. 오늘경기 -->
+    <section id="tab-today" class="tab-view active">
       <div class="section-head">
-        <div class="section-title">NBA 경기 예측 & 직전 복기 피드백</div>
+        <div class="section-title">오늘경기 · NBA 예측</div>
         <select id="dateSelect" class="chip" style="padding:5px 10px;"></select>
       </div>
       <div id="gamesList"></div>
     </section>
 
-    <!-- 2. 45일 복기 탭 -->
-    <section id="tab-reviews" class="tab-view">
+    <!-- 2. 팀차트 -->
+    <section id="tab-chart" class="tab-view">
       <div class="section-head">
-        <div class="section-title">최근 45일 롤링 자동 복기</div>
+        <div class="section-title">팀차트 · 45일 적중 & 오차 추이</div>
+        <span class="badge gold">NBA</span>
+      </div>
+      <input id="teamSearch" class="input" placeholder="팀 코드 검색 (예: BOS, LAL, OKC, SAS)" oninput="renderTeamChart()" />
+      <div id="teamsList"></div>
+    </section>
+
+    <!-- 3. 라이브랩 -->
+    <section id="tab-lab" class="tab-view">
+      <div class="section-head">
+        <div class="section-title">라이브랩 · 피드백 & 변수 시뮬레이터</div>
+        <span class="badge gold">LAB</span>
+      </div>
+      <div class="card card-gold">
+        <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:8px;">결장·컨디션 변수 간이 시뮬레이터</div>
+        <div class="sim-row">
+          <span>홈팀 보정 (결장/복귀 등)</span>
+          <strong id="simHomeVal" style="color:var(--gold);">0.0점</strong>
+        </div>
+        <input id="simHome" type="range" min="-12" max="12" step="0.5" value="0" oninput="updateSim()" />
+        <div class="sim-row">
+          <span>원정팀 보정 (결장/복귀 등)</span>
+          <strong id="simAwayVal" style="color:var(--gold);">0.0점</strong>
+        </div>
+        <input id="simAway" type="range" min="-12" max="12" step="0.5" value="0" oninput="updateSim()" />
+        <div class="feedback-box" id="simResult" style="margin-top:4px;">
+          예상 마진 변동: <strong>0.0점</strong> (슬라이더를 움직여 다음 경기 변수 영향을 바로 확인하세요)
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:16px;">
+        <div class="section-title">다음 경기 분석용 팀별 예측 편차</div>
+      </div>
+      <div id="biasList"></div>
+    </section>
+
+    <!-- 4. 복기 -->
+    <section id="tab-review" class="tab-view">
+      <div class="section-head">
+        <div class="section-title">복기 · 최근 45일 롤링 자동 채점</div>
         <span id="reviewWindow" class="badge gold">45D ROLLING</span>
       </div>
       <div id="kpiGrid" class="kpi-grid"></div>
@@ -245,57 +293,33 @@
       <div id="reviewsList"></div>
     </section>
 
-    <!-- 3. 피드백 루프 탭 -->
-    <section id="tab-feedback" class="tab-view">
+    <!-- 5. 마이 -->
+    <section id="tab-my" class="tab-view">
       <div class="section-head">
-        <div class="section-title">다음 경기 분석용 오차 피드백 루프</div>
-        <span class="badge gold">ENGINE LOOP</span>
-      </div>
-      <div class="card card-gold" style="font-size:12px; line-height:1.55; color:var(--silver);">
-        <strong style="color:var(--gold);">핵심 원칙:</strong> 어제의 예측 오차는 다음 경기 분석의 가장 정확한 보정 신호입니다. 최근 45일 <strong>실제 마진 - 예측 마진</strong> 평균을 자동 집계해, 엔진이 과대평가(+)하거나 과소평가(-)하고 있는 팀을 우선 점검합니다.
-      </div>
-      <div class="section-head" style="margin-top:14px;">
-        <div class="section-title">팀별 최근 예측 편차 (마진 오차 기준)</div>
-      </div>
-      <div id="biasList"></div>
-    </section>
-
-    <!-- 4. 팀별 추이 탭 -->
-    <section id="tab-teams" class="tab-view">
-      <div class="section-head">
-        <div class="section-title">구단별 45일 복기 추적</div>
-      </div>
-      <input id="teamSearch" class="input" placeholder="팀 코드 검색 (예: BOS, LAL, OKC, SAS)" oninput="renderTeams()" />
-      <div id="teamsList"></div>
-    </section>
-
-    <!-- 5. 설정 탭 -->
-    <section id="tab-settings" class="tab-view">
-      <div class="section-head">
-        <div class="section-title">Supabase 읽기 전용 연결 설정</div>
+        <div class="section-title">마이 · 엔진 연결 & 앱 설치</div>
       </div>
       <div class="card">
         <div style="font-size:12px; color:var(--silver-dim); margin-bottom:10px; line-height:1.5;">
-          보안 원칙(RLS)에 따라 프론트엔드는 반드시 <strong style="color:#fff;">읽기 전용 anon(publishable) 키</strong>만 사용합니다.
+          보안 원칙(RLS)에 따라 프론트엔드는 <strong style="color:#fff;">읽기 전용 anon(publishable) 키</strong>만 사용합니다.
         </div>
         <input id="cfgUrl" class="input" placeholder="https://xxxxx.supabase.co" />
         <input id="cfgKey" class="input" type="password" placeholder="Supabase anon / publishable key" />
         <button class="btn" onclick="saveConfig()">저장 후 실시간 데이터 불러오기</button>
-        <button class="btn btn-outline" onclick="loadAllData()">데이터 새로고침</button>
+        <button class="btn btn-outline" onclick="loadAllData()">지금 데이터 새로고침</button>
       </div>
       <div class="card" style="font-size:12px; color:var(--silver-dim); line-height:1.6;">
-        <strong style="color:var(--gold);">스마트폰 앱처럼 설치하기 (크롬)</strong><br/>
-        크롬 오른쪽 위 <strong>점 3개(⋮) → 홈 화면에 추가 → 설치/추가</strong>를 누르면 바탕화면에 SCOPE 아이콘이 생기고 전체 화면 앱처럼 실행됩니다.
+        <strong style="color:var(--gold);">스마트폰 홈 화면에 앱처럼 추가하기</strong><br/>
+        스마트폰 크롬에서 이 주소를 연 뒤, 오른쪽 위 <strong>점 3개(⋮) → 홈 화면에 추가</strong>를 누르면 바탕화면에 SCOPE 아이콘이 생깁니다.
       </div>
     </section>
   </main>
 
   <nav>
-    <button class="nav-btn active" data-tab="games" onclick="switchTab('games')"><span class="ico">🏀</span><span>경기</span></button>
-    <button class="nav-btn" data-tab="reviews" onclick="switchTab('reviews')"><span class="ico">📊</span><span>45일 복기</span></button>
-    <button class="nav-btn" data-tab="feedback" onclick="switchTab('feedback')"><span class="ico">🎯</span><span>피드백</span></button>
-    <button class="nav-btn" data-tab="teams" onclick="switchTab('teams')"><span class="ico">📈</span><span>팀별 추이</span></button>
-    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span><span>설정</span></button>
+    <button class="nav-btn active" data-tab="today" onclick="switchTab('today')"><span class="ico">🏀</span><span>오늘경기</span></button>
+    <button class="nav-btn" data-tab="chart" onclick="switchTab('chart')"><span class="ico">📈</span><span>팀차트</span></button>
+    <button class="nav-btn" data-tab="lab" onclick="switchTab('lab')"><span class="ico">🧪</span><span>라이브랩</span></button>
+    <button class="nav-btn" data-tab="review" onclick="switchTab('review')"><span class="ico">📊</span><span>복기</span></button>
+    <button class="nav-btn" data-tab="my" onclick="switchTab('my')"><span class="ico">👤</span><span>마이</span></button>
   </nav>
 
   <script>
@@ -328,7 +352,7 @@
       localStorage.setItem("scope_sb_url", url);
       localStorage.setItem("scope_sb_key", key);
       loadAllData();
-      switchTab("games");
+      switchTab("today");
     }
 
     function switchTab(tabId) {
@@ -343,13 +367,23 @@
       return (code || "").replace(/^NBA_/, "");
     }
 
+    function updateSim() {
+      const h = parseFloat(document.getElementById("simHome").value);
+      const a = parseFloat(document.getElementById("simAway").value);
+      document.getElementById("simHomeVal").textContent = (h > 0 ? "+" : "") + h.toFixed(1) + "점";
+      document.getElementById("simAwayVal").textContent = (a > 0 ? "+" : "") + a.toFixed(1) + "점";
+      const diff = h - a;
+      const totalDiff = h + a;
+      const sign = diff > 0 ? "+" : "";
+      const tSign = totalDiff > 0 ? "+" : "";
+      document.getElementById("simResult").innerHTML =
+        `홈 기준 마진 변동: <strong>${sign}${diff.toFixed(1)}점</strong> · 예상 총점 변동: <strong>${tSign}${totalDiff.toFixed(1)}점</strong>`;
+    }
+
     async function sbFetch(path) {
       const { url, key } = getConfig();
       const res = await fetch(`${url}/rest/v1/${path}`, {
-        headers: {
-          "apikey": key,
-          "Authorization": `Bearer ${key}`,
-        },
+        headers: { "apikey": key, "Authorization": `Bearer ${key}` },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
@@ -381,9 +415,9 @@
 
         populateDateSelect();
         renderGames();
+        renderTeamChart();
+        renderLab();
         renderReviews();
-        renderFeedback();
-        renderTeams();
         setConnStatus(true, "LIVE");
       } catch (err) {
         console.error(err);
@@ -391,7 +425,7 @@
         document.getElementById("gamesList").innerHTML = `
           <div class="card empty">
             데이터를 불러오지 못했습니다. (${err.message})<br/>
-            설정 탭에서 URL/anon 키 및 RLS 읽기 정책을 확인해 주세요.
+            마이 탭에서 연결 설정을 확인해 주세요.
           </div>`;
       }
     }
@@ -440,7 +474,7 @@
       const wrap = document.getElementById("gamesList");
       const list = state.snapshots.filter(s => s.game_date === state.selectedDate);
       if (!list.length) {
-        wrap.innerHTML = `<div class="card empty">선택한 날짜에 등록된 NBA 예측 스냅샷이 없습니다.</div>`;
+        wrap.innerHTML = `<div class="card empty">선택한 날짜에 등록된 NBA 예측 경기가 없습니다.</div>`;
         return;
       }
 
@@ -498,9 +532,89 @@
       }).join("");
     }
 
+    function computeTeamStats() {
+      const map = {};
+      const ensure = tc => {
+        if (!map[tc]) map[tc] = { team: tc, games: 0, hits: 0, maeSum: 0, biasSum: 0, bigMiss: 0 };
+        return map[tc];
+      };
+      state.reviews.forEach(r => {
+        const hBias = Number(r.actual_margin) - Number(r.pred_margin);
+        const aBias = -hBias;
+        const h = ensure(r.home_team_code);
+        h.games++; if (r.is_winner_hit) h.hits++;
+        h.maeSum += Number(r.mae || 0); h.biasSum += hBias;
+        if (r.is_big_miss) h.bigMiss++;
+
+        const a = ensure(r.away_team_code);
+        a.games++; if (r.is_winner_hit) a.hits++;
+        a.maeSum += Number(r.mae || 0); a.biasSum += aBias;
+        if (r.is_big_miss) a.bigMiss++;
+      });
+      return Object.values(map).map(t => ({
+        ...t,
+        hitPct: t.games ? (t.hits / t.games) * 100 : 0,
+        avgMae: t.games ? t.maeSum / t.games : 0,
+        avgBias: t.games ? t.biasSum / t.games : 0,
+      }));
+    }
+
+    function renderTeamChart() {
+      const q = (document.getElementById("teamSearch").value || "").trim().toUpperCase();
+      const wrap = document.getElementById("teamsList");
+      const stats = computeTeamStats()
+        .filter(t => !q || shortTeam(t.team).includes(q))
+        .sort((a, b) => b.hitPct - a.hitPct || a.avgMae - b.avgMae);
+
+      if (!stats.length) {
+        wrap.innerHTML = `<div class="card empty">표시할 팀 데이터가 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = stats.map(t => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:800; color:#fff; font-size:15px;">${shortTeam(t.team)}</div>
+            <div style="font-size:13px; font-weight:800; color:var(--gold);">적중 ${t.hitPct.toFixed(0)}% (${t.hits}/${t.games})</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, t.hitPct)}%;"></div></div>
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--silver-dim); margin-top:7px;">
+            <span>평균 마진오차 ${t.avgMae.toFixed(1)}점</span>
+            <span>예측 편차 ${(t.avgBias >= 0 ? "+" : "") + t.avgBias.toFixed(1)}점</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLab() {
+      const wrap = document.getElementById("biasList");
+      const stats = computeTeamStats().sort((a, b) => Math.abs(b.avgBias) - Math.abs(a.avgBias));
+      if (!stats.length) {
+        wrap.innerHTML = `<div class="card empty">누적 복기 데이터가 쌓이면 팀별 예측 편차가 자동 표시됩니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = stats.slice(0, 12).map(t => {
+        const biasStr = (t.avgBias >= 0 ? "+" : "") + t.avgBias.toFixed(1);
+        const tag = t.avgBias >= 5
+          ? `<span class="badge green">실제 강세 (${biasStr})</span>`
+          : t.avgBias <= -5
+          ? `<span class="badge red">실제 약세 (${biasStr})</span>`
+          : `<span class="badge">안정권 (${biasStr})</span>`;
+        return `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-weight:800; color:#fff; font-size:15px;">${shortTeam(t.team)}</div>
+              <div style="font-size:11.5px; color:var(--silver-dim); margin-top:2px;">
+                ${t.games}경기 · 평균오차 ${t.avgMae.toFixed(1)}점 · 오차10↑ ${t.bigMiss}회
+              </div>
+            </div>
+            ${tag}
+          </div>`;
+      }).join("");
+    }
+
     function setReviewFilter(filter, btn) {
       state.reviewFilter = filter;
-      document.querySelectorAll("#tab-reviews .chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll("#tab-review .chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       renderReviews();
     }
@@ -574,87 +688,6 @@
             ${noteHtml}
           </div>`;
       }).join("");
-    }
-
-    function computeTeamStats() {
-      const map = {};
-      const ensure = tc => {
-        if (!map[tc]) map[tc] = { team: tc, games: 0, hits: 0, maeSum: 0, biasSum: 0, bigMiss: 0 };
-        return map[tc];
-      };
-      state.reviews.forEach(r => {
-        const hBias = Number(r.actual_margin) - Number(r.pred_margin);
-        const aBias = -hBias;
-        const h = ensure(r.home_team_code);
-        h.games++; if (r.is_winner_hit) h.hits++;
-        h.maeSum += Number(r.mae || 0); h.biasSum += hBias;
-        if (r.is_big_miss) h.bigMiss++;
-
-        const a = ensure(r.away_team_code);
-        a.games++; if (r.is_winner_hit) a.hits++;
-        a.maeSum += Number(r.mae || 0); a.biasSum += aBias;
-        if (r.is_big_miss) a.bigMiss++;
-      });
-      return Object.values(map).map(t => ({
-        ...t,
-        hitPct: t.games ? (t.hits / t.games) * 100 : 0,
-        avgMae: t.games ? t.maeSum / t.games : 0,
-        avgBias: t.games ? t.biasSum / t.games : 0,
-      }));
-    }
-
-    function renderFeedback() {
-      const wrap = document.getElementById("biasList");
-      const stats = computeTeamStats().sort((a, b) => Math.abs(b.avgBias) - Math.abs(a.avgBias));
-      if (!stats.length) {
-        wrap.innerHTML = `<div class="card empty">누적 복기 데이터가 쌓이면 팀별 예측 편차가 자동 표시됩니다.</div>`;
-        return;
-      }
-      wrap.innerHTML = stats.slice(0, 12).map(t => {
-        const biasStr = (t.avgBias >= 0 ? "+" : "") + t.avgBias.toFixed(1);
-        const tag = t.avgBias >= 5
-          ? `<span class="badge green">실제 강세 (과소평가 ${biasStr})</span>`
-          : t.avgBias <= -5
-          ? `<span class="badge red">실제 약세 (과대평가 ${biasStr})</span>`
-          : `<span class="badge">안정권 (${biasStr})</span>`;
-        return `
-          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div>
-              <div style="font-weight:800; color:#fff; font-size:15px;">${shortTeam(t.team)}</div>
-              <div style="font-size:11.5px; color:var(--silver-dim); margin-top:2px;">
-                ${t.games}경기 · 평균오차 ${t.avgMae.toFixed(1)}점 · 오차10↑ ${t.bigMiss}회
-              </div>
-            </div>
-            ${tag}
-          </div>`;
-      }).join("");
-    }
-
-    function renderTeams() {
-      const q = (document.getElementById("teamSearch").value || "").trim().toUpperCase();
-      const wrap = document.getElementById("teamsList");
-      const stats = computeTeamStats()
-        .filter(t => !q || shortTeam(t.team).includes(q))
-        .sort((a, b) => a.avgMae - b.avgMae);
-
-      if (!stats.length) {
-        wrap.innerHTML = `<div class="card empty">검색 결과가 없습니다.</div>`;
-        return;
-      }
-      wrap.innerHTML = stats.map(t => `
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="font-weight:800; color:#fff; font-size:15px;">${shortTeam(t.team)}</div>
-            <div style="font-size:11.5px; color:var(--silver-dim); margin-top:2px;">
-              표본 ${t.games}경기 · 적중 ${t.hits}회 (${t.hitPct.toFixed(0)}%)
-            </div>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-size:13px; font-weight:800; color:var(--gold);">MAE ${t.avgMae.toFixed(1)}점</div>
-            <div style="font-size:11px; color:var(--silver-dim);">편차 ${(t.avgBias >= 0 ? "+" : "") + t.avgBias.toFixed(1)}</div>
-          </div>
-        </div>
-      `).join("");
     }
 
     loadAllData();
