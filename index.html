@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#000000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>SCOPE · SPORTS DATA ENGINE</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<html lang="ko"><head>
+  <meta charset="UTF-8" data-keep="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-keep="1">
+  <meta name="theme-color" content="#000000" data-keep="1">
+  <meta name="apple-mobile-web-app-capable" content="yes" data-keep="1">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-keep="1">
+  <title data-keep="1">SCOPE · SPORTS DATA ENGINE</title>
+  <script src="https://cdn.tailwindcss.com" data-keep="1"></script>
+  <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" data-keep="1">
+  <link rel="preconnect" href="https://fonts.googleapis.com" data-keep="1">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;1,800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <style id="scope-core-style">
@@ -130,6 +129,9 @@
 </head>
 <body class="bg-[#000000] text-white min-h-screen flex justify-center">
 
+  <!-- Preview-Only Clean Deploy Toolbar (Automatically stripped on copy/download & hidden on GitHub Pages) -->
+  
+
   <!-- Mobile App Shell -->
   <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen bg-[#000000] flex flex-col border-x border-[#161922] shadow-2xl">
 
@@ -151,12 +153,10 @@
         <!-- Right Controls: Live/ReadOnly Indicator, Tier Switcher, Tutorial(?), Info(i) -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="conn-pill-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[9.5px] font-extrabold text-[#9ca3af] cursor-pointer" title="실시간 데이터 연결 상태">
-            <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-[#60a5fa] animate-pulse"></span>
-            <span id="conn-txt">SYNC</span>
+            <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-[#30d158] shadow-[0_0_6px_#30d158]"></span>
+            <span id="conn-txt" class="text-[#4ade80]">LIVE</span>
           </button>
-          <button id="header-tier-btn" type="button" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-white/5 text-[#d1d5db] border-white/15 hover:bg-white/10 cursor-pointer" title="등급 체험 전환 (BASIC / PRO / PREMIUM)">
-            BASIC
-          </button>
+          <button id="header-tier-btn" type="button" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-white/5 text-[#d1d5db] border-white/15 cursor-pointer" title="등급 체험 전환 (BASIC / PRO / PREMIUM)">BASIC</button>
           <button id="open-tutorial-btn" type="button" class="w-7 h-7 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/35 flex items-center justify-center text-[#60a5fa] hover:text-white text-[12px] font-black transition-colors cursor-pointer" aria-label="튜토리얼 보기" title="화면 사용 튜토리얼">
             ?
           </button>
@@ -175,7 +175,7 @@
         <button type="button" data-league="NBA" class="league-btn flex items-center justify-center py-1.5 px-1 rounded-xl text-[11.5px] font-extrabold transition-all bg-white text-black shadow-sm cursor-pointer">NBA</button>
         <button type="button" data-league="KBL" class="league-btn flex items-center justify-center py-1.5 px-1 rounded-xl text-[11.5px] font-bold transition-all text-[#8e8e93] hover:text-white cursor-pointer">KBL</button>
         <button type="button" data-league="WKBL" class="league-btn flex items-center justify-center py-1.5 px-1 rounded-xl text-[11.5px] font-bold transition-all text-[#8e8e93] hover:text-white cursor-pointer">WKBL</button>
-        <button type="button" data-league="BLEAGUE" class="league-btn flex items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-bold transition-all text-[#8e8e93] hover:text-white cursor-pointer">B.LEAGUE</button>
+        <button type="button" data-league="BLEAGUE" class="league-btn flex items-center justify-center py-1.5 px-1 rounded-xl text-[11.5px] font-bold transition-all text-[#8e8e93] hover:text-white cursor-pointer">B.LEAGUE</button>
       </div>
     </header>
 
@@ -560,87 +560,6 @@
   <script id="scope-app-script">
     (() => {
       // =========================================================================
-      // 0-A. CLEAN SOURCE SNAPSHOT CAPTURE (Before runtime DOM mutations)
-      // =========================================================================
-      const INITIAL_APP_SHELL_HTML = document.getElementById('app-shell')
-        ? document.getElementById('app-shell').outerHTML
-        : '';
-      const INITIAL_SCRIPT_HTML = document.getElementById('scope-app-script')
-        ? document.getElementById('scope-app-script').outerHTML
-        : '';
-
-      function buildCleanIndexHtml() {
-        const headNodes = Array.from(document.head.querySelectorAll('[data-keep="1"]'))
-          .map(el => el.outerHTML.replace(/\sdata-keep="1"/g, ''))
-          .join('\n  ');
-        return [
-          '<!DOCTYPE html>',
-          '<html lang="ko">',
-          '<head>',
-          '  ' + headNodes,
-          '</head>',
-          '<body class="bg-[#000000] text-white min-h-screen flex justify-center">',
-          '',
-          '  <!-- Mobile App Shell -->',
-          '  ' + INITIAL_APP_SHELL_HTML,
-          '',
-          '  ' + INITIAL_SCRIPT_HTML,
-          '</body>',
-          '</html>'
-        ].join('\n');
-      }
-
-      function copyCleanIndexHtml() {
-        try {
-          const cleanCode = buildCleanIndexHtml();
-          const ta = document.createElement('textarea');
-          ta.value = cleanCode;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-9999px';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          ta.setSelectionRange(0, cleanCode.length);
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-
-          const btn = document.getElementById('btn-copy-clean-code');
-          if (ok) {
-            const lines = cleanCode.split('\n').length;
-            if (btn) {
-              btn.textContent = `✅ 복사 완료 (${lines}줄)`;
-              setTimeout(() => { btn.textContent = '📋 코드 원클릭 복사'; }, 2200);
-            }
-            showToast(`깨끗한 index.html 전체(${lines}줄) 복사 완료! GitHub에 Ctrl+V 하세요.`);
-          } else {
-            showToast('복사가 차단되었습니다. 오른쪽 [index.html 저장] 버튼을 이용해 주세요.');
-          }
-        } catch (err) {
-          showToast('복사 중 오류가 발생했습니다. [index.html 저장] 버튼을 이용해 주세요.');
-        }
-      }
-
-      function downloadCleanIndexHtml() {
-        try {
-          const cleanCode = buildCleanIndexHtml();
-          const blob = new Blob([cleanCode], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'index.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('index.html 파일이 PC 다운로드 폴더에 저장되었습니다.');
-        } catch (err) {
-          showToast('파일 저장 중 오류가 발생했습니다.');
-        }
-      }
-
-      // =========================================================================
       // 0. SUPABASE READ-ONLY CONFIG & 3-TIER EMERGENCY FALLBACK CONSTANTS
       // =========================================================================
       const SUPABASE_URL = 'https://pipvltyspjwztgrurnjg.supabase.co';
@@ -716,13 +635,187 @@
         WAS: { name: '워싱턴 위저즈', short: '워싱턴', conf: 'E', bg: '#002B5C', border: '#E31837', text: '#FFFFFF' }
       };
 
+      const ABBR_ALIAS = {
+        GS: 'GSW', NO: 'NOP', NY: 'NYK', SA: 'SAS',
+        UTAH: 'UTA', WSH: 'WAS', PHO: 'PHX', BKN: 'BKN', BRK: 'BKN', CHO: 'CHA'
+      };
+
       function shortCode(c) {
-        return String(c || 'NBA').replace(/^NBA_/, '').trim().toUpperCase();
+        const cleaned = String(c || 'NBA').replace(/^NBA_/, '').trim().toUpperCase();
+        return ABBR_ALIAS[cleaned] || cleaned;
+      }
+
+      // 04_로스터DB 한글 구단명 -> NBA 3글자 표준 코드 매핑
+      const KO_TEAM_ENTRIES = [
+        ['오클라호마', 'OKC'], ['클리블랜드', 'CLE'], ['보스턴', 'BOS'], ['덴버', 'DEN'],
+        ['뉴욕', 'NYK'], ['휴스턴', 'HOU'], ['멤피스', 'MEM'], ['레이커스', 'LAL'],
+        ['댈러스', 'DAL'], ['올랜도', 'ORL'], ['밀워키', 'MIL'], ['마이애미', 'MIA'],
+        ['골든스테이트', 'GSW'], ['미네소타', 'MIN'], ['클리퍼스', 'LAC'], ['피닉스', 'PHX'],
+        ['애틀랜타', 'ATL'], ['인디애나', 'IND'], ['샌안토니오', 'SAS'], ['디트로이트', 'DET'],
+        ['새크라멘토', 'SAC'], ['시카고', 'CHI'], ['브루클린', 'BKN'], ['필라델피아', 'PHI'],
+        ['포틀랜드', 'POR'], ['토론토', 'TOR'], ['샬럿', 'CHA'], ['유타', 'UTA'],
+        ['뉴올리언스', 'NOP'], ['워싱턴', 'WAS']
+      ];
+
+      function resolveTeamCode(rawCode, rawKoName) {
+        const direct = shortCode(rawCode || '');
+        if (direct && TEAM_META[direct]) return direct;
+        const ko = String(rawKoName || rawCode || '').trim();
+        for (const [kw, code] of KO_TEAM_ENTRIES) {
+          if (ko.includes(kw)) return code;
+        }
+        return direct || 'NBA';
       }
 
       function getTeamMeta(code) {
         const k = shortCode(code);
         return TEAM_META[k] || { name: k, short: k, conf: 'E', bg: '#22262f', border: '#64748b', text: '#ffffff' };
+      }
+
+      function normPlayerKey(name) {
+        return String(name || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      }
+
+      function parseNum(v, fallback = 0) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function normalizeInjuryStatus(raw) {
+        const s = String(raw || '').toUpperCase().trim();
+        if (!s) return '';
+        if (s.includes('OUT') || s === 'O' || s.includes('결장') || s.includes('장기')) return 'OUT';
+        if (s.includes('DOUBT') || s.includes('GTD') || s.includes('QUEST') || s.includes('DTD') || s.includes('의심') || s.includes('출전불투명')) return 'GTD';
+        return '';
+      }
+
+      // Supabase 실제 로스터(04_로스터DB) + 부상자(player_injuries) 바인딩 빌더 (중복 제거 포함)
+      function buildLiveTeamRosterAndInjuries(teamCode, idPrefix, rostersByTeam, injuriesByTeam) {
+        const k = shortCode(teamCode);
+        const rawRosters = (rostersByTeam && rostersByTeam[k]) ? rostersByTeam[k] : [];
+        const rawInjuries = (injuriesByTeam && injuriesByTeam[k]) ? injuriesByTeam[k] : [];
+
+        const injMap = new Map();
+        rawInjuries.forEach(row => {
+          const name = String(row.player_name_en || row.player_name || row.player_name_ko || row.name || '').trim();
+          if (!name) return;
+          const st = normalizeInjuryStatus(row.status || row.injury_status || row.designation || (row.is_out ? 'OUT' : ''));
+          if (!st) return;
+          const key = normPlayerKey(name);
+          const ppg = parseNum(row.l5_pts ?? row.ppg ?? row.avg_pts ?? row.pts, 0);
+          const pen = Math.abs(parseNum(row.out_penalty ?? row.impact ?? row.penalty, 0));
+          if (!injMap.has(key) || st === 'OUT') {
+            injMap.set(key, { name, status: st, ppg, impact: pen });
+          }
+        });
+
+        if (rawRosters.length > 0) {
+          const seen = new Set();
+          const parsed = [];
+
+          rawRosters.forEach(row => {
+            if (row.is_active === false || String(row.is_active).toUpperCase() === 'FALSE') return;
+            const name = String(row.player_name_en || row.player_name || row.player_name_ko || row.name || '').trim();
+            if (!name) return;
+            const key = normPlayerKey(name);
+            if (seen.has(key)) return;
+            seen.add(key);
+
+            const roleRaw = String(row.role || row.depth_role || row.player_role || row.tier || row.position || '').trim();
+            const isStarter = roleRaw.includes('주전') || roleRaw.toUpperCase().includes('START') || row.is_starter === true;
+            const isLongOut = row.is_long_term_out === true || String(row.is_long_term_out).toUpperCase() === 'TRUE';
+            const l5Pts = parseNum(row.l5_pts ?? row.ppg ?? row.avg_pts, 0);
+            const rawPen = Math.abs(parseNum(row.out_penalty ?? row.impact, 0));
+            const injInfo = injMap.get(key);
+            const status = injInfo ? injInfo.status : (isLongOut ? 'OUT' : normalizeInjuryStatus(row.status || row.injury_status));
+            const impact = +(rawPen > 0 ? rawPen : (injInfo && injInfo.impact > 0 ? injInfo.impact : Math.max(1.2, +(l5Pts * 0.22).toFixed(1)))).toFixed(1);
+
+            parsed.push({
+              key,
+              name,
+              isStarter,
+              role: status ? `${roleRaw || '로테이션'} · 부상` : (roleRaw || '주전'),
+              status: status || '',
+              ppg: +(l5Pts > 0 ? l5Pts : (injInfo ? injInfo.ppg : 0)).toFixed(1),
+              impact,
+              defaultOn: status !== 'OUT',
+              radarDelta: [
+                -Math.min(13, Math.max(2, Math.round(impact * 1.4))),
+                -Math.min(10, Math.max(1, Math.round(impact * 0.9))),
+                -Math.min(11, Math.max(1, Math.round(impact * 1.0))),
+                -Math.min(10, Math.max(1, Math.round(impact * 0.8))),
+                -Math.min(7, Math.max(1, Math.round(impact * 0.7))),
+                -2
+              ],
+              statDelta: [
+                -impact,
+                +(impact * 0.22).toFixed(1),
+                -(impact * 0.16).toFixed(1),
+                -(impact * 0.14).toFixed(1),
+                -(impact * 0.35).toFixed(1)
+              ]
+            });
+          });
+
+          const starters = parsed.filter(p => p.isStarter).slice(0, 5);
+          if (starters.length < 5) {
+            const extras = parsed
+              .filter(p => !starters.includes(p) && p.status !== 'OUT')
+              .sort((a, b) => (b.impact + b.ppg * 0.1) - (a.impact + a.ppg * 0.1));
+            while (starters.length < 5 && extras.length > 0) starters.push(extras.shift());
+          }
+
+          const selectedKeys = new Set(starters.map(p => p.key));
+          const injPlayers = [];
+          parsed.filter(p => p.status && !selectedKeys.has(p.key)).forEach(p => {
+            selectedKeys.add(p.key);
+            injPlayers.push(p);
+          });
+          injMap.forEach((info, key) => {
+            if (!selectedKeys.has(key)) {
+              selectedKeys.add(key);
+              const imp = +(info.impact > 0 ? info.impact : Math.max(1.5, info.ppg * 0.2)).toFixed(1);
+              injPlayers.push({
+                key,
+                name: info.name,
+                isStarter: false,
+                role: '로테이션 · 부상',
+                status: info.status,
+                ppg: +info.ppg.toFixed(1),
+                impact: imp,
+                defaultOn: info.status !== 'OUT',
+                radarDelta: [-4, -3, -3, -3, -2, -1],
+                statDelta: [-imp, +(imp * 0.2).toFixed(1), -0.4, -0.4, -0.9]
+              });
+            }
+          });
+
+          const combined = [...starters, ...injPlayers].map((p, i) => ({
+            ...p,
+            id: `${idPrefix}_${i}`
+          }));
+
+          const cardInjuries = combined
+            .filter(p => p.status === 'OUT' || p.status === 'GTD')
+            .sort((a, b) => (b.ppg || b.impact) - (a.ppg || a.impact))
+            .slice(0, 3)
+            .map(p => ({ name: p.name, ppg: p.ppg, status: p.status }));
+
+          return { players: combined, injuries: cardInjuries, hasLiveRoster: true };
+        }
+
+        const fallbackPlayers = buildTeamRoster(k, idPrefix);
+        if (injMap.size > 0) {
+          const cardInjuries = Array.from(injMap.values())
+            .slice(0, 3)
+            .map(i => ({ name: i.name, ppg: +i.ppg.toFixed(1), status: i.status }));
+          return { players: fallbackPlayers, injuries: cardInjuries, hasLiveRoster: false };
+        }
+
+        const presetInj = ROSTER_PRESETS[k]
+          ? fallbackPlayers.filter(p => !p.defaultOn).map(p => ({ name: p.name, ppg: p.ppg, status: p.status || 'OUT' }))
+          : [];
+        return { players: fallbackPlayers, injuries: presetInj, hasLiveRoster: false };
       }
 
       // 주전 5인 + 주요 부상자 프리셋
@@ -806,8 +899,7 @@
           { id: `${idPrefix}_1`, name: `${m.short} 주전 SG`, role: 'SG · 주전', ppg: 17.6, impact: 3.5, defaultOn: true, radarDelta: [-6,-3,-6,-2,-3,-1], statDelta: [-3.5,0.6,-0.6,-0.8,-0.9] },
           { id: `${idPrefix}_2`, name: `${m.short} 주전 SF`, role: 'SF · 주전', ppg: 15.2, impact: 3.0, defaultOn: true, radarDelta: [-5,-4,-4,-3,-3,-1], statDelta: [-3.0,0.8,-0.5,-0.5,-1.2] },
           { id: `${idPrefix}_3`, name: `${m.short} 주전 PF`, role: 'PF · 주전', ppg: 18.8, impact: 4.2, defaultOn: true, radarDelta: [-7,-5,-3,-6,-4,-2], statDelta: [-4.2,1.1,-0.7,-0.4,-2.0] },
-          { id: `${idPrefix}_4`, name: `${m.short} 주전 C`, role: 'C · 주전', ppg: 14.1, impact: 3.4, defaultOn: true, radarDelta: [-4,-7,-1,-8,-3,-1], statDelta: [-3.4,1.4,-0.5,-0.1,-2.6] },
-          { id: `${idPrefix}_5`, name: `${m.short} 주요 부상자`, role: '로테이션 · 부상', status: 'GTD', ppg: 11.5, impact: 2.2, defaultOn: false, radarDelta: [-3,-2,-3,-2,-2,-1], statDelta: [-2.2,0.5,-0.4,-0.4,-0.8] }
+          { id: `${idPrefix}_4`, name: `${m.short} 주전 C`, role: 'C · 주전', ppg: 14.1, impact: 3.4, defaultOn: true, radarDelta: [-4,-7,-1,-8,-3,-1], statDelta: [-3.4,1.4,-0.5,-0.1,-2.6] }
         ];
       }
 
@@ -1134,12 +1226,12 @@
       let savedBeforeTutorial = null;
 
       // =========================================================================
-      // 4. SUPABASE LIVE LOADER + 3-TIER EMERGENCY READ-ONLY FALLBACK
+      // 4. SUPABASE REAL-TIME SYNC & 3-TIER EMERGENCY READ-ONLY RECOVERY
       // =========================================================================
       function formatKoreanDateLabel(ymd, isLatest) {
         if (!ymd) return isLatest ? '오늘의 경기' : '어제 경기';
         const parts = String(ymd).split('-').map(Number);
-        if (parts.length !== 3) return ymd;
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return ymd;
         const d = new Date(parts[0], parts[1] - 1, parts[2]);
         const days = ['일', '월', '화', '수', '목', '금', '토'];
         const mm = String(parts[1]).padStart(2, '0');
@@ -1147,7 +1239,7 @@
         return `${mm}.${dd} (${days[d.getDay()]}) ${isLatest ? '오늘의 경기' : '어제 경기'}`;
       }
 
-      function setConnectionUI(mode, bannerText = '') {
+      function setConnectionUI(mode, bannerText) {
         state.connMode = mode;
         const dot = document.getElementById('conn-dot');
         const txt = document.getElementById('conn-txt');
@@ -1160,13 +1252,13 @@
             txt.textContent = 'LIVE';
             txt.className = 'text-[#4ade80]';
           } else if (mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE') {
-            dot.className = 'w-1.5 h-1.5 rounded-full bg-[#f59e0b]';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-[#ead5a3]';
             txt.textContent = '읽기전용';
-            txt.className = 'text-[#fbbf24]';
+            txt.className = 'text-[#ead5a3]';
           } else if (mode === 'DEMO') {
             dot.className = 'w-1.5 h-1.5 rounded-full bg-[#9ca3af]';
-            txt.textContent = '샘플';
-            txt.className = 'text-[#cbd5e1]';
+            txt.textContent = 'DEMO';
+            txt.className = 'text-[#9ca3af]';
           } else {
             dot.className = 'w-1.5 h-1.5 rounded-full bg-[#60a5fa] animate-pulse';
             txt.textContent = 'SYNC';
@@ -1174,17 +1266,32 @@
           }
         }
 
-        if (banner && bTxt) {
-          if (mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE') {
-            bTxt.textContent = bannerText || '비상 읽기 전용 모드 가동 중 · 저장된 최신 예측 스냅샷을 표시합니다.';
-            banner.classList.remove('hidden');
-          } else {
-            banner.classList.add('hidden');
-          }
+        if (banner) {
+          const showBanner = mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE';
+          banner.classList.toggle('hidden', !showBanner);
+          if (showBanner && bTxt && bannerText) bTxt.textContent = bannerText;
         }
       }
 
-      function applyDataset(snaps, revs, summary) {
+      function applyDataset(snaps, revs, summary, rosters = [], injuries = []) {
+        // 팀별 로스터 & 부상자 사전 그룹핑
+        const rostersByTeam = {};
+        if (Array.isArray(rosters)) {
+          rosters.forEach(r => {
+            const tc = resolveTeamCode(r.team_code || r.team_abbr || r.team, r.team_name_ko || r.team_name);
+            if (!rostersByTeam[tc]) rostersByTeam[tc] = [];
+            rostersByTeam[tc].push(r);
+          });
+        }
+        const injuriesByTeam = {};
+        if (Array.isArray(injuries)) {
+          injuries.forEach(r => {
+            const tc = resolveTeamCode(r.team_code || r.team_abbr || r.team, r.team_name_ko || r.team_name);
+            if (!injuriesByTeam[tc]) injuriesByTeam[tc] = [];
+            injuriesByTeam[tc].push(r);
+          });
+        }
+
         if (Array.isArray(snaps) && snaps.length > 0) {
           // 내일 경기 제외, 최신 2일(어제·오늘)만 고정 노출
           const sortedDates = [...new Set(snaps.map(s => s.game_date).filter(Boolean))].sort();
@@ -1195,17 +1302,27 @@
           }));
           state.dateIdx = state.dates.length - 1;
 
-          const filteredSnaps = snaps.filter(s => twoDates.includes(s.game_date));
-          state.games = filteredSnaps.map((s, idx) => {
+          // (game_date + home + away) 기준 중복 경기 카드 원천 차단 (is_locked 우선)
+          const dedupMap = new Map();
+          snaps.filter(s => twoDates.includes(s.game_date)).forEach(s => {
+            const hc = resolveTeamCode(s.home_team_code, s.matchup);
+            const ac = resolveTeamCode(s.away_team_code, '');
+            const key = `${s.game_date}_${hc}_${ac}`;
+            const prev = dedupMap.get(key);
+            if (!prev || (s.is_locked && !prev.is_locked)) {
+              dedupMap.set(key, s);
+            }
+          });
+
+          const uniqueSnaps = Array.from(dedupMap.values());
+          state.games = uniqueSnaps.map((s, idx) => {
             const hc = shortCode(s.home_team_code);
             const ac = shortCode(s.away_team_code);
             const id = `sb_${s.game_date}_${hc}_${ac}_${idx}`;
             const hs = Number(s.home_proj_score ?? 112.0);
             const as = Number(s.away_proj_score ?? 110.0);
-            const hRoster = buildTeamRoster(hc, `${id}_h`);
-            const aRoster = buildTeamRoster(ac, `${id}_a`);
-            const hInj = hRoster.filter(p => !p.defaultOn).map(p => ({ name: p.name, ppg: p.ppg }));
-            const aInj = aRoster.filter(p => !p.defaultOn).map(p => ({ name: p.name, ppg: p.ppg }));
+            const hBuilt = buildLiveTeamRosterAndInjuries(hc, `${id}_h`, rostersByTeam, injuriesByTeam);
+            const aBuilt = buildLiveTeamRosterAndInjuries(ac, `${id}_a`, rostersByTeam, injuriesByTeam);
 
             return {
               id,
@@ -1217,8 +1334,8 @@
               baseAwayScore: as,
               homeSchedule: s.home_b2b ? { label: '홈 B2B', tone: 'fatigue' } : { label: '정상 휴식', tone: 'good' },
               awaySchedule: s.away_b2b ? { label: '원정 B2B', tone: 'fatigue' } : { label: '1일 휴식', tone: 'neutral' },
-              homeInjuries: hInj.length ? hInj : [{ name: s.status_note || '최신 라인업 확인', ppg: 0.0 }],
-              awayInjuries: aInj.length ? aInj : [{ name: '최신 라인업 확인', ppg: 0.0 }],
+              homeInjuries: hBuilt.injuries,
+              awayInjuries: aBuilt.injuries,
               referees: [
                 { name: 'S. Foster', style: '엄격' },
                 { name: 'M. Davis', style: '중립' },
@@ -1228,8 +1345,9 @@
               awayRadar: [Math.min(96, Math.max(60, Math.round(as - 28))), 77, 79, 78, 80, 75],
               homeStats: { pts: +(hs + 1.2).toFixed(1), opp: +(as + 0.4).toFixed(1), fg: 47.6, tp: 37.2, reb: 44.5 },
               awayStats: { pts: +(as + 1.1).toFixed(1), opp: +(hs + 0.5).toFixed(1), fg: 47.1, tp: 36.8, reb: 43.9 },
-              homePlayers: hRoster,
-              awayPlayers: aRoster
+              homePlayers: hBuilt.players,
+              awayPlayers: aBuilt.players,
+              hasLiveRoster: hBuilt.hasLiveRoster || aBuilt.hasLiveRoster
             };
           });
           registerPlayerDefaults(state.games);
@@ -1238,24 +1356,33 @@
         }
 
         if (Array.isArray(revs) && revs.length > 0) {
-          state.reviews = revs.map((r, i) => ({
-            id: r.game_id || `rev_${i}`,
-            date: r.game_date || '2026-12-24',
-            home: shortCode(r.home_team_code),
-            away: shortCode(r.away_team_code),
-            predH: Number(r.pred_home_score ?? 0),
-            predA: Number(r.pred_away_score ?? 0),
-            actH: Number(r.actual_home_score ?? 0),
-            actA: Number(r.actual_away_score ?? 0),
-            hit: !!r.is_winner_hit,
-            err: Number(r.mae ?? 0),
-            comment: r.axis_4_6_impact || (r.is_big_miss
-              ? `마진 오차 ${r.mae}점 발생(집중 복기 대상). 후반 야투 편차 및 페이스 변화를 복기 원장에 기록.`
-              : `예상 흐름과 실제 결과가 마진 오차 ${r.mae}점으로 안정적 일치.`),
-            feedback: r.is_big_miss
-              ? '데이비드 공식 최근 5경기 폼 및 6축 변동성 계수 점검 대상 반영.'
-              : '현행 팀 티어·최근 5경기 폼 가중치 유지.'
-          }));
+          const revSeen = new Set();
+          state.reviews = [];
+          revs.forEach((r, i) => {
+            const hc = shortCode(r.home_team_code);
+            const ac = shortCode(r.away_team_code);
+            const rKey = `${r.game_date || ''}_${hc}_${ac}`;
+            if (revSeen.has(rKey)) return;
+            revSeen.add(rKey);
+            state.reviews.push({
+              id: r.game_id || `rev_${i}`,
+              date: r.game_date || '2026-12-24',
+              home: hc,
+              away: ac,
+              predH: Number(r.pred_home_score ?? 0),
+              predA: Number(r.pred_away_score ?? 0),
+              actH: Number(r.actual_home_score ?? 0),
+              actA: Number(r.actual_away_score ?? 0),
+              hit: !!r.is_winner_hit,
+              err: Number(r.mae ?? 0),
+              comment: r.axis_4_6_impact || (r.is_big_miss
+                ? `마진 오차 ${r.mae}점 발생(집중 복기 대상). 후반 야투 편차 및 페이스 변화를 복기 원장에 기록.`
+                : `예상 흐름과 실제 결과가 마진 오차 ${r.mae}점으로 안정적 일치.`),
+              feedback: r.is_big_miss
+                ? '데이비드 공식 최근 5경기 폼 및 6축 변동성 계수 점검 대상 반영.'
+                : '현행 팀 티어·최근 5경기 폼 가중치 유지.'
+            });
+          });
           if (state.reviews[0]) state.expandedReviewId = state.reviews[0].id;
         }
 
@@ -1271,31 +1398,44 @@
         return res.json();
       }
 
+      async function sbFetchOptional(path, signal) {
+        try {
+          const data = await sbFetchWithTimeout(path, signal);
+          return Array.isArray(data) ? data : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
       async function loadDataWithEmergencyRecovery(manualToast = false) {
         setConnectionUI('SYNC');
         const now = new Date();
         const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-        // 1단계: Supabase 실시간 조회 (4초 타임아웃)
+        // 1단계: Supabase 실시간 조회 (예측 + 복기 + 45일 요약 + 실제 로스터 + 실제 부상자 동시 수집)
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 4000);
-          const [snaps, revs, sumArr] = await Promise.all([
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          const [snaps, revs, sumArr, teamRosters, altRosters, injuries] = await Promise.all([
             sbFetchWithTimeout('prediction_snapshots?league=eq.NBA&select=league,game_date,tipoff_kst,home_team_code,away_team_code,matchup,home_proj_score,away_proj_score,proj_total,final_margin,predicted_winner,home_b2b,away_b2b,status_note,is_locked&order=game_date.desc,tipoff_kst.asc&limit=120', ctrl.signal),
             sbFetchWithTimeout('game_reviews?league=eq.NBA&select=game_id,game_date,home_team_code,away_team_code,pred_home_score,pred_away_score,pred_margin,pred_total,pred_winner,actual_home_score,actual_away_score,actual_margin,actual_total,actual_winner,mae,total_error,is_winner_hit,is_big_miss,axis_4_6_impact&order=game_date.desc&limit=200', ctrl.signal),
-            sbFetchWithTimeout('v_nba_review_45d_summary?league=eq.NBA&limit=1', ctrl.signal)
+            sbFetchWithTimeout('v_nba_review_45d_summary?league=eq.NBA&limit=1', ctrl.signal),
+            sbFetchOptional('team_rosters?select=*&limit=800', ctrl.signal),
+            sbFetchOptional('rosters?select=*&limit=800', ctrl.signal),
+            sbFetchOptional('player_injuries?select=*&limit=500', ctrl.signal)
           ]);
           clearTimeout(timer);
 
+          const rosters = teamRosters.length ? teamRosters : altRosters;
           const summary = (Array.isArray(sumArr) && sumArr[0]) ? sumArr[0] : null;
           if ((snaps && snaps.length) || (revs && revs.length)) {
-            applyDataset(snaps, revs, summary);
+            applyDataset(snaps, revs, summary, rosters, injuries);
             state.lastSyncTime = hhmm;
             try {
-              localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary }));
+              localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary, rosters, injuries }));
             } catch (e) {}
             setConnectionUI('LIVE');
-            if (manualToast) showToast('Supabase 실시간 NBA 데이터를 불러왔습니다.');
+            if (manualToast) showToast(`Supabase 실시간 NBA 연동 완료 (로스터 ${rosters.length}명 · 부상 ${injuries.length}건)`);
             renderCurrentView();
             return;
           }
@@ -1309,7 +1449,7 @@
           if (res.ok) {
             const snap = await res.json();
             if (snap && (snap.snaps || snap.revs)) {
-              applyDataset(snap.snaps || [], snap.revs || [], snap.summary || null);
+              applyDataset(snap.snaps || [], snap.revs || [], snap.summary || null, snap.rosters || [], snap.injuries || []);
               state.lastSyncTime = snap.savedAt || hhmm;
               try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(snap)); } catch (e) {}
               setConnectionUI('READ_ONLY_SNAPSHOT', '비상 읽기 전용 모드(스냅샷) · 서버 복구 전까지 당일 예측 데이터를 안전하게 열람할 수 있습니다.');
@@ -1328,7 +1468,7 @@
           if (raw) {
             const cached = JSON.parse(raw);
             if (cached && (cached.snaps || cached.revs)) {
-              applyDataset(cached.snaps || [], cached.revs || [], cached.summary || null);
+              applyDataset(cached.snaps || [], cached.revs || [], cached.summary || null, cached.rosters || [], cached.injuries || []);
               state.lastSyncTime = cached.savedAt || hhmm;
               setConnectionUI('READ_ONLY_CACHE', `오프라인 읽기 전용 모드 · 마지막 정상 수신(${state.lastSyncTime}) 데이터를 표시 중입니다.`);
               if (manualToast) showToast('기기 로컬 캐시(읽기 전용) 데이터를 불러왔습니다.');
@@ -1644,12 +1784,12 @@
 
                     <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.07] text-[11px]">
                       <div>
-                        <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>활약</span></div>
-                        ${g.homeInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('')}
+                        <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>L5 평득</span></div>
+                        ${g.homeInjuries.length ? g.homeInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.status ? `<span class="text-[9px] font-extrabold mr-1 ${i.status === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${i.status}</span>` : ''}${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('') : '<div class="py-0.5 text-[#6b7280] text-[10.5px]">주요 부상자 없음</div>'}
                       </div>
                       <div class="border-l border-white/[0.06] pl-3">
-                        <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>활약</span></div>
-                        ${g.awayInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('')}
+                        <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>L5 평득</span></div>
+                        ${g.awayInjuries.length ? g.awayInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.status ? `<span class="text-[9px] font-extrabold mr-1 ${i.status === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${i.status}</span>` : ''}${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('') : '<div class="py-0.5 text-[#6b7280] text-[10.5px]">주요 부상자 없음</div>'}
                       </div>
                     </div>
                   </div>`;
@@ -1826,7 +1966,7 @@
                     <div class="flex items-center justify-between bg-[#141822] border border-white/[0.07] rounded-xl px-3 py-2 ${isOn ? '' : 'opacity-55'}">
                       <div>
                         <div class="text-[12.5px] font-extrabold text-white">${p.name} <span class="text-[10px] font-semibold text-[#8e8e93]">${p.role}</span>${injBadge}</div>
-                        <div class="text-[10.5px] text-[#9ca3af]">평균 ${p.ppg}점 · 영향력 ±${p.impact}점</div>
+                        <div class="text-[10.5px] text-[#9ca3af]">L5 평득 ${p.ppg > 0 ? `${p.ppg}점` : '-'} · 결장 차감 ±${p.impact}점</div>
                       </div>
                       <button type="button" data-pid="${p.id}" class="p-toggle toggle-track ${isOn ? 'on-green' : ''}"><span class="toggle-thumb"></span></button>
                     </div>`;
@@ -1842,7 +1982,7 @@
                     <div class="flex items-center justify-between bg-[#141822] border border-white/[0.07] rounded-xl px-3 py-2 ${isOn ? '' : 'opacity-55'}">
                       <div>
                         <div class="text-[12.5px] font-extrabold text-white">${p.name} <span class="text-[10px] font-semibold text-[#8e8e93]">${p.role}</span>${injBadge}</div>
-                        <div class="text-[10.5px] text-[#9ca3af]">평균 ${p.ppg}점 · 영향력 ±${p.impact}점</div>
+                        <div class="text-[10.5px] text-[#9ca3af]">L5 평득 ${p.ppg > 0 ? `${p.ppg}점` : '-'} · 결장 차감 ±${p.impact}점</div>
                       </div>
                       <button type="button" data-pid="${p.id}" class="p-toggle toggle-track ${isOn ? 'on-green' : ''}"><span class="toggle-thumb"></span></button>
                     </div>`;
@@ -2833,17 +2973,6 @@
       // 10. INITIALIZATION & GLOBAL EVENT BINDINGS
       // =========================================================================
       function initApp() {
-        const exportBar = document.getElementById('dev-export-bar');
-        if (exportBar && window.location.hostname.includes('github.io')) {
-          exportBar.remove();
-        }
-        const copyCodeBtn = document.getElementById('btn-copy-clean-code');
-        if (copyCodeBtn) copyCodeBtn.onclick = copyCleanIndexHtml;
-        const dlHtmlBtn = document.getElementById('btn-download-clean-html');
-        if (dlHtmlBtn) dlHtmlBtn.onclick = downloadCleanIndexHtml;
-        const hideBarBtn = document.getElementById('btn-hide-export-bar');
-        if (hideBarBtn && exportBar) hideBarBtn.onclick = () => exportBar.classList.add('hidden');
-
         const entrySym = document.getElementById('entry-ci-symbol');
         const hdrSym = document.getElementById('header-ci-symbol');
         if (entrySym) entrySym.innerHTML = getScopeL35Svg('entry_gold');
@@ -3024,5 +3153,8 @@
       }
     })();
   </script>
-</body>
-</html>
+
+  <!-- Preview-Only Clean Exporter Script (Strips Tailwind runtime CSS & toolbar before copying/saving) -->
+  
+
+</body></html>
