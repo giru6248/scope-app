@@ -2090,7 +2090,7 @@
         return 'bg-[#ef4444]/15 text-[#f87171]';
       }
 
-      function getTeamSeasonRecord(teamObj){const c=teamObj.code,s=state.teamFlowMap&&(state.teamFlowMap[`${c}_10G`]||state.teamFlowMap[`${c}_SEASON`]||state.teamFlowMap[`${c}_20G`]);if(s&&s.season_wins!=null&&s.season_losses!=null){const w=Number(s.season_wins),l=Number(s.season_losses);if(Number.isFinite(w)&&Number.isFinite(l)&&(w+l)>0){const p=w/(w+l);return{w,l,wpNum:p,wpStr:p.toFixed(3).replace(/^0/,''),isLiveRecord:true};}}const w=Number(teamObj.w||0),l=Number(teamObj.l||0),p=w/((w+l)||1);return{w,l,wpNum:p,wpStr:p.toFixed(3).replace(/^0/,''),isLiveRecord:false};} function getSortedTeams(f='ALL'){const b=f==='ALL'?[...TEAM_FLOW_DB]:TEAM_FLOW_DB.filter(t=>getTeamMeta(t.code).conf===f);return b.sort((a,b)=>{const ra=getTeamSeasonRecord(a),rb=getTeamSeasonRecord(b);return rb.wpNum!==ra.wpNum?rb.wpNum-ra.wpNum:rb.w!==ra.w?rb.w-ra.w:ra.l-rb.l;});} function renderTeamsList(container) {
+      function getTeamSeasonRecord(teamObj){const c=teamObj.code,s=state.teamFlowMap&&(state.teamFlowMap[`${c}_10G`]||state.teamFlowMap[`${c}_SEASON`]||state.teamFlowMap[`${c}_20G`]);if(s&&s.season_wins!=null&&s.season_losses!=null){const w=Number(s.season_wins),l=Number(s.season_losses);if(Number.isFinite(w)&&Number.isFinite(l)&&(w+l)>0){const p=w/(w+l);return{w,l,wpNum:p,wpStr:(p*100).toFixed(1)+'%',isLiveRecord:true};}}const w=Number(teamObj.w||0),l=Number(teamObj.l||0),p=w/((w+l)||1);return{w,l,wpNum:p,wpStr:(p*100).toFixed(1)+'%',isLiveRecord:false};} function getSortedTeams(f='ALL'){const b=f==='ALL'?[...TEAM_FLOW_DB]:TEAM_FLOW_DB.filter(t=>getTeamMeta(t.code).conf===f);return b.sort((a,b)=>{const ra=getTeamSeasonRecord(a),rb=getTeamSeasonRecord(b);return rb.wpNum!==ra.wpNum?rb.wpNum-ra.wpNum:rb.w!==ra.w?rb.w-ra.w:ra.l-rb.l;});} function renderTeamsList(container) {
         if (state.userTier !== 'PREMIUM') {
           container.innerHTML = `
             <div class="animate-view mt-8 bg-gradient-to-b from-[#13161f] to-[#0b0c10] border border-white/12 rounded-3xl p-6 text-center space-y-3">
@@ -2168,18 +2168,18 @@
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                ${flow.isLiveV4 ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#30d158]/15 text-[#4ade80] border border-[#30d158]/30">v4.0</span>' : ''}
+                
                 <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${badgeClass(flow.badge)}">${flow.stateLbl}</span>
               </div>
             </div>
 
             <div class="text-[10px] text-[#9ca3af] flex items-center gap-2.5">
               <span><span class="text-[#30d158] font-black">—</span> 최근 추세</span>
-              <span><span class="text-[#60a5fa]">■</span> SCOPE 추세 밴드(±1.5σ)</span>
-              <span><span class="text-[#ead5a3]">--</span> 기간 평균(${flow.mean.toFixed(1)})</span>
+              <span><span class="text-[#60a5fa]">■</span> 평소 경기력 범위</span>
+              <span><span class="text-[#ead5a3]">--</span> 기준점(평균 ${flow.mean.toFixed(1)})</span>
             </div>
 
-            <div class="band-box"><canvas id="${canvasId}"></canvas></div>
+            <div class="band-box"><canvas id="${canvasId}"></canvas></div><div class="text-[10px] text-[#94a3b8] bg-[#0b0e17] border border-white/[0.05] rounded-lg px-2.5 py-1.5 leading-snug">점선: 팀 기준점(평균) · <span class="text-[#4ade80] font-bold">초록 점/막대</span>: 기준점 이상(호조) · <span class="text-[#f87171] font-bold">빨강 점/막대</span>: 기준점 미만(부진)</div>
 
             <div class="grid grid-cols-3 gap-2 text-center">
               <div class="bg-[#141822] border border-white/[0.06] rounded-xl py-2 px-1">
@@ -2196,7 +2196,7 @@
               </div>
             </div>
 
-            <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-2.5 text-[11.5px] text-[#d1d5db] leading-relaxed">
+            <div class="bg-[#111520] border border-white/[0.06] rounded-xl overflow-hidden"><button type="button" onclick="const el=this.nextElementSibling;el.classList.toggle('hidden');this.querySelector('.tg-arrow').textContent=el.classList.contains('hidden')?'▼':'▲';" class="w-full px-3 py-2 flex items-center justify-between text-[11px] font-bold text-[#cbd5e1] hover:text-white cursor-pointer"><span>최근 10경기 흐름 기록 보기 (${flow.recent10g || teamObj.last10})</span><span class="tg-arrow text-[#60a5fa]">▼</span></button><div class="hidden border-t border-white/[0.06] px-3 py-2 space-y-1 text-[11px] tabular-nums">${flow.slice.slice(-10).map((v,idx)=>{const d=(v-flow.mean);return `<div class="flex items-center justify-between py-0.5"><span class="text-[#9ca3af]">${idx+1}경기</span><span class="font-bold text-white">지수 ${v.toFixed(1)}</span><span class="font-extrabold ${d>=0?'text-[#4ade80]':'text-[#f87171]'}">${d>=0?'▲ +':'▼ '}${d.toFixed(1)} (${d>=0?'호조':'부진'})</span></div>`;}).join('')}</div></div><div class="bg-[#141822] border border-white/[0.06] rounded-xl p-2.5 text-[11.5px] text-[#d1d5db] leading-relaxed">
               <span class="px-1.5 py-0.5 rounded bg-[#0a84ff]/20 text-[#60a5fa] text-[9.5px] font-extrabold mr-1.5">${flow.stateLbl} 진단</span>${flow.desc}
             </div>
           </div>`;
@@ -2229,13 +2229,7 @@
                 <span class="text-[12px] font-extrabold text-white">비교할 다른 팀 선택</span>
                 ${t2 ? `<button id="clear-cmp-btn" type="button" class="text-[10.5px] font-bold text-[#9ca3af] hover:text-white cursor-pointer">비교 해제</button>` : ''}
               </div>
-              <div class="flex flex-wrap gap-1.5">
-                ${(t1.featuredOpp || ['BOS', 'LAL']).map(oc => `
-                  <button type="button" data-opp="${oc}" class="quick-opp-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border cursor-pointer ${state.compareTeamCode === oc ? 'bg-[#0a84ff] text-white border-[#38bdf8]' : 'bg-white/5 text-[#d1d5db] border-white/10 hover:border-white/25'}">
-                    ${oc} ${getTeamMeta(oc).short} 비교
-                  </button>
-                `).join('')}
-              </div>
+              
               <select id="cmp-team-select" class="w-full bg-[#090c12] border border-white/15 rounded-xl px-3 py-2 text-[12px] font-bold text-white">
                 <option value="">비교할 다른 팀 선택...</option>
                 ${getSortedTeams('ALL').filter(x => x.code !== t1.code).map(x => `<option value="${x.code}" ${state.compareTeamCode === x.code ? 'selected' : ''}>${x.code} · ${getTeamMeta(x.code).name} (${getTeamSeasonRecord(x).w}승 ${getTeamSeasonRecord(x).l}패)</option>`).join('')}
@@ -2302,38 +2296,42 @@
         const pts = flow.slice;
         const min = Math.min(...pts, flow.lower) - 2.2;
         const max = Math.max(...pts, flow.upper) + 2.2;
-        const toX = i => 16 + (i / (pts.length - 1)) * (w - 46);
-        const toY = v => 12 + (1 - (v - min) / (max - min)) * (h - 52);
+        const plotW = w - 46;
+        const toX = i => 16 + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+        const toY = v => 12 + (1 - (v - min) / (max - min)) * (h - 54);
 
         ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1;
         ctx.fillStyle = '#64748b'; ctx.font = '700 9.5px Pretendard';
         [0.15, 0.5, 0.85].forEach(r => {
-          const y = 12 + r * (h - 52);
+          const y = 12 + r * (h - 54);
           ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(w - 30, y); ctx.stroke();
           ctx.fillText((max - r * (max - min)).toFixed(0), w - 25, y + 3);
         });
 
         const yUp = toY(flow.upper), yLow = toY(flow.lower), yMean = toY(flow.mean);
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.18)';
-        ctx.fillRect(16, yUp, w - 46, yLow - yUp);
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.45)'; ctx.lineWidth = 1;
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.22)';
+        ctx.fillRect(16, yUp, plotW, yLow - yUp);
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.85)'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(16, yUp); ctx.lineTo(w - 30, yUp); ctx.moveTo(16, yLow); ctx.lineTo(w - 30, yLow); ctx.stroke();
 
         ctx.beginPath(); ctx.moveTo(16, yMean); ctx.lineTo(w - 30, yMean);
-        ctx.strokeStyle = '#ead5a3'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#ead5a3'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
 
         ctx.beginPath();
         pts.forEach((v, i) => { const x = toX(i), y = toY(v); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
-        ctx.strokeStyle = '#30d158'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.stroke();
 
-        const lx = toX(pts.length - 1), ly = toY(pts[pts.length - 1]);
-        ctx.beginPath(); ctx.arc(lx, ly, 4, 0, Math.PI * 2); ctx.fillStyle = '#4ade80'; ctx.fill();
-
+        const bw = Math.max(3, Math.min(8, (plotW / Math.max(pts.length, 1)) * 0.52));
         pts.forEach((v, i) => {
-          const diff = v - flow.mean;
+          const x = toX(i), y = toY(v), diff = v - flow.mean;
+          const isUp = diff >= 0;
+          ctx.beginPath(); ctx.arc(x, y, i === pts.length - 1 ? 4.4 : 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = isUp ? '#4ade80' : '#f87171'; ctx.fill();
+          if (i === pts.length - 1) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke(); }
+
           const bh = Math.min(20, Math.max(4, Math.abs(diff) * 4.5));
-          ctx.fillStyle = diff >= 0 ? 'rgba(48,209,88,0.58)' : 'rgba(239,68,68,0.58)';
-          ctx.fillRect(toX(i) - 3.5, h - 8 - bh, 7, bh);
+          ctx.fillStyle = isUp ? 'rgba(48,209,88,0.65)' : 'rgba(239,68,68,0.65)';
+          ctx.fillRect(x - bw / 2, h - 8 - bh, bw, bh);
         });
       }
 
