@@ -603,8 +603,8 @@
       // 2. COMPLETE 30 NBA TEAMS METADATA & ROSTER PRESETS
       // =========================================================================
       const TEAM_META = {
-        OKC: { name: '오클라호마시티', short: '오클라호마', conf: 'W', bg: '#007AC1', border: '#EF3B24', text: '#FFFFFF' },
-        CLE: { name: '클리블랜드', short: '클리블랜드', conf: 'E', bg: '#860038', border: '#FDBB30', text: '#FFFFFF' },
+        OKC: { name: '오클라호마시티 썬더', short: '오클라호마', conf: 'W', bg: '#007AC1', border: '#EF3B24', text: '#FFFFFF' },
+        CLE: { name: '클리블랜드 캐벌리어스', short: '클리블랜드', conf: 'E', bg: '#860038', border: '#FDBB30', text: '#FFFFFF' },
         BOS: { name: '보스턴 셀틱스', short: '보스턴', conf: 'E', bg: '#007A33', border: '#BA9653', text: '#FFFFFF' },
         DEN: { name: '덴버 너기츠', short: '덴버', conf: 'W', bg: '#0E2240', border: '#FEC524', text: '#FEC524' },
         NYK: { name: '뉴욕 닉스', short: '뉴욕', conf: 'E', bg: '#006BB6', border: '#F58426', text: '#FFFFFF' },
@@ -627,7 +627,7 @@
         CHI: { name: '시카고 불스', short: '시카고', conf: 'E', bg: '#CE1141', border: '#111111', text: '#FFFFFF' },
         BKN: { name: '브루클린 네츠', short: '브루클린', conf: 'E', bg: '#18181B', border: '#A3A3A3', text: '#FFFFFF' },
         PHI: { name: '필라델피아 76ers', short: '필라델피아', conf: 'E', bg: '#006BB6', border: '#ED174C', text: '#FFFFFF' },
-        POR: { name: '포틀랜드', short: '포틀랜드', conf: 'W', bg: '#E03A3E', border: '#111111', text: '#FFFFFF' },
+        POR: { name: '포틀랜드 트레일블레이저스', short: '포틀랜드', conf: 'W', bg: '#E03A3E', border: '#111111', text: '#FFFFFF' },
         TOR: { name: '토론토 랩터스', short: '토론토', conf: 'E', bg: '#CE1141', border: '#A1A1AA', text: '#FFFFFF' },
         CHA: { name: '샬럿 호네츠', short: '샬럿', conf: 'E', bg: '#1D1160', border: '#00788C', text: '#FFFFFF' },
         UTA: { name: '유타 재즈', short: '유타', conf: 'W', bg: '#002B5C', border: '#F9A01B', text: '#FFFFFF' },
@@ -1328,7 +1328,7 @@
         }
       }
 
-      function applyDataset(snaps, revs, summary, rosters = [], injuries = [], teamFlows = []) {
+      function applyDataset(snaps, revs, summary, rosters = [], injuries = [], teamFlows = [], teamsData = []) {
         const rostersByTeam = {};
         if (Array.isArray(rosters)) {
           rosters.forEach(r => {
@@ -1345,6 +1345,58 @@
             injuriesByTeam[tc].push(r);
           });
         }
+
+        const flowMap = {};
+        if (Array.isArray(teamFlows) && teamFlows.length > 0) {
+          teamFlows.forEach(tf => {
+            const tc = shortCode(tf.team_code);
+            const pt = String(tf.period_type || '10G').toUpperCase();
+            const key = `${tc}_${pt}`;
+            if (tc && !flowMap[key]) flowMap[key] = tf;
+          });
+          state.teamFlowMap = flowMap;
+        }
+        const teamsMap = {};
+        if (Array.isArray(teamsData) && teamsData.length > 0) {
+          teamsData.forEach(t => {
+            const tc = shortCode(t.team_code);
+            if (tc) teamsMap[tc] = t;
+          });
+          state.teamsDbMap = teamsMap;
+        }
+        const buildRealRadar = (tc, fallbackScore) => {
+          const td = teamsMap[tc];
+          if (td) {
+            const sc = td.axis_scores || {};
+            const raw = [
+              td.axis_1 ?? sc.a1, td.axis_2 ?? sc.a2, td.axis_3 ?? sc.a3,
+              td.axis_4 ?? sc.a4, td.axis_5 ?? sc.a5, td.axis_6 ?? sc.a6
+            ].map(Number);
+            if (raw.every(v => Number.isFinite(v) && v > 0)) {
+              return raw.map(v => Math.min(98, Math.max(40, Math.round(v * 20))));
+            }
+          }
+          const b = Math.min(92, Math.max(58, Math.round(fallbackScore - 28)));
+          return [b, b, b, b, b, b];
+        };
+        const buildRealStats = (tc, projPts, oppProj) => {
+          const td = teamsMap[tc] || {};
+          const fl = flowMap[`${tc}_10G`] || flowMap[`${tc}_SEASON`] || {};
+          const ft = Number(td.ft_pct ?? td.season_ft_pct);
+          const tov = Number(td.tov_pg ?? td.season_tov);
+          const flowIdx = Number(fl.current_index);
+          const form = Number(fl.form_strength);
+          return {
+            isLiveDb: !!(teamsMap[tc] || fl.current_index),
+            pts: +projPts.toFixed(1),
+            opp: +oppProj.toFixed(1),
+            fg: 47.0, tp: 36.5, reb: 44.0,
+            ft: Number.isFinite(ft) ? +ft.toFixed(1) : 78.0,
+            tov: Number.isFinite(tov) ? +tov.toFixed(1) : 14.0,
+            flowIdx: Number.isFinite(flowIdx) ? +flowIdx.toFixed(1) : 100.0,
+            form: Number.isFinite(form) ? Math.round(form) : 50
+          };
+        };
 
         if (Array.isArray(snaps) && snaps.length > 0) {
           const sortedDates = [...new Set(snaps.map(s => s.game_date).filter(Boolean))].sort();
@@ -1390,15 +1442,11 @@
               awaySchedule: s.away_b2b ? { label: '원정 B2B', tone: 'fatigue' } : { label: '1일 휴식', tone: 'neutral' },
               homeInjuries: hBuilt.injuries,
               awayInjuries: aBuilt.injuries,
-              referees: [
-                { name: 'S. Foster', style: '엄격' },
-                { name: 'M. Davis', style: '중립' },
-                { name: 'B. Kennedy', style: '관대' }
-              ],
-              homeRadar: [Math.min(96, Math.max(60, Math.round(hs - 28))), 78, 80, 79, 82, 76],
-              awayRadar: [Math.min(96, Math.max(60, Math.round(as - 28))), 77, 79, 78, 80, 75],
-              homeStats: { pts: +(hs + 1.2).toFixed(1), opp: +(as + 0.4).toFixed(1), fg: 47.6, tp: 37.2, reb: 44.5 },
-              awayStats: { pts: +(as + 1.1).toFixed(1), opp: +(hs + 0.5).toFixed(1), fg: 47.1, tp: 36.8, reb: 43.9 },
+              referees: [],
+              homeRadar: buildRealRadar(hc, hs),
+              awayRadar: buildRealRadar(ac, as),
+              homeStats: buildRealStats(hc, hs, as),
+              awayStats: buildRealStats(ac, as, hs),
               homePlayers: hBuilt.players,
               awayPlayers: aBuilt.players,
               hasLiveRoster: hBuilt.hasLiveRoster || aBuilt.hasLiveRoster
@@ -1409,16 +1457,7 @@
           if (todayFirst) state.liveGameId = todayFirst.id;
         }
 
-        if (Array.isArray(teamFlows) && teamFlows.length > 0) {
-          const flowMap = {};
-          teamFlows.forEach(tf => {
-            const tc = shortCode(tf.team_code);
-            const pt = String(tf.period_type || '10G').toUpperCase();
-            const key = `${tc}_${pt}`;
-            if (tc && !flowMap[key]) flowMap[key] = tf;
-          });
-          state.teamFlowMap = flowMap;
-        }
+
 
         if (Array.isArray(revs) && revs.length > 0) {
           const revSeen = new Set();
@@ -1493,24 +1532,25 @@
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
-          const [snaps, revs, sumArr, teamRosters, altRosters, injuries, teamFlows] = await Promise.all([
+          const [snaps, revs, sumArr, teamRosters, altRosters, injuries, teamFlows, teamsData] = await Promise.all([
             sbFetchWithTimeout('prediction_snapshots?league=eq.NBA&select=league,game_date,tipoff_kst,home_team_code,away_team_code,matchup,home_proj_score,away_proj_score,proj_total,final_margin,predicted_winner,home_b2b,away_b2b,status_note,is_locked&order=game_date.desc,tipoff_kst.asc&limit=120', ctrl.signal),
             sbFetchOptional('game_reviews?select=*&order=game_date.desc&limit=200', ctrl.signal),
             sbFetchOptional('v_nba_review_45d_summary?league=eq.NBA&limit=1', ctrl.signal),
             sbFetchOptional('team_rosters?select=*&limit=800', ctrl.signal),
             sbFetchOptional('rosters?select=*&limit=800', ctrl.signal),
             sbFetchOptional('player_injuries?league_code=eq.NBA&select=*&limit=500', ctrl.signal),
-            sbFetchOptional('team_flow_snapshots?select=*&order=as_of_date.desc&limit=120', ctrl.signal)
+            sbFetchOptional('team_flow_snapshots?select=*&order=as_of_date.desc&limit=120', ctrl.signal),
+            sbFetchOptional('teams?team_code=like.NBA_*&select=team_code,axis_1,axis_2,axis_3,axis_4,axis_5,axis_6,axis_scores,ft_pct,tov_pg,season_ft_pct,season_tov&limit=50', ctrl.signal)
           ]);
           clearTimeout(timer);
 
           const rosters = teamRosters.length ? teamRosters : altRosters;
           const summary = (Array.isArray(sumArr) && sumArr[0]) ? sumArr[0] : null;
           if ((snaps && snaps.length) || (revs && revs.length)) {
-            applyDataset(snaps, revs, summary, rosters, injuries, teamFlows);
+            applyDataset(snaps, revs, summary, rosters, injuries, teamFlows, teamsData);
             state.lastSyncTime = hhmm;
             try {
-              localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary, rosters, injuries, teamFlows }));
+              localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary, rosters, injuries, teamFlows, teamsData }));
             } catch (e) {}
             setConnectionUI('LIVE');
             if (manualToast) showToast(`Supabase 실시간 NBA 연동 완료 (로스터 ${rosters.length}명 · 부상 ${injuries.length}건 · 팀흐름 ${teamFlows.length}건)`);
@@ -1526,7 +1566,7 @@
           if (res.ok) {
             const snap = await res.json();
             if (snap && (snap.snaps || snap.revs)) {
-              applyDataset(snap.snaps || [], snap.revs || [], snap.summary || null, snap.rosters || [], snap.injuries || [], snap.teamFlows || []);
+              applyDataset(snap.snaps || [], snap.revs || [], snap.summary || null, snap.rosters || [], snap.injuries || [], snap.teamFlows || [], snap.teamsData || []);
               state.lastSyncTime = snap.savedAt || hhmm;
               try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(snap)); } catch (e) {}
               setConnectionUI('READ_ONLY_SNAPSHOT', '비상 읽기 전용 모드(스냅샷) · 서버 복구 전까지 당일 예측 데이터를 안전하게 열람할 수 있습니다.');
@@ -1544,7 +1584,7 @@
           if (raw) {
             const cached = JSON.parse(raw);
             if (cached && (cached.snaps || cached.revs)) {
-              applyDataset(cached.snaps || [], cached.revs || [], cached.summary || null, cached.rosters || [], cached.injuries || [], cached.teamFlows || []);
+              applyDataset(cached.snaps || [], cached.revs || [], cached.summary || null, cached.rosters || [], cached.injuries || [], cached.teamFlows || [], cached.teamsData || []);
               state.lastSyncTime = cached.savedAt || hhmm;
               setConnectionUI('READ_ONLY_CACHE', `오프라인 읽기 전용 모드 · 마지막 정상 수신(${state.lastSyncTime}) 데이터를 표시 중입니다.`);
               if (manualToast) showToast('기기 로컬 캐시(읽기 전용) 데이터를 불러왔습니다.');
@@ -1675,7 +1715,7 @@
           </svg>`;
       }
 
-      function renderSparkline(values, pct) {
+      function renderSparkline(values, pctOrBadge) {
         const w = 52, h = 20;
         const min = Math.min(...values), max = Math.max(...values);
         const span = (max - min) || 1;
@@ -1684,7 +1724,7 @@
           const y = h - 2 - ((v - min) / span) * (h - 4);
           return `${x.toFixed(1)},${y.toFixed(1)}`;
         }).join(' ');
-        const col = pct >= 0.4 ? '#30d158' : pct <= -0.4 ? '#ef4444' : '#94a3b8';
+        const col = pctOrBadge === 'green' ? '#30d158' : pctOrBadge === 'blue' ? '#38bdf8' : pctOrBadge === 'amber' ? '#f59e0b' : pctOrBadge === 'red' ? '#ef4444' : pctOrBadge === 'silver' ? '#94a3b8' : (Number(pctOrBadge) >= 0.4 ? '#30d158' : Number(pctOrBadge) <= -0.4 ? '#ef4444' : '#94a3b8');
         return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       }
 
@@ -1930,7 +1970,13 @@
         const hWin = c.hScore >= c.aScore;
         const schedCls = t => t === 'fatigue' ? 'bg-[#ef4444]/15 text-[#fca5a5] border-[#ef4444]/30' : t === 'good' ? 'bg-[#30d158]/15 text-[#4ade80] border-[#30d158]/30' : 'bg-white/5 text-[#9ca3af] border-white/10';
 
-        const statRows = [
+        const statRows = c.hStats.isLiveDb ? [
+          { lbl: '예상 득점', h: c.hScore, a: c.aScore, unit: '점' },
+          { lbl: '자유투 성공률', h: c.hStats.ft, a: c.aStats.ft, unit: '%' },
+          { lbl: '경기당 턴오버', h: c.hStats.tov, a: c.aStats.tov, unit: '개' },
+          { lbl: '최근 10G 지수', h: c.hStats.flowIdx, a: c.aStats.flowIdx, unit: '점' },
+          { lbl: '최근 폼 강도', h: c.hStats.form, a: c.aStats.form, unit: '%' }
+        ] : [
           { lbl: '평균 득점', h: c.hStats.pts, a: c.aStats.pts, unit: '점' },
           { lbl: '평균 실점', h: c.hStats.opp, a: c.aStats.opp, unit: '점' },
           { lbl: '야투율', h: c.hStats.fg, a: c.aStats.fg, unit: '%' },
@@ -1985,13 +2031,18 @@
                 <span class="text-[12.5px] font-extrabold text-white">배정 심판 · 파울 콜 성향</span>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">PRO</span>
               </div>
+              ${g.referees && g.referees.length ? `
               <div class="grid grid-cols-3 gap-1.5">
                 ${g.referees.map(r => `
                   <div class="bg-[#151924] border border-white/[0.06] rounded-xl px-2 py-2 flex items-center justify-between text-[10.5px]">
                     <span class="font-bold text-white truncate">${r.name}</span>
                     <span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold ${r.style === '엄격' ? 'bg-[#ef4444]/20 text-[#f87171]' : r.style === '관대' ? 'bg-[#30d158]/20 text-[#4ade80]' : 'bg-white/10 text-[#9ca3af]'}">${r.style}</span>
                   </div>`).join('')}
-              </div>
+              </div>` : `
+              <div class="bg-[#151924] border border-white/[0.06] rounded-xl px-3 py-2.5 flex items-center justify-between text-[11px]">
+                <span class="text-[#9ca3af] font-semibold">NBA 공식 심판 배정은 당일 확정 후 자동 연동 예정입니다.</span>
+                <span class="px-1.5 py-0.5 rounded bg-white/[0.06] text-[#cbd5e1] text-[9.5px] font-bold shrink-0 ml-2">연동 대기</span>
+              </div>`}
             </div>
 
             <!-- 3단. 팀 전력 6대 지표 & 5대 스탯 비교 -->
@@ -2132,10 +2183,10 @@
                       <div class="text-[10.5px] text-[#8e8e93] tabular-nums">${rec.w}승 ${rec.l}패 · ${rec.wpStr}</div>
                     </div>
                     <div class="flex items-center gap-2.5">
-                      ${renderSparkline(flow.slice, flow.pct)}
-                      <div class="text-right min-w-[50px]">
+                      ${renderSparkline(flow.slice, flow.badge)}
+                      <div class="text-right min-w-[54px]">
                         <span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-extrabold ${badgeClass(flow.badge)}">${flow.stateLbl}</span>
-                        <div class="text-[10px] font-bold mt-0.5 tabular-nums ${flow.pct >= 0 ? 'text-[#4ade80]' : 'text-[#f87171]'}">${flow.pct >= 0 ? '▲' : '▼'} ${Math.abs(flow.pct)}%</div>
+                        <div class="text-[10px] font-bold mt-0.5 tabular-nums text-[#cbd5e1]">지수 ${flow.cur.toFixed(1)}</div>
                       </div>
                     </div>
                   </button>`;
@@ -2179,7 +2230,7 @@
               <span><span class="text-[#ead5a3]">--</span> 기준점(평균 ${flow.mean.toFixed(1)})</span>
             </div>
 
-            <div class="band-box"><canvas id="${canvasId}"></canvas></div><div class="text-[10px] text-[#94a3b8] bg-[#0b0e17] border border-white/[0.05] rounded-lg px-2.5 py-1.5 leading-snug">점선: 팀 기준점(평균) · <span class="text-[#4ade80] font-bold">초록 점/막대</span>: 기준점 이상(호조) · <span class="text-[#f87171] font-bold">빨강 점/막대</span>: 기준점 미만(부진)</div>
+            <div class="band-box"><canvas id="${canvasId}"></canvas></div><div class="text-[10px] text-[#94a3b8] bg-[#0b0e17] border border-white/[0.05] rounded-lg px-2.5 py-1.5 leading-snug">점선: 팀 기준점(평균) · <span class="text-[#4ade80] font-bold">초록 구간·점</span>: 기준점 이상(호조) · <span class="text-[#f87171] font-bold">빨강 구간·점</span>: 기준점 미만(부진)</div>
 
             <div class="grid grid-cols-3 gap-2 text-center">
               <div class="bg-[#141822] border border-white/[0.06] rounded-xl py-2 px-1">
@@ -2197,7 +2248,7 @@
             </div>
 
             <div class="bg-[#111520] border border-white/[0.06] rounded-xl overflow-hidden"><div class="px-3 py-2 flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-[#cbd5e1]">최근 10경기 흐름 기록 (${flow.recent10g || teamObj.last10})</span><button type="button" onclick="const el=this.parentElement.nextElementSibling;el.classList.toggle('hidden');this.textContent=el.classList.contains('hidden')?'펼치기 ▼':'접기 ▲';" class="px-2.5 py-1 rounded-lg bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[10.5px] font-extrabold text-[#60a5fa] hover:bg-[#0a84ff]/25 cursor-pointer shrink-0">펼치기 ▼</button></div><div class="hidden border-t border-white/[0.06] px-3 py-2 space-y-1 text-[11px] tabular-nums">${[...flow.slice.slice(-10)].reverse().map((v,idx)=>{const d=(v-flow.mean);return `<div class="grid grid-cols-[72px_1fr_104px] items-center py-0.5"><span class="text-[#9ca3af] font-semibold">직전 ${idx+1}경기</span><span class="flex items-center justify-center gap-1.5 font-bold text-white"><span>지수</span><span class="w-[34px] text-right">${v.toFixed(1)}</span></span><span class="flex items-center justify-end gap-1 font-extrabold ${d>=0?'text-[#4ade80]':'text-[#f87171]'}"><span>${d>=0?'▲':'▼'}</span><span class="w-[36px] text-right">${d>=0?'+':''}${d.toFixed(1)}</span><span class="w-[34px] text-right">(${d>=0?'호조':'부진'})</span></span></div>`;}).join('')}</div></div><div class="bg-[#141822] border border-white/[0.06] rounded-xl p-2.5 text-[11.5px] text-[#d1d5db] leading-relaxed">
-              <span class="px-1.5 py-0.5 rounded bg-[#0a84ff]/20 text-[#60a5fa] text-[9.5px] font-extrabold mr-1.5">${flow.stateLbl} 진단</span>${flow.desc}
+              <span class="px-1.5 py-0.5 rounded ${badgeClass(flow.badge)} text-[9.5px] font-extrabold mr-1.5">${flow.stateLbl} 진단</span>${flow.desc}
             </div>
           </div>`;
       }
@@ -2224,7 +2275,7 @@
               </div>
             </div>
 
-            <div id="team-guide-box" class="hidden bg-[#111520] border border-[#0a84ff]/35 rounded-2xl p-3 text-[11px] text-[#cbd5e1] leading-relaxed space-y-1"><div class="font-extrabold text-[#60a5fa] mb-1">팀 흐름 그래프 보는 법</div><div>• <strong class="text-white">노란 점선(기준점):</strong> 선택한 기간의 평균 경기력입니다.</div><div>• <strong class="text-white">파란 띠(평소 범위):</strong> 이 팀이 평소 오르내리는 정상 구간입니다.</div><div>• <strong class="text-[#4ade80]">초록 점·막대</strong>는 기준점 이상(호조), <strong class="text-[#f87171]">빨강 점·막대</strong>는 기준점 미만(부진)을 뜻합니다.</div></div><div id="team-cmp-card" class="bg-[#111520] border border-[#0a84ff]/30 rounded-2xl p-3.5 space-y-2.5">
+            <div id="team-guide-box" class="hidden bg-[#111520] border border-[#0a84ff]/35 rounded-2xl p-3 text-[11px] text-[#cbd5e1] leading-relaxed space-y-1"><div class="font-extrabold text-[#60a5fa] mb-1">팀 흐름 그래프 보는 법</div><div>• <strong class="text-white">노란 점선(기준점):</strong> 선택한 기간의 평균 경기력입니다.</div><div>• <strong class="text-white">파란 띠(평소 범위):</strong> 이 팀이 평소 오르내리는 정상 구간입니다.</div><div>• <strong class="text-[#4ade80]">초록 구간·점</strong>는 기준점 이상(호조), <strong class="text-[#f87171]">빨강 구간·점</strong>는 기준점 미만(부진)을 뜻합니다.</div></div><div id="team-cmp-card" class="bg-[#111520] border border-[#0a84ff]/30 rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-[12px] font-extrabold text-white">비교할 다른 팀 선택</span>
                 ${t2 ? `<button id="clear-cmp-btn" type="button" class="text-[10.5px] font-bold text-[#9ca3af] hover:text-white cursor-pointer">비교 해제</button>` : ''}
@@ -2247,7 +2298,7 @@
                 </div>
 
                 <p class="text-[12.5px] text-white font-bold leading-relaxed">
-                  현재 경기력 지수 기준 <span class="text-[#38bdf8]">${leadTeam}</span>이 <span class="text-[#ead5a3]">${leadGap}점</span> 우세한 흐름을 보이고 있습니다.
+                  현재 경기력 지수 기준 <span class="text-[#38bdf8]">${leadTeam}</span>${(() => { const _s = String(leadTeam || "").trim(); const _c = _s ? _s.charCodeAt(_s.length - 1) : 0; return (_c >= 0xAC00 && _c <= 0xD7A3 && (_c - 0xAC00) % 28 !== 0) ? "이" : "가"; })()} <span class="text-[#ead5a3]">${leadGap}점</span> 우세한 흐름을 보이고 있습니다.
                 </p>
 
                 <div class="grid grid-cols-2 gap-2 text-[11px] tabular-nums">
@@ -2424,8 +2475,10 @@
         const clkEl = document.getElementById('l-clock');
         const pbpEl = document.getElementById('lab-pbp');
         const hCol = getTeamMeta(g.home).bg, aCol = getTeamMeta(g.away).bg;
-        const hNames = g.homePlayers.length ? g.homePlayers.map(p => p.name) : [g.home];
-        const aNames = g.awayPlayers.length ? g.awayPlayers.map(p => p.name) : [g.away];
+        const hAct = g.homePlayers.filter(p => p.status !== 'OUT');
+        const aAct = g.awayPlayers.filter(p => p.status !== 'OUT');
+        const hNames = hAct.length ? hAct.map(p => p.name) : [g.home];
+        const aNames = aAct.length ? aAct.map(p => p.name) : [g.away];
         const actions = [['돌파 득점 성공!', '+2'], ['외곽 3점슛 성공!', '+3'], ['미드레인지 점퍼!', '+2'], ['속공 덩크!', '+2']];
 
         let tick = 0, totalTicks = 50, floatMarker = null;
@@ -2493,9 +2546,21 @@
           return;
         }
 
-        const g = state.games.find(x => x.id === state.liveGameId) || state.games[0];
+        const curDateObj = state.dates[state.dateIdx] || state.dates[state.dates.length - 1];
+        const dayLabGames = curDateObj ? state.games.filter(x => x.date === curDateObj.key) : state.games;
+        const labGames = dayLabGames.length ? dayLabGames : state.games;
+        const g = labGames.find(x => x.id === state.liveGameId) || labGames[0];
+        if (g) state.liveGameId = g.id;
         const q = state.liveEndQuarter;
-        const cur = state.liveActualScore[q];
+        if (!state.liveScoreMap) state.liveScoreMap = {};
+        const scoreKey = `${g.id}_${q}`;
+        if (!state.liveScoreMap[scoreKey]) {
+          state.liveScoreMap[scoreKey] = {
+            home: Math.round((g.baseHomeScore / 4) * q),
+            away: Math.round((g.baseAwayScore / 4) * q)
+          };
+        }
+        const cur = state.liveScoreMap[scoreKey];
         const remQ = 4 - q;
         const hPerQ = +(g.baseHomeScore / 4).toFixed(1), aPerQ = +(g.baseAwayScore / 4).toFixed(1);
         const fH = +(cur.home + hPerQ * remQ).toFixed(1), fA = +(cur.away + aPerQ * remQ).toFixed(1);
@@ -2510,7 +2575,7 @@
 
             <div id="lab-quarter-card" class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4 space-y-3">
               <select id="lab-game-sel" class="w-full bg-[#141822] border border-white/15 rounded-xl px-3 py-2 text-[12.5px] font-bold text-white">
-                ${state.games.map(x => `<option value="${x.id}" ${x.id === g.id ? 'selected' : ''}>${getTeamMeta(x.home).name} vs ${getTeamMeta(x.away).name}</option>`).join('')}
+                ${labGames.map(x => `<option value="${x.id}" ${x.id === g.id ? 'selected' : ''}>[${x.date.slice(5)} ${x.time}] ${getTeamMeta(x.home).name} vs ${getTeamMeta(x.away).name}</option>`).join('')}
               </select>
 
               <div class="grid grid-cols-3 gap-1.5">
@@ -2529,11 +2594,11 @@
                 <tbody class="font-extrabold">
                   <tr class="border-b border-white/[0.05]">
                     <td class="py-2 text-[#60a5fa]">${g.home}</td>
-                    ${[1,2,3,4].map(n => `<td class="py-2 ${n <= q ? 'text-[#ead5a3]' : 'text-white'}">${n <= q ? (cur.home / q).toFixed(0) : hPerQ}</td>`).join('')}
+                    ${[1,2,3,4].map(n => `<td class="py-2 ${n <= q ? 'text-[#ead5a3]' : 'text-white'}">${n <= q ? +(cur.home / q).toFixed(1) : hPerQ}</td>`).join('')}
                   </tr>
                   <tr>
                     <td class="py-2 text-[#4ade80]">${g.away}</td>
-                    ${[1,2,3,4].map(n => `<td class="py-2 ${n <= q ? 'text-[#ead5a3]' : 'text-white'}">${n <= q ? (cur.away / q).toFixed(0) : aPerQ}</td>`).join('')}
+                    ${[1,2,3,4].map(n => `<td class="py-2 ${n <= q ? 'text-[#ead5a3]' : 'text-white'}">${n <= q ? +(cur.away / q).toFixed(1) : aPerQ}</td>`).join('')}
                   </tr>
                 </tbody>
               </table>
@@ -2584,8 +2649,8 @@
             </div>
           </div>`;
 
-        document.getElementById('lab-game-sel').onchange = (e) => { state.liveGameId = e.target.value; renderCurrentView(); };
-        document.querySelectorAll('.lab-q-btn').forEach(b => { b.onclick = () => { state.liveEndQuarter = Number(b.dataset.q); renderCurrentView(); }; });
+        document.getElementById('lab-game-sel').onchange = (e) => { stopSim(); state.liveGameId = e.target.value; renderCurrentView(); };
+        document.querySelectorAll('.lab-q-btn').forEach(b => { b.onclick = () => { stopSim(); state.liveEndQuarter = Number(b.dataset.q); renderCurrentView(); }; });
         document.getElementById('lab-h-minus').onclick = () => { cur.home = Math.max(0, cur.home - 1); renderCurrentView(); };
         document.getElementById('lab-h-plus').onclick = () => { cur.home += 1; renderCurrentView(); };
         document.getElementById('lab-a-minus').onclick = () => { cur.away = Math.max(0, cur.away - 1); renderCurrentView(); };
@@ -2738,7 +2803,7 @@
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-white/[0.06]">
                 <div>
-                  <div class="text-[12.5px] font-bold text-white">4월 1일 야구(KBO·MLB) 오픈 알림</div>
+                  <div class="text-[12.5px] font-bold text-white">4월 1일 야구(KBO·MLB·NPB) 오픈 알림</div>
                   <div class="text-[10.5px] text-[#8e8e93]">야구 엔진 정식 출시 시 안내</div>
                 </div>
                 <button id="t-push2" type="button" class="toggle-track ${state.baseballPushAlert ? 'on' : ''}"><span class="toggle-thumb"></span></button>
