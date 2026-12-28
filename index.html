@@ -649,7 +649,7 @@
         ['오클라호마', 'OKC'], ['클리블랜드', 'CLE'], ['보스턴', 'BOS'], ['덴버', 'DEN'],
         ['뉴욕', 'NYK'], ['휴스턴', 'HOU'], ['멤피스', 'MEM'], ['레이커스', 'LAL'],
         ['댈러스', 'DAL'], ['올랜도', 'ORL'], ['밀워키', 'MIL'], ['마이애미', 'MIA'],
-        ['골든스테이트', 'GSW'], ['미네소타', 'MIN'], ['클리퍼스', 'LAC'], ['피닉스', 'PHX'],
+        ['골든스테이트', 'GSW'], ['golden st', 'GSW'], ['warriors', 'GSW'], ['미네소타', 'MIN'], ['클리퍼스', 'LAC'], ['피닉스', 'PHX'],
         ['애틀랜타', 'ATL'], ['인디애나', 'IND'], ['샌안토니오', 'SAS'], ['디트로이트', 'DET'],
         ['새크라멘토', 'SAC'], ['시카고', 'CHI'], ['브루클린', 'BKN'], ['필라델피아', 'PHI'],
         ['포틀랜드', 'POR'], ['토론토', 'TOR'], ['샬럿', 'CHA'], ['유타', 'UTA'],
@@ -661,7 +661,7 @@
         if (direct && TEAM_META[direct]) return direct;
         const ko = String(rawKoName || rawCode || '').trim();
         for (const [kw, code] of KO_TEAM_ENTRIES) {
-          if (ko.includes(kw)) return code;
+          if (ko.toLowerCase().includes(kw.toLowerCase())) return code;
         }
         return direct || 'NBA';
       }
@@ -688,7 +688,7 @@
         const s = String(raw || '').toUpperCase().trim();
         if (!s) return '';
         if (s.includes('OUT') || s === 'O' || s.includes('결장') || s.includes('장기')) return 'OUT';
-        if (s.includes('DOUBT') || s.includes('GTD') || s.includes('QUEST') || s.includes('DTD') || s.includes('의심') || s.includes('출전불투명')) return 'GTD';
+        if (s.includes('GAME TIME') || s.includes('DOUBT') || s.includes('GTD') || s.includes('QUEST') || s.includes('DTD') || s.includes('의심') || s.includes('출전불투명')) return 'GTD';
         return '';
       }
 
@@ -1341,7 +1341,7 @@
         if (Array.isArray(injuries)) {
           injuries.forEach(r => {
             const tc = resolveTeamCode(r.team_code || r.team_abbr || r.team, r.team_name_ko || r.team_name);
-            if (!injuriesByTeam[tc]) injuriesByTeam[tc] = [];
+            const _pnm = String(r.player_name_en || r.player_name || r.name || '').trim(); if ((r.league_code && !String(r.league_code).toUpperCase().includes('NBA')) || !TEAM_META[tc] || /^[0-9]+月[0-9]+日$/.test(_pnm)) return; if (!injuriesByTeam[tc]) injuriesByTeam[tc] = [];
             injuriesByTeam[tc].push(r);
           });
         }
@@ -1499,7 +1499,7 @@
             sbFetchOptional('v_nba_review_45d_summary?league=eq.NBA&limit=1', ctrl.signal),
             sbFetchOptional('team_rosters?select=*&limit=800', ctrl.signal),
             sbFetchOptional('rosters?select=*&limit=800', ctrl.signal),
-            sbFetchOptional('player_injuries?select=*&limit=500', ctrl.signal),
+            sbFetchOptional('player_injuries?league_code=eq.NBA&select=*&limit=500', ctrl.signal),
             sbFetchOptional('team_flow_snapshots?select=*&order=as_of_date.desc&limit=120', ctrl.signal)
           ]);
           clearTimeout(timer);
