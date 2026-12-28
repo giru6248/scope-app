@@ -1025,13 +1025,13 @@
           const sd = Math.max(0.8, Number.isFinite(Number(liveSnap.std_dev)) ? Number(liveSnap.std_dev) : 1.5);
           const upper = mean + 1.5 * sd;
           const lower = mean - 1.5 * sd;
-          const pct = Number.isFinite(Number(liveSnap.change_pct)) ? Number(liveSnap.change_pct) : 0;
+          const _refP = slice[Math.max(0, slice.length - 4)] || mean; const pct = +(((cur - _refP) / (_refP || 1)) * 100).toFixed(1);
           const delta = +(cur - mean).toFixed(1);
           const z = (cur - mean) / sd;
           const formStrength = Number.isFinite(Number(liveSnap.form_strength))
             ? Math.max(0, Math.min(100, Math.round(Number(liveSnap.form_strength))))
             : Math.max(18, Math.min(96, Math.round(55 + z * 22)));
-          const stateLbl = liveSnap.status_badge || '유지';
+          const _slope = +(cur - _refP).toFixed(2); const _last = slice.length >= 2 ? +(cur - slice[slice.length - 2]).toFixed(2) : 0; const stateLbl = (z >= 0.85 && _slope >= 0 && _last >= -0.3) ? "최상" : (z <= -0.85 && _slope <= 0 && _last <= 0.3) ? "부진" : (_slope >= 1.0 || (z >= 0.3 && _slope > 0)) ? "상승세" : (_slope <= -1.0 || (z <= -0.3 && _slope < 0)) ? "하락세" : "유지";
           const badge = stateLbl === '최상' ? 'green'
             : stateLbl === '상승세' ? 'blue'
             : stateLbl === '부진' ? 'red'
@@ -2121,7 +2121,7 @@
             <div class="space-y-2">
               ${list.map((t, i) => {
                 const m = getTeamMeta(t.code);
-                const flow = analyzeTeamFlow(t, '10G');
+                const flow = analyzeTeamFlow(t, 'SEASON');
                 const rec = getTeamSeasonRecord(t);
                 return `
                   <button type="button" data-tcode="${t.code}" class="team-row w-full grid grid-cols-[22px_36px_1fr_auto] items-center gap-2.5 bg-[#0e1015] hover:border-white/25 border border-white/[0.07] rounded-2xl px-3 py-2.5 text-left cursor-pointer">
