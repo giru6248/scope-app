@@ -61,7 +61,7 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-view { animation: fadeSlideUp 0.2s ease-out; }
+    .animate-view { animation: none; }
 
     .primary-action-btn {
       background-color: #0a84ff; color: #ffffff;
@@ -1267,15 +1267,31 @@
       // =========================================================================
       // 4. SUPABASE REAL-TIME SYNC & 3-TIER EMERGENCY READ-ONLY RECOVERY
       // =========================================================================
-      function formatKoreanDateLabel(ymd, isLatest) {
-        if (!ymd) return isLatest ? '오늘의 경기' : '어제 경기';
+      function getKstTodayYmd() {
+        const nowKst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        const y = nowKst.getUTCFullYear();
+        const m = String(nowKst.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(nowKst.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatKoreanDateLabel(ymd) {
+        if (!ymd) return '오늘의 경기';
         const parts = String(ymd).split('-').map(Number);
         if (parts.length !== 3 || parts.some(Number.isNaN)) return ymd;
-        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const todayParts = getKstTodayYmd().split('-').map(Number);
+        const todayUtc = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]);
+        const diffDays = Math.round((targetUtc - todayUtc) / 86400000);
+        const d = new Date(targetUtc);
         const days = ['일', '월', '화', '수', '목', '금', '토'];
         const mm = String(parts[1]).padStart(2, '0');
         const dd = String(parts[2]).padStart(2, '0');
-        return `${mm}.${dd} (${days[d.getDay()]}) ${isLatest ? '오늘의 경기' : '어제 경기'}`;
+        let suffix = '경기 일정';
+        if (diffDays === 0) suffix = '오늘의 경기';
+        else if (diffDays === 1) suffix = '내일 경기';
+        else if (diffDays === -1) suffix = '어제 경기';
+        return `${mm}.${dd} (${days[d.getUTCDay()]}) ${suffix}`;
       }
 
       function setConnectionUI(mode, bannerText) {
@@ -1332,15 +1348,17 @@
 
         if (Array.isArray(snaps) && snaps.length > 0) {
           const sortedDates = [...new Set(snaps.map(s => s.game_date).filter(Boolean))].sort();
-          const twoDates = sortedDates.slice(-2);
-          state.dates = twoDates.map((d, idx) => ({
+          const activeDates = sortedDates.slice(-3);
+          const todayKst = getKstTodayYmd();
+          state.dates = activeDates.map(d => ({
             key: d,
-            label: formatKoreanDateLabel(d, idx === twoDates.length - 1)
+            label: formatKoreanDateLabel(d)
           }));
-          state.dateIdx = state.dates.length - 1;
+          const todayIdx = state.dates.findIndex(x => x.key === todayKst);
+          state.dateIdx = todayIdx !== -1 ? todayIdx : (state.dates.length - 1);
 
           const dedupMap = new Map();
-          snaps.filter(s => twoDates.includes(s.game_date)).forEach(s => {
+          snaps.filter(s => activeDates.includes(s.game_date)).forEach(s => {
             const hc = resolveTeamCode(s.home_team_code, s.matchup);
             const ac = resolveTeamCode(s.away_team_code, '');
             const key = `${s.game_date}_${hc}_${ac}`;
