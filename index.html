@@ -1031,7 +1031,7 @@
           const formStrength = Number.isFinite(Number(liveSnap.form_strength))
             ? Math.max(0, Math.min(100, Math.round(Number(liveSnap.form_strength))))
             : Math.max(18, Math.min(96, Math.round(55 + z * 22)));
-          const _slope = +(cur - _refP).toFixed(2); const _last = slice.length >= 2 ? +(cur - slice[slice.length - 2]).toFixed(2) : 0; const stateLbl = (z >= 0.85 && _slope >= 0 && _last >= -0.3) ? "최상" : (z <= -0.85 && _slope <= 0 && _last <= 0.3) ? "부진" : (_slope >= 1.0 || (z >= 0.3 && _slope > 0)) ? "상승세" : (_slope <= -1.0 || (z <= -0.3 && _slope < 0)) ? "하락세" : "유지";
+          const _dbBadge = String(liveSnap.status_badge || "").trim(); const _gap = +(cur - mean).toFixed(2); const _slope = slice.length >= 2 ? +(cur - slice[Math.max(0, slice.length - 4)]).toFixed(2) : 0; const stateLbl = ["최상","상승세","유지","하락세","부진"].includes(_dbBadge) ? _dbBadge : (cur >= 107.5 && mean >= 103.0 && _slope >= -1.5) ? "최상" : (cur <= 92.0 || (cur <= 95.0 && mean <= 97.0 && _slope <= 1.0)) ? "부진" : (_slope >= 1.5 || (_gap >= 2.0 && _slope >= 0)) ? "상승세" : (_slope <= -1.5 || (_gap <= -2.0 && _slope <= 0) || (_gap <= -4.0 && _slope < 1.5)) ? "하락세" : "유지";
           const badge = stateLbl === '최상' ? 'green'
             : stateLbl === '상승세' ? 'blue'
             : stateLbl === '부진' ? 'red'
