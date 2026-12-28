@@ -3285,8 +3285,8 @@
           renderCurrentView();
         };
 
-        let resizeTimer = null;
-        window.addEventListener('resize', () => {
+        let resizeTimer = null, lastWinW = window.innerWidth;
+        window.addEventListener('resize', () => { if (window.innerWidth === lastWinW) return; lastWinW = window.innerWidth;
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => {
             if (state.activeTab === 'teams' && state.selectedTeamCode) renderCurrentView();
