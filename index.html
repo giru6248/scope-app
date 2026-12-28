@@ -2090,7 +2090,7 @@
         return 'bg-[#ef4444]/15 text-[#f87171]';
       }
 
-      function renderTeamsList(container) {
+      function getTeamSeasonRecord(teamObj){const c=teamObj.code,s=state.teamFlowMap&&(state.teamFlowMap[`${c}_10G`]||state.teamFlowMap[`${c}_SEASON`]||state.teamFlowMap[`${c}_20G`]);if(s&&s.season_wins!=null&&s.season_losses!=null){const w=Number(s.season_wins),l=Number(s.season_losses);if(Number.isFinite(w)&&Number.isFinite(l)&&(w+l)>0){const p=w/(w+l);return{w,l,wpNum:p,wpStr:p.toFixed(3).replace(/^0/,''),isLiveRecord:true};}}const w=Number(teamObj.w||0),l=Number(teamObj.l||0),p=w/((w+l)||1);return{w,l,wpNum:p,wpStr:p.toFixed(3).replace(/^0/,''),isLiveRecord:false};} function getSortedTeams(f='ALL'){const b=f==='ALL'?[...TEAM_FLOW_DB]:TEAM_FLOW_DB.filter(t=>getTeamMeta(t.code).conf===f);return b.sort((a,b)=>{const ra=getTeamSeasonRecord(a),rb=getTeamSeasonRecord(b);return rb.wpNum!==ra.wpNum?rb.wpNum-ra.wpNum:rb.w!==ra.w?rb.w-ra.w:ra.l-rb.l;});} function renderTeamsList(container) {
         if (state.userTier !== 'PREMIUM') {
           container.innerHTML = `
             <div class="animate-view mt-8 bg-gradient-to-b from-[#13161f] to-[#0b0c10] border border-white/12 rounded-3xl p-6 text-center space-y-3">
@@ -2103,9 +2103,7 @@
           return;
         }
 
-        const list = state.teamConfFilter === 'ALL'
-          ? TEAM_FLOW_DB
-          : TEAM_FLOW_DB.filter(t => getTeamMeta(t.code).conf === state.teamConfFilter);
+        const list = getSortedTeams(state.teamConfFilter);
 
         container.innerHTML = `
           <div class="animate-view space-y-3">
@@ -2124,14 +2122,14 @@
               ${list.map((t, i) => {
                 const m = getTeamMeta(t.code);
                 const flow = analyzeTeamFlow(t, '10G');
-                const wp = (t.w / (t.w + t.l)).toFixed(3).replace(/^0/, '');
+                const rec = getTeamSeasonRecord(t);
                 return `
                   <button type="button" data-tcode="${t.code}" class="team-row w-full grid grid-cols-[22px_36px_1fr_auto] items-center gap-2.5 bg-[#0e1015] hover:border-white/25 border border-white/[0.07] rounded-2xl px-3 py-2.5 text-left cursor-pointer">
                     <span class="text-[12px] font-black text-[#8e8e93] text-center tabular-nums">${i + 1}</span>
                     ${teamCircle(t.code, 34)}
                     <div class="min-w-0">
                       <div class="text-[12.5px] font-extrabold text-white truncate">${m.name}</div>
-                      <div class="text-[10.5px] text-[#8e8e93] tabular-nums">${t.w}승 ${t.l}패 · ${wp}</div>
+                      <div class="text-[10.5px] text-[#8e8e93] tabular-nums">${rec.w}승 ${rec.l}패 · ${rec.wpStr}</div>
                     </div>
                     <div class="flex items-center gap-2.5">
                       ${renderSparkline(flow.slice, flow.pct)}
@@ -2158,7 +2156,7 @@
 
       function renderTeamBandCardHtml(teamObj, flow, canvasId, labelPrefix) {
         const m = getTeamMeta(teamObj.code);
-        const wp = (teamObj.w / (teamObj.w + teamObj.l)).toFixed(3).replace(/^0/, '');
+        const rec = getTeamSeasonRecord(teamObj);
         return `
           <div class="bg-[#0e1015] border border-white/[0.09] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -2166,7 +2164,7 @@
                 ${teamCircle(teamObj.code, 40)}
                 <div>
                   <div class="text-[14px] font-black text-white">${labelPrefix ? `<span class="text-[#60a5fa] mr-1">${labelPrefix}</span>` : ''}${m.name}</div>
-                  <div class="text-[10.5px] text-[#9ca3af] tabular-nums">${teamObj.w}승 ${teamObj.l}패 (${wp}) · 현재 지수 <strong class="text-white">${flow.cur.toFixed(1)}</strong></div>
+                  <div class="text-[10.5px] text-[#9ca3af] tabular-nums">${rec.w}승 ${rec.l}패 (${rec.wpStr}) · 현재 지수 <strong class="text-white">${flow.cur.toFixed(1)}</strong></div>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -2213,7 +2211,7 @@
         const m1 = getTeamMeta(t1.code);
         const m2 = t2 ? getTeamMeta(t2.code) : null;
         const leadTeam = (t2 && f1.cur >= f2.cur) ? m1.name : (m2 ? m2.name : '');
-        const leadGap = t2 ? Math.abs(f1.cur - f2.cur).toFixed(1) : '0.0';
+        const leadGap = t2 ? Math.abs(f1.cur - f2.cur).toFixed(1) : '0.0'; const r10_1 = f1.recent10g || (state.teamFlowMap && state.teamFlowMap[`${t1.code}_10G`] && state.teamFlowMap[`${t1.code}_10G`].recent_10g_record) || t1.last10; const r10_2 = t2 ? (f2.recent10g || (state.teamFlowMap && state.teamFlowMap[`${t2.code}_10G`] && state.teamFlowMap[`${t2.code}_10G`].recent_10g_record) || t2.last10) : '';
 
         container.innerHTML = `
           <div class="animate-view space-y-3">
@@ -2240,7 +2238,7 @@
               </div>
               <select id="cmp-team-select" class="w-full bg-[#090c12] border border-white/15 rounded-xl px-3 py-2 text-[12px] font-bold text-white">
                 <option value="">비교할 다른 팀 선택...</option>
-                ${TEAM_FLOW_DB.filter(x => x.code !== t1.code).map(x => `<option value="${x.code}" ${state.compareTeamCode === x.code ? 'selected' : ''}>${x.code} · ${getTeamMeta(x.code).name} (${x.w}승 ${x.l}패)</option>`).join('')}
+                ${getSortedTeams('ALL').filter(x => x.code !== t1.code).map(x => `<option value="${x.code}" ${state.compareTeamCode === x.code ? 'selected' : ''}>${x.code} · ${getTeamMeta(x.code).name} (${getTeamSeasonRecord(x).w}승 ${getTeamSeasonRecord(x).l}패)</option>`).join('')}
               </select>
             </div>
 
@@ -2275,7 +2273,7 @@
 
                 <div class="bg-[#090c14] border border-white/[0.06] rounded-xl p-3 text-[11.5px] text-[#d1d5db] leading-relaxed">
                   <strong class="text-white">${m1.short}(${f1.stateLbl})</strong> vs <strong class="text-white">${m2.short}(${f2.stateLbl})</strong> 조합입니다.
-                  오른쪽 최신 끝점 기준으로 ${leadTeam}의 최근 경기력 지수가 더 높게 형성되어 있으며, 최근 10경기 전적은 ${t1.code} ${t1.last10} · ${t2.code} ${t2.last10}입니다.
+                  오른쪽 최신 끝점 기준으로 ${leadTeam}의 최근 경기력 지수가 더 높게 형성되어 있으며, 최근 10경기 전적은 ${t1.code} ${r10_1} · ${t2.code} ${r10_2}입니다.
                 </div>
               </div>
             ` : ''}
