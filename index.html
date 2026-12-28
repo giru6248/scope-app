@@ -2196,7 +2196,7 @@
               </div>
             </div>
 
-            <div class="bg-[#111520] border border-white/[0.06] rounded-xl overflow-hidden"><button type="button" onclick="const el=this.nextElementSibling;el.classList.toggle('hidden');this.querySelector('.tg-arrow').textContent=el.classList.contains('hidden')?'▼':'▲';" class="w-full px-3 py-2 flex items-center justify-between text-[11px] font-bold text-[#cbd5e1] hover:text-white cursor-pointer"><span>최근 10경기 흐름 기록 보기 (${flow.recent10g || teamObj.last10})</span><span class="tg-arrow text-[#60a5fa]">▼</span></button><div class="hidden border-t border-white/[0.06] px-3 py-2 space-y-1 text-[11px] tabular-nums">${flow.slice.slice(-10).map((v,idx)=>{const d=(v-flow.mean);return `<div class="flex items-center justify-between py-0.5"><span class="text-[#9ca3af]">${idx+1}경기</span><span class="font-bold text-white">지수 ${v.toFixed(1)}</span><span class="font-extrabold ${d>=0?'text-[#4ade80]':'text-[#f87171]'}">${d>=0?'▲ +':'▼ '}${d.toFixed(1)} (${d>=0?'호조':'부진'})</span></div>`;}).join('')}</div></div><div class="bg-[#141822] border border-white/[0.06] rounded-xl p-2.5 text-[11.5px] text-[#d1d5db] leading-relaxed">
+            <div class="bg-[#111520] border border-white/[0.06] rounded-xl overflow-hidden"><div class="px-3 py-2 flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-[#cbd5e1]">최근 10경기 흐름 기록 (${flow.recent10g || teamObj.last10})</span><button type="button" onclick="const el=this.parentElement.nextElementSibling;el.classList.toggle('hidden');this.textContent=el.classList.contains('hidden')?'펼치기 ▼':'접기 ▲';" class="px-2.5 py-1 rounded-lg bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[10.5px] font-extrabold text-[#60a5fa] hover:bg-[#0a84ff]/25 cursor-pointer shrink-0">펼치기 ▼</button></div><div class="hidden border-t border-white/[0.06] px-3 py-2 space-y-1 text-[11px] tabular-nums">${[...flow.slice.slice(-10)].reverse().map((v,idx)=>{const d=(v-flow.mean);return `<div class="grid grid-cols-[68px_1fr_92px] items-center py-0.5"><span class="text-[#9ca3af] font-semibold">직전 ${idx+1}경기</span><span class="text-center font-bold text-white">지수 ${v.toFixed(1)}</span><span class="text-right font-extrabold ${d>=0?'text-[#4ade80]':'text-[#f87171]'}">${d>=0?'▲ +':'▼ '}${d.toFixed(1)} (${d>=0?'호조':'부진'})</span></div>`;}).join('')}</div></div><div class="bg-[#141822] border border-white/[0.06] rounded-xl p-2.5 text-[11.5px] text-[#d1d5db] leading-relaxed">
               <span class="px-1.5 py-0.5 rounded bg-[#0a84ff]/20 text-[#60a5fa] text-[9.5px] font-extrabold mr-1.5">${flow.stateLbl} 진단</span>${flow.desc}
             </div>
           </div>`;
@@ -2216,7 +2216,7 @@
         container.innerHTML = `
           <div class="animate-view space-y-3">
             <div id="team-period-bar" class="flex items-center justify-between py-1 px-1 rounded-xl">
-              <button id="team-back-btn" type="button" class="text-[13.5px] font-extrabold text-white cursor-pointer">&lsaquo; 팀 흐름 목록</button>
+              <div class="flex items-center gap-2"><button id="team-back-btn" type="button" class="text-[13.5px] font-extrabold text-white cursor-pointer">&lsaquo; 팀 흐름 목록</button><button type="button" onclick="const g=document.getElementById('team-guide-box');if(g)g.classList.toggle('hidden');" class="px-2 py-0.5 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[10px] font-extrabold text-[#60a5fa] cursor-pointer">? 보는 법</button></div>
               <div class="flex gap-1">
                 ${[['10G','10G'],['20G','20G'],['SEASON','시즌']].map(([k, lbl]) => `
                   <button type="button" data-fw="${k}" class="fw-btn px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border cursor-pointer ${state.flowWindow === k ? 'bg-white text-black border-white' : 'bg-[#0e1015] text-[#9ca3af] border-white/10'}">${lbl}</button>
@@ -2224,7 +2224,7 @@
               </div>
             </div>
 
-            <div id="team-cmp-card" class="bg-[#111520] border border-[#0a84ff]/30 rounded-2xl p-3.5 space-y-2.5">
+            <div id="team-guide-box" class="hidden bg-[#111520] border border-[#0a84ff]/35 rounded-2xl p-3 text-[11px] text-[#cbd5e1] leading-relaxed space-y-1"><div class="font-extrabold text-[#60a5fa] mb-1">팀 흐름 그래프 보는 법</div><div>• <strong class="text-white">노란 점선(기준점):</strong> 선택한 기간의 평균 경기력입니다.</div><div>• <strong class="text-white">파란 띠(평소 범위):</strong> 이 팀이 평소 오르내리는 정상 구간입니다.</div><div>• <strong class="text-[#4ade80]">초록 점·막대</strong>는 기준점 이상(호조), <strong class="text-[#f87171]">빨강 점·막대</strong>는 기준점 미만(부진)을 뜻합니다.</div></div><div id="team-cmp-card" class="bg-[#111520] border border-[#0a84ff]/30 rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-[12px] font-extrabold text-white">비교할 다른 팀 선택</span>
                 ${t2 ? `<button id="clear-cmp-btn" type="button" class="text-[10.5px] font-bold text-[#9ca3af] hover:text-white cursor-pointer">비교 해제</button>` : ''}
