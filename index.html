@@ -188,62 +188,74 @@
     <!-- Main Scrollable Content -->
     <main id="main-content" class="flex-1 px-4 pt-3 pb-24 overflow-y-auto no-scrollbar"></main>
 
-    <!-- Bottom 5-Tab Navigation: 오늘경기 · 팀 흐름 · 라이브랩 · 복기 · 메뉴 -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-[#000000]/95 backdrop-blur-xl border-t border-white/[0.08] px-1.5 py-2">
-      <div class="grid grid-cols-5 gap-0.5">
-        <!-- 1. 오늘경기 (불타오르는 농구공 아이콘) -->
+    <!-- Bottom 6-Tab Navigation: 오늘경기 · 팀 흐름 · 프리뷰 · 라이브랩 · 복기 · 메뉴 -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-[#000000]/95 backdrop-blur-xl border-t border-white/[0.08] px-1 py-2">
+      <div class="grid grid-cols-6 gap-0">
+        <!-- 1. 오늘경기 -->
         <button type="button" data-tab="games" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-white transition-colors cursor-pointer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M12.3 1.8C13.7 4.2 12.1 5.8 11.4 6.6C10.9 5.5 10.6 4.7 10.8 3.6C8.1 5.4 6.7 8.1 7.1 10.9C5.9 10.1 5.4 8.9 5.5 7.7C3.9 9.5 3.4 11.8 4 14.1" stroke="#F97316" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
             <path d="M15.6 3.5C17.8 5.2 19.3 7.6 19.4 10.2C19.5 11.2 19.2 12.1 18.8 13" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"></path>
             <circle cx="12" cy="14.5" r="6.8" stroke="currentColor" stroke-width="1.9" fill="rgba(249,115,22,0.14)"></circle>
             <path d="M5.4 14.5H18.6" stroke="currentColor" stroke-width="1.35"></path>
             <path d="M12 7.7V21.3" stroke="currentColor" stroke-width="1.35"></path>
-            <path d="M7.6 9.6C9.6 11.7 9.6 17.3 7.6 19.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
-            <path d="M16.4 9.6C14.4 11.7 14.4 17.3 16.4 19.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
           </svg>
-          <span class="text-[10px] font-bold">오늘경기</span>
+          <span class="text-[9.5px] font-bold whitespace-nowrap">오늘경기</span>
         </button>
 
-        <!-- 2. 팀 흐름 (막대 + 꺾은선 추세 그래프 아이콘) -->
+        <!-- 2. 팀 흐름 (PRO 파란색) -->
         <button type="button" data-tab="teams" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors relative cursor-pointer">
-          <span class="absolute top-0.5 right-1 px-1 py-[0.5px] rounded text-[7.5px] font-extrabold bg-[#0a84ff]/15 text-[#60a5fa] border border-[#0a84ff]/35 leading-none">PRM</span>
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <span class="absolute top-0.5 right-0.5 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-[#0a84ff]/20 text-[#60a5fa] border border-[#0a84ff]/40 leading-none">PRO</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3.5" y="15" width="3" height="5" rx="0.8" fill="currentColor" fill-opacity="0.25"></rect>
             <rect x="10.5" y="12.5" width="3" height="7.5" rx="0.8" fill="currentColor" fill-opacity="0.25"></rect>
             <rect x="17.5" y="9.5" width="3" height="10.5" rx="0.8" fill="currentColor" fill-opacity="0.25"></rect>
             <polyline points="3.5 11.5 9.5 7.5 14 9.5 20.5 4"></polyline>
             <polyline points="17 4 20.5 4 20.5 7.5"></polyline>
           </svg>
-          <span class="text-[10px] font-bold">팀 흐름</span>
+          <span class="text-[9.5px] font-bold whitespace-nowrap">팀 흐름</span>
         </button>
 
-        <!-- 3. 라이브랩 -->
+        <!-- 3. 프리뷰 (PREMIUM 골드) -->
+        <button type="button" data-tab="preview" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors relative cursor-pointer">
+          <span class="absolute top-0.5 right-0.5 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45 leading-none">PRM</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="3" x2="12" y2="5.5"></line>
+            <line x1="12" y1="18.5" x2="12" y2="21"></line>
+            <line x1="3" y1="12" x2="5.5" y2="12"></line>
+            <line x1="18.5" y1="12" x2="21" y2="12"></line>
+          </svg>
+          <span class="text-[9.5px] font-bold whitespace-nowrap">프리뷰</span>
+        </button>
+
+        <!-- 4. 라이브랩 (PREMIUM 골드) -->
         <button type="button" data-tab="simulator" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors relative cursor-pointer">
-          <span class="absolute top-0.5 right-1 px-1 py-[0.5px] rounded text-[7.5px] font-extrabold bg-[#0a84ff]/15 text-[#60a5fa] border border-[#0a84ff]/35 leading-none">PRM</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <span class="absolute top-0.5 right-0.5 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45 leading-none">PRM</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
           </svg>
-          <span class="text-[10px] font-bold">라이브랩</span>
+          <span class="text-[9.5px] font-bold whitespace-nowrap">라이브랩</span>
         </button>
 
-        <!-- 4. 복기 -->
+        <!-- 5. 복기 -->
         <button type="button" data-tab="review" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors cursor-pointer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 11l3 3L22 4"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
-          <span class="text-[10px] font-bold">복기</span>
+          <span class="text-[9.5px] font-bold whitespace-nowrap">복기</span>
         </button>
 
-        <!-- 5. 메뉴 -->
+        <!-- 6. 메뉴 -->
         <button type="button" data-tab="menu" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors cursor-pointer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="18" x2="20" y2="18"></line>
           </svg>
-          <span class="text-[10px] font-bold">메뉴</span>
+          <span class="text-[9.5px] font-bold whitespace-nowrap">메뉴</span>
         </button>
       </div>
     </nav>
@@ -403,11 +415,36 @@
         <div class="space-y-2.5 text-[12px] text-[#d1d5db] leading-relaxed">
           <p><strong class="text-white">SCOPE · SPORTS DATA ENGINE</strong>은 팀 전력·일정 피로도·부상자 변수를 반영해 예상 스코어를 산출하는 리얼 블랙 스포츠 분석 엔진입니다.</p>
           <div class="bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 space-y-1.5 text-[11.5px]">
-            <div><span class="text-white font-bold">BASIC (무료·광고):</span> 오늘경기 · 복기 · 보상형 광고 1경기 체험</div>
-            <div><span class="text-[#60a5fa] font-bold">PRO (월 8,900원):</span> 경기 상세(심판·육각차트·5대 스탯·주전 5인 결장 토글)</div>
-            <div><span class="text-[#38bdf8] font-bold">PREMIUM (얼리버드 월 14,900원):</span> 팀 흐름 추세 밴드 &amp; 2라인 대조 · 라이브랩 2D 가상 경기 · 30분 전 알림</div>
+            <div><span class="text-white font-bold">FREE (무료·광고):</span> 오늘경기 하루 2경기 선택 열람 · 복기</div>
+            <div><span class="text-[#4ade80] font-bold">BASIC (월 3,900원):</span> 광고 제거 · 오늘경기 전 경기 무제한 열람</div>
+            <div><span class="text-[#60a5fa] font-bold">PRO (월 7,900원):</span> 경기 상세(심판·육각·주전 결장 토글) · 팀 흐름 추세 밴드 &amp; 2라인 비교</div>
+            <div><span class="text-[#ead5a3] font-bold">PREMIUM (월 12,900원):</span> 전술 프리뷰(신호등·박빙 3대 전술) · 라이브랩 2D 가상 경기 · 30분 전 알림</div>
           </div>
           <p class="text-[11px] text-[#6b7280] pt-2 border-t border-[#1e222b]">본 서비스의 예측 수치는 통계 분석 참고용이며, 실제 경기 결과와 다를 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BASIC Upgrade Modal (FREE 2경기 제한 도달 시) -->
+    <div id="basic-modal" class="hidden fixed inset-0 z-[55] bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+      <div class="w-full max-w-[345px] bg-[#111318] border border-white/15 rounded-2xl p-5 shadow-2xl text-center">
+        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#30d158]/15 border border-[#30d158]/45 flex items-center justify-center text-[18px]">🔓</div>
+        <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#30d158]/15 text-[#4ade80] border border-[#30d158]/40 mb-2">
+          BASIC 멤버십 · 월 3,900원
+        </div>
+        <h3 class="text-[16px] font-black text-white mb-1.5">오늘의 무료 2경기 열람 완료</h3>
+        <p class="text-[12px] text-[#9ca3af] leading-relaxed mb-3.5">
+          무료 계정은 경기일당 2경기까지 점수·부상자를 열람할 수 있습니다.<br>
+          <strong class="text-white">BASIC(월 3,900원)</strong>으로 광고 없이 전 경기를 무제한 확인하세요.
+        </p>
+        <div class="flex flex-col gap-2">
+          <button id="try-basic-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold hover:brightness-110 transition-all cursor-pointer">
+            BASIC 모드로 전 경기 열람하기 (월 3,900원)
+          </button>
+          <button id="basic-to-pro-btn" type="button" class="w-full py-2 rounded-xl bg-[#0a84ff]/15 hover:bg-[#0a84ff]/25 border border-[#0a84ff]/40 text-[#60a5fa] text-[12px] font-extrabold cursor-pointer">
+            상세 분석·팀 흐름 포함 PRO 보기 (월 7,900원)
+          </button>
+          <button id="close-basic-modal-btn" type="button" class="w-full py-1.5 rounded-xl bg-white/5 text-[#9ca3af] text-[12px] font-medium hover:text-white cursor-pointer">닫기</button>
         </div>
       </div>
     </div>
@@ -415,20 +452,20 @@
     <!-- PRO Upgrade Modal -->
     <div id="pro-modal" class="hidden fixed inset-0 z-[55] bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="w-full max-w-[345px] bg-[#111318] border border-white/15 rounded-2xl p-5 shadow-2xl text-center">
-        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/50 flex items-center justify-center text-[18px]">🔒</div>
-        <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#d4af37]/15 text-[#ead5a3] border border-[#d4af37]/40 mb-2">
-          PRO 멤버십 · 월 8,900원
+        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/50 flex items-center justify-center text-[18px]">🔒</div>
+        <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#0a84ff]/15 text-[#60a5fa] border border-[#0a84ff]/40 mb-2">
+          PRO 멤버십 · 월 7,900원
         </div>
         <h3 class="text-[16px] font-black text-white mb-1.5">프로 가입 시 확인할 수 있습니다</h3>
         <p class="text-[12px] text-[#9ca3af] leading-relaxed mb-3.5">
-          배정 심판·파울 콜 성향, 6대 전력 육각형 비교,<br>주전 5인·부상자 출전/결장 실시간 시뮬레이션을 이용하세요.
+          경기 상세(배정 심판·육각 비교·주전 결장/복귀 토글)와<br>NBA 30구단 <strong class="text-white">팀 흐름 추세 밴드 · 2라인 대조</strong>를 무제한 이용하세요.
         </p>
         <div class="flex flex-col gap-2">
           <button id="watch-ad-unlock-btn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[12px] font-extrabold transition-all cursor-pointer">
-            🎬 짧은 광고 보고 이 경기 무료 열람 (오늘 1회)
+            🎬 짧은 광고 보고 이 경기 상세 1회 체험
           </button>
           <button id="try-pro-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold hover:brightness-110 transition-all cursor-pointer">
-            PRO 모드로 바로 체험하기 (월 8,900원)
+            PRO 모드로 바로 체험하기 (월 7,900원)
           </button>
           <button id="close-pro-modal-btn" type="button" class="w-full py-1.5 rounded-xl bg-white/5 text-[#9ca3af] text-[12px] font-medium hover:text-white cursor-pointer">닫기</button>
         </div>
@@ -450,21 +487,20 @@
     <!-- PREMIUM Upgrade Modal -->
     <div id="premium-modal" class="hidden fixed inset-0 z-[55] bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="w-full max-w-[345px] bg-[#111318] border border-white/15 rounded-2xl p-5 shadow-2xl text-center">
-        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/50 flex items-center justify-center text-[18px]">⭐</div>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#0a84ff]/15 text-[#60a5fa] border border-[#0a84ff]/40 mb-2">
-          <span>PREMIUM 얼리버드</span>
-          <span class="line-through text-[#6b7280]">18,900원</span>
-          <span class="text-white">월 14,900원</span>
+        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/55 flex items-center justify-center text-[18px]">⭐</div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45 mb-2">
+          <span>PREMIUM 멤버십</span>
+          <span class="text-white">월 12,900원</span>
         </div>
         <h3 class="text-[16px] font-black text-white mb-1.5">프리미엄 가입 시 이용할 수 있습니다</h3>
         <div class="text-left bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 my-3.5 space-y-1.5 text-[11.5px] text-[#d1d5db]">
-          <div class="flex items-center gap-2"><span class="text-[#60a5fa]">✓</span> NBA 30개 구단 SCOPE 추세 밴드 (10G·20G·시즌)</div>
-          <div class="flex items-center gap-2"><span class="text-[#60a5fa]">✓</span> 상대팀 단독 차트 + 2라인 대조 비교 그래프</div>
-          <div class="flex items-center gap-2"><span class="text-[#60a5fa]">✓</span> 라이브랩 쿼터별 재예측 &amp; 2D 코트 가상 경기</div>
-          <div class="flex items-center gap-2"><span class="text-[#60a5fa]">✓</span> 관심 경기 팁오프 30분 전 라인업 변동 알림</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 프리미엄 전술 프리뷰 (초록/노랑/빨강 신호등 · 이변 경보)</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 박빙 승부처(±4.5점) 3대 전술(실책·수비·자유투) 판정</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 라이브랩 쿼터별 재예측 &amp; 2D 코트 가상 경기</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 관심 경기 팁오프 30분 전 라인업 변동 알림 + PRO 전 기능</div>
         </div>
         <div class="flex flex-col gap-2">
-          <button id="try-premium-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold hover:brightness-110 cursor-pointer">PREMIUM 모드로 바로 체험하기</button>
+          <button id="try-premium-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold hover:brightness-110 cursor-pointer">PREMIUM 모드로 바로 체험하기 (월 12,900원)</button>
           <button id="close-premium-modal-btn" type="button" class="w-full py-2 rounded-xl bg-white/5 text-[#9ca3af] text-[12px] font-medium hover:text-white cursor-pointer">닫기</button>
         </div>
       </div>
@@ -1124,42 +1160,42 @@
         },
         {
           icon: '🔥',
-          screenTag: '오늘경기 목록',
-          focusLabel: '★ 고정 · 🔔 알림 · 카드 터치',
-          title: '즐겨찾기(★) · 30분 전 알림(🔔) · 상세 보기',
-          desc: '★ 별표를 누르면 관심 경기가 맨 위에 고정되고, 🔔 30분 전 알림은 PREMIUM 등급에 한해 라인업 변동 푸시가 발송됩니다. 목록만 보는 것이 아니라 경기 카드를 터치하면 상세 분석 페이지로 들어갑니다.',
-          tip: '각 경기 카드 하단에서 부상자 목록과 평득 정보도 미리 확인할 수 있습니다.'
+          screenTag: '오늘경기 (FREE · BASIC)',
+          focusLabel: '무료 2경기 · 🔔 30분 전 알림(PREMIUM)',
+          title: '무료 2경기 열람 · 즐겨찾기(★) · 30분 전 알림(PREMIUM)',
+          desc: 'FREE(무료) 회원은 경기일당 원하는 2경기를 직접 골라 예상 점수와 부상자를 열람할 수 있으며, BASIC(월 3,900원)부터는 광고 없이 전 경기가 무제한 열립니다. ★ 별표로 관심 경기를 맨 위에 고정할 수 있고, 🔔 30분 전 라인업 변동 알림은 PREMIUM 등급에 한해 발송됩니다.',
+          tip: '열람된 경기 카드를 한 번 더 터치하면 PRO 등급부터 제공되는 상세 분석(선수 넣고 빼기) 화면으로 이동합니다.'
         },
         {
           icon: '🎛️',
           screenTag: '경기 상세 (PRO)',
-          focusLabel: '선수 스위치 ON/OFF',
-          title: '선수 빼고 넣기 → 예상 점수·그래프 즉시 변동',
-          desc: '경기 카드를 눌러 들어온 상세 화면입니다. 아래 주전 5인 및 부상자 스위치를 끄거나 켜면, 상단 예상 점수판과 6대 육각형·5대 스탯 수치가 즉시 재산출되어 바뀝니다.',
-          tip: '무료(BASIC) 회원도 짧은 광고 시청으로 하루 1경기 PRO 상세 화면을 무료 열람할 수 있습니다.'
+          focusLabel: '선수 스위치 ON/OFF (PRO)',
+          title: '선수 빼고 넣기 → 예상 점수·그래프 즉시 변동 (PRO)',
+          desc: '경기 카드를 눌러 들어오는 상세 분석 화면은 PRO(월 7,900원) 등급부터 이용할 수 있습니다. 아래 주전 5인 및 부상자 스위치를 끄거나 켜면, 상단 예상 점수판과 6대 육각형·5대 스탯 수치가 즉시 재산출됩니다.',
+          tip: 'FREE · BASIC 회원도 짧은 광고 시청으로 원하는 경기의 PRO 상세 화면을 1회 무료 체험할 수 있습니다.'
         },
         {
           icon: '📈',
-          screenTag: '팀 흐름 (PREMIUM)',
-          focusLabel: '10G·20G·시즌 / 상대팀 비교',
-          title: '구단 클릭 → 상대팀 비교 & 기간(10G·20G·시즌)',
-          desc: '팀 흐름 목록에서 휴스턴 로키츠 같은 구단을 터치해 들어간 뒤, 비교할 팀(예: 오클라호마시티)을 선택하면 두 팀의 흐름과 대조 그래프를 함께 볼 수 있습니다.',
-          tip: '기본은 10경기(10G) 기준이며, 위쪽 [10G · 20G · 시즌] 버튼으로 20경기·시즌 전체 흐름을 자유롭게 바꿔 보세요.'
+          screenTag: '팀 흐름 (PRO)',
+          focusLabel: '10G·20G·시즌 / 상대팀 비교 (PRO)',
+          title: '구단 추세 밴드 & 상대팀 2라인 비교 (PRO)',
+          desc: '팀 흐름 탭은 PRO(월 7,900원) 등급부터 제공됩니다. 구단 목록에서 원하는 팀을 터치해 들어간 뒤 비교할 상대팀을 선택하면 두 팀의 최근 경기력 흐름과 2라인 대조 그래프를 함께 볼 수 있습니다.',
+          tip: '기본은 10경기(10G) 기준이며, 위쪽 [10G · 20G · 시즌] 버튼으로 기간을 자유롭게 바꿔 보세요.'
         },
         {
           icon: '🧪',
-          screenTag: '라이브랩 (PREMIUM)',
-          focusLabel: '1Q·2Q·3Q 종료 시점 선택',
-          title: '쿼터 종료 점수 입력 → 남은 쿼터 실시간 예측',
-          desc: '1Q 종료를 선택하고 실제 점수를 입력하면 남은 2·3·4쿼터와 최종 점수를 예측합니다. 2Q 종료(3·4Q 예측), 3Q 종료(4Q 예측)도 동일하게 입력해 아래 2D 가상 경기로 이어볼 수 있습니다.',
-          tip: '- / + 버튼으로 점수를 조절하면 최종 재계산 스코어와 승률 막대가 실시간으로 반응합니다.'
+          screenTag: '프리뷰 · 라이브랩 (PREMIUM)',
+          focusLabel: '전술 프리뷰 & 2D 가상 경기 (PREMIUM)',
+          title: '전술 프리뷰 & 쿼터별 라이브랩 (PREMIUM)',
+          desc: '하단 프리뷰 탭(신호등 이변 경보·박빙 3대 전술)과 라이브랩은 PREMIUM(월 12,900원) 전용 기능입니다. 라이브랩에서 1Q·2Q·3Q 실제 종료 점수를 입력하면 남은 쿼터 최종 스코어와 2D 가상 경기를 실시간으로 예측합니다.',
+          tip: '프리뷰 탭에서는 무료·베이직·프로 회원도 오늘 포착된 이변 경보 개수를 미리 확인할 수 있습니다.'
         },
         {
           icon: '✅',
-          screenTag: '복기 탭 상세 펼침',
-          focusLabel: '경기 터치 시 복기 펼침',
-          title: '복기 경기도 터치해서 상세 코멘트 확인!',
-          desc: '복기 탭도 승패 결과만 보는 것이 아닙니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 복기 메모와 다음 경기 분석 반영 포인트가 펼쳐집니다.',
+          screenTag: '복기 탭 (전 등급 공개)',
+          focusLabel: '경기 터치 시 3단 복기 펼침',
+          title: '복기 경기 & 프리뷰 자동 채점 확인 (전 등급 공개)',
+          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 3단 영상 복기와 어제 프리뷰 신호등의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
           tip: '상단 ? 버튼이나 하단 [메뉴 → 튜토리얼 다시 보기]에서 언제든 이 가이드를 다시 볼 수 있습니다.'
         }
       ];
@@ -1183,8 +1219,8 @@
                   <span class="px-1.5 py-0.5 rounded bg-[#0a84ff]/20 text-[#60a5fa] text-[9.5px] font-bold">공지</span>
                   <span class="text-[10px] text-[#6b7280]">2026.12.25</span>
                 </div>
-                <div class="text-[12.5px] font-bold text-white mb-1">SCOPE PREMIUM 얼리버드 특가 안내</div>
-                <p class="text-[11.5px] text-[#9ca3af]">얼리버드 가입 시 PREMIUM 등급을 월 14,900원(정가 18,900원)에 이용하실 수 있으며, 구독 유지 시 평생 특가가 적용됩니다.</p>
+                <div class="text-[12.5px] font-bold text-white mb-1">SCOPE 4단계 멤버십 &amp; 전술 프리뷰 오픈 안내</div>
+                <p class="text-[11.5px] text-[#9ca3af]">FREE(하루 2경기 무료) · BASIC(월 3,900원 전 경기) · PRO(월 7,900원 상세·선수 조정·팀 흐름) · PREMIUM(월 12,900원 전술 프리뷰·라이브랩)으로 이용하실 수 있습니다.</p>
               </div>
               <div class="bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3">
                 <div class="text-[12px] font-bold text-white mb-1">Q. 야구(KBO·MLB·NPB)는 언제 열리나요?</div>
@@ -1216,6 +1252,15 @@
         games: [...FALLBACK_GAMES],
         reviews: [...FALLBACK_REVIEWS],
         summary45d: null,
+        previews: [],
+        previewTeaser: null,
+        gradedReviews: [],
+        previewPerf: null,
+        previewFilter: 'ALL',
+        previewDate: null,
+        previewLoading: false,
+        freeDailyLimit: 2,
+        freeOpenedByDate: (function(){ try { return JSON.parse(localStorage.getItem('scope_free_unlocks_v1') || '{}') || {}; } catch(e) { return {}; } })(),
         teamFlowMap: {},
         activeLeague: 'NBA',
         activeTab: 'games',
@@ -1235,7 +1280,7 @@
         },
         labSimRunning: false,
         expandedReviewId: 'r1',
-        userTier: 'BASIC',
+        userTier: 'FREE',
         playerToggles: {},
         favoriteGames: { g4: true },
         gameAlerts: { g4: true },
@@ -1524,6 +1569,54 @@
         }
       }
 
+      async function sbRpcOptional(fnName, payload = {}) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload || {}),
+            signal: ctrl.signal
+          });
+          clearTimeout(t);
+          if (!res.ok) return [];
+          const data = await res.json();
+          return Array.isArray(data) ? data : (data ? [data] : []);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function loadPreviewAndGradeData() {
+        if (state.previewLoading) return;
+        state.previewLoading = true;
+        try {
+          const [teaserArr, prevArr, gradedArr, perfArr] = await Promise.all([
+            sbRpcOptional('get_preview_teaser', {}),
+            sbRpcOptional('get_game_previews_for_app', { p_days: 3 }),
+            sbRpcOptional('get_graded_preview_reviews', { p_limit: 100 }),
+            sbRpcOptional('get_preview_performance_summary', {})
+          ]);
+          if (teaserArr && teaserArr[0]) state.previewTeaser = teaserArr[0];
+          if (Array.isArray(prevArr) && prevArr.length) {
+            state.previews = prevArr;
+            if (!state.previewDate || !prevArr.some(p => p.game_date === state.previewDate)) {
+              state.previewDate = prevArr[0].game_date;
+            }
+          }
+          if (Array.isArray(gradedArr) && gradedArr.length) state.gradedReviews = gradedArr;
+          if (perfArr && perfArr[0]) state.previewPerf = perfArr[0];
+        } catch (e) {
+        } finally {
+          state.previewLoading = false;
+        }
+      }
+
       async function loadDataWithEmergencyRecovery(manualToast = false) {
         setConnectionUI('SYNC');
         const now = new Date();
@@ -1548,6 +1641,7 @@
           const summary = (Array.isArray(sumArr) && sumArr[0]) ? sumArr[0] : null;
           if ((snaps && snaps.length) || (revs && revs.length)) {
             applyDataset(snaps, revs, summary, rosters, injuries, teamFlows, teamsData);
+            await loadPreviewAndGradeData();
             state.lastSyncTime = hhmm;
             try {
               localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary, rosters, injuries, teamFlows, teamsData }));
@@ -1753,9 +1847,11 @@
         if (tierBtn) {
           tierBtn.textContent = state.userTier;
           if (state.userTier === 'PREMIUM') {
-            tierBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-[#0a84ff] text-white border-[#38bdf8] cursor-pointer';
+            tierBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-gradient-to-r from-[#d4af37] to-[#f1d582] text-black border-[#f5df98] cursor-pointer';
           } else if (state.userTier === 'PRO') {
-            tierBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-[#d4af37]/20 text-[#ead5a3] border-[#d4af37]/50 cursor-pointer';
+            tierBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-[#0a84ff]/20 text-[#60a5fa] border-[#0a84ff]/50 cursor-pointer';
+          } else if (state.userTier === 'BASIC') {
+            tierBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-[#30d158]/15 text-[#4ade80] border-[#30d158]/40 cursor-pointer';
           } else {
             tierBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition-colors bg-white/5 text-[#d1d5db] border-white/15 cursor-pointer';
           }
@@ -1788,7 +1884,7 @@
         const main = document.getElementById('main-content');
         if (!main) return;
 
-        if (state.activeLeague !== 'NBA' && (state.activeTab === 'games' || state.activeTab === 'teams' || state.activeTab === 'simulator')) {
+        if (state.activeLeague !== 'NBA' && (state.activeTab === 'games' || state.activeTab === 'preview' || state.activeTab === 'teams' || state.activeTab === 'simulator')) {
           main.innerHTML = `
             <div class="animate-view mt-10 text-center bg-[#0d0f14] border border-white/10 rounded-3xl p-7">
               <div class="inline-flex px-3 py-1 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[10.5px] font-extrabold text-[#60a5fa] mb-3">${state.activeLeague} DATA ENGINE</div>
@@ -1803,6 +1899,8 @@
         if (state.activeTab === 'games') {
           if (state.selectedGameId) renderGameDetail(main);
           else renderGamesList(main);
+        } else if (state.activeTab === 'preview') {
+          renderPreviewTab(main);
         } else if (state.activeTab === 'teams') {
           if (state.selectedTeamCode) renderTeamDetail(main);
           else renderTeamsList(main);
@@ -1818,6 +1916,21 @@
       // =========================================================================
       // 7-1. TAB 1: 오늘경기 목록 (어제·오늘 2일 고정, ★ 최상단 고정, 🔔 30분 전 알림)
       // =========================================================================
+      function saveFreeUnlocks() {
+        try { localStorage.setItem('scope_free_unlocks_v1', JSON.stringify(state.freeOpenedByDate || {})); } catch (e) {}
+      }
+
+      function unlockFreeGameForDate(dateKey, gid) {
+        if (!state.freeOpenedByDate) state.freeOpenedByDate = {};
+        const arr = Array.isArray(state.freeOpenedByDate[dateKey]) ? state.freeOpenedByDate[dateKey] : [];
+        if (arr.includes(gid)) return { ok: true, used: arr.length, limit: state.freeDailyLimit || 2 };
+        const lim = state.freeDailyLimit || 2;
+        if (arr.length >= lim) return { ok: false, used: arr.length, limit: lim };
+        state.freeOpenedByDate[dateKey] = [...arr, gid];
+        saveFreeUnlocks();
+        return { ok: true, used: arr.length + 1, limit: lim };
+      }
+
       function renderGamesList(container) {
         const curDate = state.dates[state.dateIdx] || state.dates[state.dates.length - 1];
         let dayGames = state.games.filter(g => !curDate || g.date === curDate.key);
@@ -1827,6 +1940,14 @@
         const favCount = sorted.filter(g => state.favoriteGames[g.id]).length;
         const list = state.onlyFavorites ? sorted.filter(g => state.favoriteGames[g.id]) : sorted;
         const schedCls = t => t === 'fatigue' ? 'bg-[#ef4444]/15 text-[#fca5a5] border-[#ef4444]/30' : t === 'good' ? 'bg-[#30d158]/15 text-[#4ade80] border-[#30d158]/30' : 'bg-white/5 text-[#9ca3af] border-white/10';
+
+        const dateKey = curDate ? curDate.key : getKstTodayYmd();
+        const isFree = state.userTier === 'FREE';
+        const isProPlus = state.userTier === 'PRO' || state.userTier === 'PREMIUM';
+        const openedArr = Array.isArray(state.freeOpenedByDate && state.freeOpenedByDate[dateKey]) ? state.freeOpenedByDate[dateKey] : [];
+        const maxFreeCnt = state.freeDailyLimit || 2;
+        const usedFreeCnt = openedArr.length;
+        const remFreeCnt = Math.max(0, maxFreeCnt - usedFreeCnt);
 
         container.innerHTML = `
           <div class="animate-view space-y-3">
@@ -1842,11 +1963,19 @@
 
             <!-- Filter Bar -->
             <div class="flex items-center justify-between px-1">
-              <span class="text-[11px] font-semibold text-[#8e8e93]">NBA ${list.length}경기 · 카드 터치 시 상세 분석</span>
+              <span class="text-[11px] font-semibold text-[#8e8e93]">NBA ${list.length}경기 · ${isFree ? `무료 열람 ${usedFreeCnt}/${maxFreeCnt}` : '카드 터치 시 상세 분석'}</span>
               <button id="toggle-fav-only-btn" type="button" class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition-colors cursor-pointer ${state.onlyFavorites ? 'bg-white text-black border-white' : 'bg-white/5 border-white/10 text-[#9ca3af]'}">
                 ★ 관심 경기 (${favCount})
               </button>
             </div>
+
+            ${isFree ? `
+              <div class="flex items-center justify-between gap-2 bg-[#111520] border border-[#30d158]/30 rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-[#d1d5db]">
+                  <span class="font-extrabold text-[#4ade80]">무료 열람권</span> · 오늘 <strong class="text-white tabular-nums">${usedFreeCnt}/${maxFreeCnt}</strong>경기 사용 (잔여 ${remFreeCnt}장)
+                </div>
+                <button id="free-bar-upgrade-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#30d158]/20 border border-[#30d158]/40 text-[10px] font-extrabold text-[#4ade80] shrink-0 cursor-pointer">전 경기 3,900원</button>
+              </div>` : ''}
 
             <!-- Game Cards -->
             <div class="space-y-3">
@@ -1856,6 +1985,7 @@
                 const isFav = !!state.favoriteGames[g.id];
                 const isAlert = !!state.gameAlerts[g.id];
                 const hWin = c.hScore >= c.aScore;
+                const cardUnlocked = !isFree || openedArr.includes(g.id);
                 return `
                   <div data-game-id="${g.id}" class="game-card relative bg-gradient-to-b from-[#131620] to-[#0b0d13] border ${isFav ? 'border-[#ead5a3]/45' : 'border-white/[0.09]'} hover:border-white/25 rounded-3xl p-4 transition-all cursor-pointer">
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -1864,8 +1994,8 @@
                         <span class="text-[11.5px] font-extrabold text-[#9ca3af] tabular-nums">${g.time}</span>
                         <span class="text-[12px] font-extrabold text-white truncate">${hM.name} vs ${aM.name}</span>
                       </div>
-                      <button type="button" data-alert-id="${g.id}" class="alert-bell-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-colors shrink-0 cursor-pointer ${isAlert && state.userTier === 'PREMIUM' ? 'bg-[#0a84ff]/20 border-[#0a84ff]/50 text-[#60a5fa]' : 'bg-white/[0.05] border-white/10 text-[#8e8e93] hover:text-white'}" title="PREMIUM 전용 · 팁오프 30분 전 라인업 변동 알림">
-                        <span>🔔</span><span>30분 전 알림</span>${state.userTier !== 'PREMIUM' ? '<span class="px-1 rounded text-[8px] font-extrabold bg-[#0a84ff]/20 text-[#60a5fa]">PRM</span>' : ''}
+                      <button type="button" data-alert-id="${g.id}" class="alert-bell-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-colors shrink-0 cursor-pointer ${isAlert && state.userTier === 'PREMIUM' ? 'bg-[#d4af37]/20 border-[#d4af37]/50 text-[#ead5a3]' : 'bg-white/[0.05] border-white/10 text-[#8e8e93] hover:text-white'}" title="PREMIUM 전용 · 팁오프 30분 전 라인업 변동 알림">
+                        <span>🔔</span><span>30분 전 알림</span>${state.userTier !== 'PREMIUM' ? '<span class="px-1 rounded text-[8px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">PRM</span>' : ''}
                       </button>
                     </div>
 
@@ -1875,16 +2005,27 @@
                         <span class="px-1.5 py-[2px] rounded-md border text-[9.5px] font-bold whitespace-nowrap ${schedCls(g.homeSchedule.tone)}">${g.homeSchedule.label}</span>
                       </div>
 
-                      <div class="text-center">
-                        <div class="flex items-baseline justify-center gap-1.5 tabular-nums font-black">
-                          <span class="${hWin ? 'text-[26px] text-white' : 'text-[22px] text-[#9ca3af]'}">${c.hScore.toFixed(1)}</span>
-                          <span class="text-[17px] text-[#6b7280]">:</span>
-                          <span class="${!hWin ? 'text-[26px] text-white' : 'text-[22px] text-[#9ca3af]'}">${c.aScore.toFixed(1)}</span>
-                        </div>
-                        <div class="inline-block mt-1 px-3 py-0.5 rounded-full bg-[#181d29] border border-white/10 text-[10.5px] font-extrabold text-[#ead5a3] tabular-nums">
-                          예상 점수차 ${Math.abs(c.diff).toFixed(1)}점
-                        </div>
-                      </div>
+                      ${cardUnlocked ? `
+                        <div class="text-center">
+                          <div class="flex items-baseline justify-center gap-1.5 tabular-nums font-black">
+                            <span class="${hWin ? 'text-[26px] text-white' : 'text-[22px] text-[#9ca3af]'}">${c.hScore.toFixed(1)}</span>
+                            <span class="text-[17px] text-[#6b7280]">:</span>
+                            <span class="${!hWin ? 'text-[26px] text-white' : 'text-[22px] text-[#9ca3af]'}">${c.aScore.toFixed(1)}</span>
+                          </div>
+                          <div class="inline-block mt-1 px-3 py-0.5 rounded-full bg-[#181d29] border border-white/10 text-[10.5px] font-extrabold text-[#ead5a3] tabular-nums">
+                            예상 점수차 ${Math.abs(c.diff).toFixed(1)}점
+                          </div>
+                        </div>` : `
+                        <div class="text-center">
+                          <div class="flex items-baseline justify-center gap-1.5 tabular-nums font-black select-none blur-[5px] opacity-60">
+                            <span class="text-[24px] text-white">114.2</span>
+                            <span class="text-[17px] text-[#6b7280]">:</span>
+                            <span class="text-[24px] text-[#9ca3af]">109.8</span>
+                          </div>
+                          <div class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-[#181d29] border border-white/15 text-[10px] font-extrabold text-[#9ca3af]">
+                            <span>🔒</span><span>${remFreeCnt > 0 ? '무료 열람 가능' : '베이직 잠금'}</span>
+                          </div>
+                        </div>`}
 
                       <div class="flex flex-col items-center gap-1.5">
                         ${teamCircle(g.away, 46)}
@@ -1892,21 +2033,31 @@
                       </div>
                     </div>
 
-                    <div class="w-full h-1.5 rounded-full bg-[#1c212e] overflow-hidden flex mb-2.5">
-                      <div style="width:${c.homeWinProb}%;" class="h-full bg-[#0a84ff]"></div>
-                      <div style="width:${100 - c.homeWinProb}%;" class="h-full bg-[#30d158]"></div>
-                    </div>
+                    ${cardUnlocked ? `
+                      <div class="w-full h-1.5 rounded-full bg-[#1c212e] overflow-hidden flex mb-2.5">
+                        <div style="width:${c.homeWinProb}%;" class="h-full bg-[#0a84ff]"></div>
+                        <div style="width:${100 - c.homeWinProb}%;" class="h-full bg-[#30d158]"></div>
+                      </div>
 
-                    <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.07] text-[11px]">
-                      <div>
-                        <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>평득</span></div>
-                        ${g.homeInjuries.length ? g.homeInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.status ? `<span class="text-[9px] font-extrabold mr-1 ${i.status === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${i.status}</span>` : ''}${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('') : '<div class="py-0.5 text-[#6b7280] text-[10.5px]">주요 부상자 없음</div>'}
-                      </div>
-                      <div class="border-l border-white/[0.06] pl-3">
-                        <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>평득</span></div>
-                        ${g.awayInjuries.length ? g.awayInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.status ? `<span class="text-[9px] font-extrabold mr-1 ${i.status === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${i.status}</span>` : ''}${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('') : '<div class="py-0.5 text-[#6b7280] text-[10.5px]">주요 부상자 없음</div>'}
-                      </div>
-                    </div>
+                      <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.07] text-[11px]">
+                        <div>
+                          <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>평득</span></div>
+                          ${g.homeInjuries.length ? g.homeInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.status ? `<span class="text-[9px] font-extrabold mr-1 ${i.status === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${i.status}</span>` : ''}${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('') : '<div class="py-0.5 text-[#6b7280] text-[10.5px]">주요 부상자 없음</div>'}
+                        </div>
+                        <div class="border-l border-white/[0.06] pl-3">
+                          <div class="flex justify-between text-[9.5px] text-[#6b7280] font-bold mb-1"><span>부상자</span><span>평득</span></div>
+                          ${g.awayInjuries.length ? g.awayInjuries.map(i => `<div class="flex justify-between py-0.5 text-[#cbd5e1]"><span class="truncate pr-1">${i.status ? `<span class="text-[9px] font-extrabold mr-1 ${i.status === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${i.status}</span>` : ''}${i.name}</span><span class="font-bold text-white tabular-nums">${i.ppg > 0 ? i.ppg.toFixed(1) : '-'}</span></div>`).join('') : '<div class="py-0.5 text-[#6b7280] text-[10.5px]">주요 부상자 없음</div>'}
+                        </div>
+                      </div>` : `
+                      <div class="pt-2.5 border-t border-white/[0.07]">
+                        ${remFreeCnt > 0 ? `
+                          <button type="button" data-unlock-gid="${g.id}" class="free-unlock-card-btn w-full py-2.5 rounded-xl bg-[#30d158]/15 hover:bg-[#30d158]/25 border border-[#30d158]/40 text-[#4ade80] text-[11.5px] font-extrabold transition-colors cursor-pointer">
+                            🔓 무료 열람권으로 예상 점수 · 부상자 보기 (잔여 ${remFreeCnt}/${maxFreeCnt})
+                          </button>` : `
+                          <button type="button" class="free-limit-hit-btn w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-[#ead5a3] text-[11.5px] font-extrabold transition-colors cursor-pointer">
+                            🔒 오늘 무료 ${maxFreeCnt}경기 소진 · BASIC(3,900원) 전 경기 열람
+                          </button>`}
+                      </div>`}
                   </div>`;
               }).join('') : `
                 <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-8 text-center text-[12px] text-[#8e8e93]">
@@ -1914,15 +2065,37 @@
                 </div>`}
             </div>
 
-            ${state.userTier === 'BASIC' ? `
+            ${isFree ? `
               <div class="rounded-2xl bg-[#0e1015] border border-dashed border-white/15 p-3 text-center text-[11px] text-[#8e8e93]">
-                AD · <strong class="text-white">PRO 구독</strong> 시 광고 제거 + 전 경기 상세·선수 결장 시뮬레이션 무제한
+                AD · <strong class="text-white">BASIC (월 3,900원)</strong> 구독 시 광고 제거 + 오늘의 전 경기 무제한 열람
               </div>` : ''}
           </div>`;
 
         document.getElementById('date-prev-btn').onclick = () => { state.dateIdx = Math.max(0, state.dateIdx - 1); renderCurrentView(); };
         document.getElementById('date-next-btn').onclick = () => { state.dateIdx = Math.min(state.dates.length - 1, state.dateIdx + 1); renderCurrentView(); };
         document.getElementById('toggle-fav-only-btn').onclick = () => { state.onlyFavorites = !state.onlyFavorites; renderCurrentView(); };
+        const freeBarBtn = document.getElementById('free-bar-upgrade-btn');
+        if (freeBarBtn) freeBarBtn.onclick = () => document.getElementById('basic-modal').classList.remove('hidden');
+
+        document.querySelectorAll('.free-unlock-card-btn').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const gid = btn.dataset.unlockGid;
+            const r = unlockFreeGameForDate(dateKey, gid);
+            if (r.ok) {
+              showToast(`무료 열람권 사용 (${r.used}/${r.limit}) · 예상 점수와 부상자가 열렸습니다.`);
+              renderCurrentView();
+            } else {
+              document.getElementById('basic-modal').classList.remove('hidden');
+            }
+          };
+        });
+        document.querySelectorAll('.free-limit-hit-btn').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            document.getElementById('basic-modal').classList.remove('hidden');
+          };
+        });
         document.querySelectorAll('.fav-star-btn').forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
@@ -1949,7 +2122,17 @@
         document.querySelectorAll('.game-card').forEach(card => {
           card.onclick = () => {
             const gid = card.dataset.gameId;
-            if (state.userTier !== 'BASIC' || state.unlockedGames[gid]) {
+            if (isFree && !openedArr.includes(gid)) {
+              const r = unlockFreeGameForDate(dateKey, gid);
+              if (r.ok) {
+                showToast(`무료 열람권 사용 (${r.used}/${r.limit}) · 예상 점수와 부상자가 열렸습니다.`);
+                renderCurrentView();
+              } else {
+                document.getElementById('basic-modal').classList.remove('hidden');
+              }
+              return;
+            }
+            if (isProPlus || state.unlockedGames[gid]) {
               state.selectedGameId = gid;
               renderCurrentView();
             } else {
@@ -1957,6 +2140,255 @@
               document.getElementById('pro-modal').classList.remove('hidden');
             }
           };
+        });
+      }
+
+      // =========================================================================
+      // 7-1B. TAB 2: 프리미엄 전술 프리뷰 (PREMIUM 전용 · 타 등급 실시간 티저 잠금)
+      // =========================================================================
+      function renderPreviewTab(container) {
+        if (!state.previewTeaser && (!state.previews || !state.previews.length) && !state.previewLoading) {
+          loadPreviewAndGradeData().then(() => {
+            if (state.activeTab === 'preview') renderPreviewTab(container);
+          });
+        }
+
+        const teaser = state.previewTeaser;
+        const perf = state.previewPerf;
+
+        // 무료 / 베이직 / 프로 유저 -> 실시간 개수 티저 + 잠금 화면 (PREMIUM 골드 톤)
+        if (state.userTier !== 'PREMIUM') {
+          const tDate = teaser && teaser.target_date ? teaser.target_date : '최신 경기일';
+          const tot = teaser ? Number(teaser.total_games || 0) : 0;
+          const redC = teaser ? Number(teaser.red_count || 0) : 0;
+          const closeC = teaser ? Number(teaser.close_game_count || 0) : 0;
+          const swC = teaser ? Number(teaser.upset_switch_count || 0) : 0;
+          const perfLine = (perf && Number(perf.total_graded || 0) > 0)
+            ? `최근 ${perf.total_graded}경기 자동 검증 · 초록불 ${Number(perf.green_hit_rate).toFixed(1)}% · 빨간불 포착 ${Number(perf.red_alert_rate).toFixed(1)}%`
+            : '시즌 382경기 검증 완료 · 초록불 안정 / 빨간불 이변 경보 엔진';
+
+          container.innerHTML = `
+            <div class="animate-view space-y-3.5">
+              <div class="bg-gradient-to-b from-[#17140e] to-[#0b0d13] border border-[#d4af37]/40 rounded-3xl p-5 text-center space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[10.5px] font-extrabold text-[#ead5a3]">
+                  <span>PREMIUM 전용</span><span>·</span><span>전술 프리뷰 엔진</span>
+                </div>
+                <h2 class="text-[18px] font-black text-white leading-snug break-keep">
+                  ${tDate} ${tot > 0 ? `${tot}경기` : '예정 경기'} 전술 스캔 완료
+                </h2>
+                <p class="text-[11.5px] text-[#9ca3af] leading-relaxed break-keep">
+                  구단 체질·리매치·연전 피로·박빙 3대 전술(실책·수비·자유투)로<br>
+                  <strong class="text-white">모델이 놓치기 쉬운 이변 경기</strong>를 사전에 포착합니다.
+                </p>
+
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <div class="bg-[#181217] border border-[#ef4444]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#fca5a5]">🔴 이변 경보</div>
+                    <div class="text-[20px] font-black text-[#f87171] mt-0.5 tabular-nums">${redC}경기</div>
+                  </div>
+                  <div class="bg-[#171612] border border-[#eab308]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#fde047]">⚡ 박빙 승부처</div>
+                    <div class="text-[20px] font-black text-[#facc15] mt-0.5 tabular-nums">${closeC}경기</div>
+                  </div>
+                  <div class="bg-[#18150f] border border-[#d4af37]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#ead5a3]">🔄 전술 전환</div>
+                    <div class="text-[20px] font-black text-[#f3d98b] mt-0.5 tabular-nums">${swC}경기</div>
+                  </div>
+                </div>
+
+                <div class="bg-[#0b0e16] border border-white/[0.07] rounded-xl px-3 py-2 text-[10.5px] font-bold text-[#4ade80] break-keep">
+                  ${perfLine}
+                </div>
+
+                <button id="preview-unlock-btn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#efd37c] text-black text-[12.5px] font-black hover:brightness-110 cursor-pointer">
+                  PREMIUM(월 12,900원)에서 이변 경보 확인하기
+                </button>
+              </div>
+
+              <!-- 잠금 블러 미리보기 카드 (팀명·수치 완전 비공개) -->
+              <div class="space-y-2.5">
+                ${[1, 2].map(n => `
+                  <div class="relative bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4 overflow-hidden">
+                    <div class="blur-[6px] select-none pointer-events-none opacity-55 space-y-2">
+                      <div class="flex justify-between items-center">
+                        <span class="text-[13px] font-black text-white">매치업 ${n} · 홈팀 vs 원정팀</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ef4444]/20 text-[#f87171]">🔴 이변 경보</span>
+                      </div>
+                      <div class="text-[11px] text-[#cbd5e1]">핵심 변수: 시즌 체급 역전 · 박빙 3대 전술 우세 전환 포착</div>
+                      <div class="text-[11px] text-[#9ca3af]">한 줄 읽기: 모델 근소 우세이나 핵심 전술이 반대쪽으로 기울어 주의</div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/35">
+                      <span class="px-3 py-1 rounded-full bg-[#111520]/95 border border-[#d4af37]/35 text-[10.5px] font-extrabold text-[#ead5a3]">🔒 PREMIUM 전용 · 팀명 및 전술 브리핑 잠금</span>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          document.getElementById('preview-unlock-btn').onclick = () => document.getElementById('premium-modal').classList.remove('hidden');
+          return;
+        }
+
+        // PREMIUM 유저 -> 전체 전술 프리뷰 브리핑 (다가올 경기일 기본 표시 + 뒤로가기 최대 3일치)
+        const allPrevs = Array.isArray(state.previews) ? state.previews : [];
+        const dates = [...new Set(allPrevs.map(p => p.game_date))]
+          .sort((a, b) => (a < b ? 1 : -1))
+          .slice(0, 3);
+        const activeDate = (state.previewDate && dates.includes(state.previewDate)) ? state.previewDate : (dates[0] || '');
+        const curDatePos = Math.max(0, dates.indexOf(activeDate));
+        const hasOlder = curDatePos < dates.length - 1;
+        const hasNewer = curDatePos > 0;
+        const dayPrevs = activeDate ? allPrevs.filter(p => p.game_date === activeDate) : [];
+        const redCnt = dayPrevs.filter(p => p.signal_grade === 'RED').length;
+        const yelCnt = dayPrevs.filter(p => p.signal_grade === 'YELLOW').length;
+        const grnCnt = dayPrevs.filter(p => p.signal_grade === 'GREEN').length;
+
+        const filtered = dayPrevs.filter(p => {
+          if (state.previewFilter === 'RED') return p.signal_grade === 'RED' || p.signal_grade === 'YELLOW';
+          if (state.previewFilter === 'CLOSE') return !!p.is_close_game;
+          return true;
+        });
+
+        const dateTitle = activeDate
+          ? (typeof formatKoreanDateLabel === 'function' ? formatKoreanDateLabel(activeDate) : activeDate)
+          : '예정 경기 프리뷰';
+        const dateSub = curDatePos === 0
+          ? '다가올 경기 프리뷰 · 위험 신호등 우선 정렬'
+          : `지난 프리뷰 기록 (${curDatePos}일 전 · 최근 3일 보관)`;
+
+        const gradeBadge = (g, sc) => {
+          if (g === 'RED') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ef4444]/20 text-[#f87171] border border-[#ef4444]/40 whitespace-nowrap">🔴 이변 경보 (${sc}점)</span>`;
+          if (g === 'YELLOW') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#eab308]/20 text-[#facc15] border border-[#eab308]/40 whitespace-nowrap">🟡 주의 (${sc}점)</span>`;
+          return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#30d158]/20 text-[#4ade80] border border-[#30d158]/40 whitespace-nowrap">🟢 안정</span>`;
+        };
+
+        container.innerHTML = `
+          <div class="animate-view space-y-3">
+            <!-- 단일 날짜 바: 기본은 다가올 경기일만 표시, ‹ 로 지난 프리뷰 이동 (최대 3일치) -->
+            <div class="flex items-center justify-between bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
+              <button id="prev-date-back-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${hasOlder ? '' : 'opacity-30 pointer-events-none'}" title="이전 경기 프리뷰 보기">&lsaquo;</button>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-[13.5px] font-extrabold text-white flex items-center justify-center gap-1.5">
+                  <span>${dateTitle}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${curDatePos === 0 ? 'bg-[#d4af37]/20 text-[#ead5a3]' : 'bg-white/10 text-[#9ca3af]'}">${curDatePos === 0 ? '예정' : '지난 기록'}</span>
+                </div>
+                <div class="text-[10px] text-[#8e8e93] font-medium mt-0.5">${dateSub}</div>
+              </div>
+              <button id="prev-date-next-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${hasNewer ? '' : 'opacity-30 pointer-events-none'}" title="다가올 경기 프리뷰 보기">&rsaquo;</button>
+            </div>
+
+            <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[13.5px] font-black text-white flex items-center gap-1.5">
+                  <span>전술 프리뷰 브리핑</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45">PREMIUM</span>
+                </div>
+                <button id="preview-refresh-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-[#e5e7eb] hover:text-white cursor-pointer shrink-0">↻ 새로고침</button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-[#181217] border border-[#ef4444]/30 rounded-xl py-1.5">
+                  <div class="text-[9.5px] text-[#fca5a5] font-bold">🔴 빨간불</div>
+                  <div class="text-[15px] font-black text-[#f87171] tabular-nums">${redCnt}경기</div>
+                </div>
+                <div class="bg-[#171612] border border-[#eab308]/30 rounded-xl py-1.5">
+                  <div class="text-[9.5px] text-[#fde047] font-bold">🟡 노란불</div>
+                  <div class="text-[15px] font-black text-[#facc15] tabular-nums">${yelCnt}경기</div>
+                </div>
+                <div class="bg-[#101915] border border-[#30d158]/30 rounded-xl py-1.5">
+                  <div class="text-[9.5px] text-[#86efac] font-bold">🟢 초록불</div>
+                  <div class="text-[15px] font-black text-[#4ade80] tabular-nums">${grnCnt}경기</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5">
+                ${[['ALL','전체 보기'],['RED','🔴 경보·주의'],['CLOSE','⚡ 박빙 전술']].map(([k, lbl]) => `
+                  <button type="button" data-pfilter="${k}" class="prev-filter-btn py-1.5 rounded-xl text-[10.5px] font-extrabold border cursor-pointer ${state.previewFilter === k ? 'bg-[#d4af37] text-black border-[#f5df98]' : 'bg-[#141822] text-[#9ca3af] border-white/10'}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${filtered.length ? filtered.map(p => {
+                const hM = getTeamMeta(p.home_team_code);
+                const aM = getTeamMeta(p.away_team_code);
+                const favM = getTeamMeta(p.fav_team_code);
+                const pm = Number(p.pred_margin || 0);
+                const absPm = Math.abs(pm).toFixed(1);
+                const borderCls = p.signal_grade === 'RED' ? 'border-[#ef4444]/45' : p.signal_grade === 'YELLOW' ? 'border-[#eab308]/40' : 'border-white/[0.09]';
+                const closeCls = p.close_game_dir === '열세전환'
+                  ? 'bg-[#ef4444]/10 border-[#ef4444]/35 text-[#fca5a5]'
+                  : p.close_game_dir === '우세확신'
+                    ? 'bg-[#30d158]/10 border-[#30d158]/35 text-[#86efac]'
+                    : 'bg-[#eab308]/10 border-[#eab308]/30 text-[#fde047]';
+                const reasons = String(p.signal_reasons || '특이 변수 없음')
+                  .split(' + ')
+                  .map(s => s.trim())
+                  .filter(Boolean);
+                return `
+                  <div class="bg-gradient-to-b from-[#131620] to-[#0b0d13] border ${borderCls} rounded-2xl p-4 space-y-3">
+                    <!-- 1단: 매치업 + 신호등 배지 -->
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="text-[14px] font-black text-white leading-snug min-w-0 break-keep">
+                        ${hM.name} <span class="text-[10.5px] font-bold text-[#6b7280]">(홈)</span> vs ${aM.name}
+                      </div>
+                      <div class="shrink-0">${gradeBadge(p.signal_grade, p.risk_score)}</div>
+                    </div>
+
+                    <!-- 2단: 경기 예상 (단독 줄, 잘림 없음) -->
+                    <div class="flex items-center justify-between bg-[#141824] border border-white/[0.07] rounded-xl px-3 py-2">
+                      <span class="text-[10.5px] font-extrabold text-[#9ca3af]">경기 예상</span>
+                      <span class="text-[12px] font-black text-[#ead5a3] tabular-nums">${favM.name} ${absPm}점 차 우세</span>
+                    </div>
+
+                    <!-- 3단: 핵심 변수 (제목 아래로 정렬) -->
+                    <div class="bg-[#0c0f17] border border-white/[0.06] rounded-xl px-3 py-2.5 space-y-1.5">
+                      <div class="text-[10.5px] font-extrabold text-[#60a5fa]">핵심 변수</div>
+                      <div class="space-y-1 text-[11.5px] text-[#d1d5db] leading-relaxed break-keep">
+                        ${reasons.map(r => `<div class="flex items-start gap-1.5"><span class="text-[#6b7280] shrink-0">•</span><span>${r}</span></div>`).join('')}
+                      </div>
+                    </div>
+
+                    <!-- 4단: 박빙 3대 전술 (해당 경기만, 제목 아래로 정렬) -->
+                    ${p.is_close_game && p.close_game_call ? `
+                      <div class="border ${closeCls} rounded-xl px-3 py-2.5 space-y-1">
+                        <div class="text-[10.5px] font-extrabold opacity-90">⚡ 박빙 3대 전술 (실책·수비·자유투)</div>
+                        <div class="text-[12px] font-black leading-snug break-keep">${p.close_game_call}</div>
+                      </div>` : ''}
+
+                    <!-- 5단: 한 줄 읽기 (제목 아래로 본문 정렬) -->
+                    <div class="bg-white/[0.03] border border-white/[0.07] rounded-xl px-3 py-2.5 space-y-1.5">
+                      <div class="inline-block px-2 py-0.5 rounded bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10px] font-extrabold text-[#ead5a3]">한 줄 읽기</div>
+                      <p class="text-[12px] text-[#e5e7eb] leading-relaxed break-keep text-left">${p.summary_text || ''}</p>
+                    </div>
+                  </div>`;
+              }).join('') : `
+                <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-7 text-center space-y-2">
+                  <div class="text-[12.5px] font-bold text-white">표시할 프리뷰 경기가 없습니다</div>
+                  <div class="text-[11px] text-[#8e8e93]">상단 ↻ 새로고침 버튼을 눌러 주세요.</div>
+                </div>`}
+            </div>
+          </div>`;
+
+        const backBtn = document.getElementById('prev-date-back-btn');
+        if (backBtn) backBtn.onclick = () => {
+          if (curDatePos < dates.length - 1) {
+            state.previewDate = dates[curDatePos + 1];
+            renderCurrentView();
+          }
+        };
+        const nextBtn = document.getElementById('prev-date-next-btn');
+        if (nextBtn) nextBtn.onclick = () => {
+          if (curDatePos > 0) {
+            state.previewDate = dates[curDatePos - 1];
+            renderCurrentView();
+          }
+        };
+        document.getElementById('preview-refresh-btn').onclick = async () => {
+          await loadPreviewAndGradeData();
+          showToast('프리뷰 브리핑을 새로고침했습니다.');
+          renderCurrentView();
+        };
+        document.querySelectorAll('.prev-filter-btn').forEach(b => {
+          b.onclick = () => { state.previewFilter = b.dataset.pfilter; renderCurrentView(); };
         });
       }
 
@@ -2142,15 +2574,15 @@
       }
 
       function getTeamSeasonRecord(teamObj){const c=teamObj.code,s=state.teamFlowMap&&(state.teamFlowMap[`${c}_10G`]||state.teamFlowMap[`${c}_SEASON`]||state.teamFlowMap[`${c}_20G`]);if(s&&s.season_wins!=null&&s.season_losses!=null){const w=Number(s.season_wins),l=Number(s.season_losses);if(Number.isFinite(w)&&Number.isFinite(l)&&(w+l)>0){const p=w/(w+l);return{w,l,wpNum:p,wpStr:(p*100).toFixed(1)+'%',isLiveRecord:true};}}const w=Number(teamObj.w||0),l=Number(teamObj.l||0),p=w/((w+l)||1);return{w,l,wpNum:p,wpStr:(p*100).toFixed(1)+'%',isLiveRecord:false};} function getSortedTeams(f='ALL'){const b=f==='ALL'?[...TEAM_FLOW_DB]:TEAM_FLOW_DB.filter(t=>getTeamMeta(t.code).conf===f);return b.sort((a,b)=>{const ra=getTeamSeasonRecord(a),rb=getTeamSeasonRecord(b);return rb.wpNum!==ra.wpNum?rb.wpNum-ra.wpNum:rb.w!==ra.w?rb.w-ra.w:ra.l-rb.l;});} function renderTeamsList(container) {
-        if (state.userTier !== 'PREMIUM') {
+        if (state.userTier !== 'PRO' && state.userTier !== 'PREMIUM') {
           container.innerHTML = `
             <div class="animate-view mt-8 bg-gradient-to-b from-[#13161f] to-[#0b0c10] border border-white/12 rounded-3xl p-6 text-center space-y-3">
-              <div class="inline-flex px-3 py-1 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[10.5px] font-extrabold text-[#60a5fa]">PREMIUM 전용 기능</div>
+              <div class="inline-flex px-3 py-1 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/40 text-[10.5px] font-extrabold text-[#60a5fa]">PRO 전용 기능</div>
               <h2 class="text-[18px] font-black text-white">팀 흐름 · SCOPE 추세 밴드</h2>
               <p class="text-[12px] text-[#9ca3af] leading-relaxed">NBA 30개 구단의 10G·20G·시즌 추세 밴드와<br/>상대팀 2라인 대조 비교로 승부의 흐름을 먼저 읽으세요.</p>
-              <button id="teams-unlock-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold cursor-pointer">PREMIUM 얼리버드 체험하기</button>
+              <button id="teams-unlock-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold cursor-pointer">PRO 멤버십 체험하기 (월 7,900원)</button>
             </div>`;
-          document.getElementById('teams-unlock-btn').onclick = () => document.getElementById('premium-modal').classList.remove('hidden');
+          document.getElementById('teams-unlock-btn').onclick = () => document.getElementById('pro-modal').classList.remove('hidden');
           return;
         }
 
@@ -2159,7 +2591,7 @@
         container.innerHTML = `
           <div class="animate-view space-y-3">
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-3.5">
-              <div class="text-[14px] font-black text-white">NBA 30개 구단 팀 흐름 <span class="ml-1 px-1.5 py-0.5 rounded text-[9.5px] bg-[#0a84ff]/20 text-[#60a5fa]">PREMIUM</span></div>
+              <div class="text-[14px] font-black text-white">NBA 30개 구단 팀 흐름 <span class="ml-1 px-1.5 py-0.5 rounded text-[9.5px] bg-[#0a84ff]/20 text-[#60a5fa]">PRO</span></div>
               <div class="text-[11px] text-[#8e8e93] mt-1">구단 터치 시 SCOPE 추세 밴드 &amp; 상대팀 2라인 대조 비교</div>
             </div>
 
@@ -2537,10 +2969,10 @@
         if (state.userTier !== 'PREMIUM') {
           container.innerHTML = `
             <div class="animate-view mt-8 bg-gradient-to-b from-[#13161f] to-[#0b0c10] border border-white/12 rounded-3xl p-6 text-center space-y-3">
-              <div class="inline-flex px-3 py-1 rounded-full bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[10.5px] font-extrabold text-[#60a5fa]">PREMIUM 전용 엔진</div>
+              <div class="inline-flex px-3 py-1 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[10.5px] font-extrabold text-[#ead5a3]">PREMIUM 전용 엔진</div>
               <h2 class="text-[18px] font-black text-white">SCOPE 라이브랩 (2D 가상 경기)</h2>
               <p class="text-[12px] text-[#9ca3af] leading-relaxed">진행 중인 경기의 1Q·2Q·3Q 실제 점수를 입력하면<br/>남은 쿼터 최종 스코어와 2D 코트 가상 경기를 실행합니다.</p>
-              <button id="live-unlock-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold cursor-pointer">PREMIUM 얼리버드 체험하기</button>
+              <button id="live-unlock-btn" type="button" class="primary-action-btn w-full py-2.5 rounded-xl text-[12.5px] font-extrabold cursor-pointer">PREMIUM 멤버십 체험하기 (월 12,900원)</button>
             </div>`;
           document.getElementById('live-unlock-btn').onclick = () => document.getElementById('premium-modal').classList.remove('hidden');
           return;
@@ -2569,7 +3001,7 @@
         container.innerHTML = `
           <div class="animate-view space-y-3">
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-3.5">
-              <div class="text-[13.5px] font-black text-white"><span class="px-1.5 py-0.5 rounded text-[9.5px] bg-[#0a84ff]/20 text-[#60a5fa] mr-1.5">PREMIUM</span>라이브랩 · 쿼터별 실시간 재계산</div>
+              <div class="text-[13.5px] font-black text-white"><span class="px-1.5 py-0.5 rounded text-[9.5px] bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/40 mr-1.5">PREMIUM</span>라이브랩 · 쿼터별 실시간 재계산</div>
               <div class="text-[11px] text-[#8e8e93] mt-1">끝난 쿼터는 실제 점수 고정 · 남은 쿼터는 실시간 재계산</div>
             </div>
 
@@ -2687,8 +3119,67 @@
           ? (recent7.reduce((acc, r) => acc + Math.abs(Number(r.err || 0)), 0) / recent7.length).toFixed(1)
           : '0.0';
 
+        const gradedMap = {};
+        (state.gradedReviews || []).forEach(gr => {
+          const k = `${gr.game_date}_${shortCode(gr.home_team_code)}_${shortCode(gr.away_team_code)}`;
+          if (!gradedMap[k]) gradedMap[k] = gr;
+        });
+        const perf = state.previewPerf;
+        const hasPerf = perf && Number(perf.total_graded || 0) > 0;
+        const closeTot = hasPerf ? (Number(perf.close_confident_total || 0) + Number(perf.close_switch_total || 0)) : 0;
+        const closeHit = hasPerf ? (Number(perf.close_confident_hits || 0) + Number(perf.close_switch_hits || 0)) : 0;
+
+        const gradePill = (gr) => {
+          if (!gr || !gr.grade_result) return '';
+          let cls = 'bg-[#30d158]/20 text-[#4ade80] border-[#30d158]/35';
+          let icon = '🟢';
+          if (gr.signal_grade === 'RED') {
+            cls = gr.grade_result === '빨간불 오경보'
+              ? 'bg-white/10 text-[#9ca3af] border-white/15'
+              : 'bg-[#ef4444]/20 text-[#f87171] border-[#ef4444]/40';
+            icon = '🔴';
+          } else if (gr.signal_grade === 'YELLOW') {
+            cls = 'bg-[#eab308]/20 text-[#facc15] border-[#eab308]/40';
+            icon = '🟡';
+          } else if (gr.grade_result === '초록불 미적중') {
+            cls = 'bg-white/10 text-[#9ca3af] border-white/15';
+          }
+          const extra = gr.close_game_hit === true
+            ? '<span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold bg-[#0a84ff]/20 text-[#60a5fa] border border-[#0a84ff]/35">⚡ 박빙전술 적중</span>'
+            : '';
+          return `<span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold border ${cls}">${icon} ${gr.grade_result}</span>${extra}`;
+        };
+
         container.innerHTML = `
           <div class="animate-view space-y-3">
+            ${hasPerf ? `
+              <div class="bg-gradient-to-b from-[#17140e] to-[#0c0e14] border border-[#d4af37]/35 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[12.5px] font-black text-white">프리미엄 프리뷰 자동 채점 누적 <span class="text-[10px] font-bold text-[#ead5a3]">(${perf.total_graded}경기)</span></div>
+                    <div class="text-[10px] text-[#8e8e93]">종료된 경기의 사전 신호등·박빙 전술 사후 검증 기록</div>
+                  </div>
+                  <button id="rev-go-preview-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#d4af37]/20 border border-[#d4af37]/45 text-[10px] font-extrabold text-[#ead5a3] shrink-0 cursor-pointer">오늘 프리뷰 →</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="bg-[#101915] border border-[#30d158]/30 rounded-xl py-2 px-1">
+                    <div class="text-[9.5px] text-[#86efac] font-bold">🟢 초록불 적중</div>
+                    <div class="text-[14px] font-black text-[#4ade80] mt-0.5 tabular-nums">${Number(perf.green_hit_rate).toFixed(1)}%</div>
+                    <div class="text-[9.5px] text-[#8e8e93] tabular-nums">${perf.green_hits}/${perf.green_total}</div>
+                  </div>
+                  <div class="bg-[#181217] border border-[#ef4444]/30 rounded-xl py-2 px-1">
+                    <div class="text-[9.5px] text-[#fca5a5] font-bold">🔴 빨간불 포착</div>
+                    <div class="text-[14px] font-black text-[#f87171] mt-0.5 tabular-nums">${Number(perf.red_alert_rate).toFixed(1)}%</div>
+                    <div class="text-[9.5px] text-[#8e8e93] tabular-nums">${Number(perf.red_upsets || 0) + Number(perf.red_defenses || 0)}/${perf.red_total}</div>
+                  </div>
+                  <div class="bg-[#121622] border border-[#0a84ff]/30 rounded-xl py-2 px-1">
+                    <div class="text-[9.5px] text-[#93c5fd] font-bold">⚡ 박빙 전술</div>
+                    <div class="text-[14px] font-black text-[#60a5fa] mt-0.5 tabular-nums">${closeTot ? ((closeHit / closeTot) * 100).toFixed(0) + '%' : '-'}</div>
+                    <div class="text-[9.5px] text-[#8e8e93] tabular-nums">${closeHit}/${closeTot}</div>
+                  </div>
+                </div>
+              </div>` : ''}
+
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4">
               <div class="text-[14px] font-black text-white">확정 예측 복기 (${latestRevDate})</div>
               <div class="text-[11px] text-[#8e8e93] mt-0.5 mb-3">각 경기를 터치하면 3단 영상 복기(상충 인정 · 전술 해부 · 다음 경기 반영)를 확인할 수 있습니다</div>
@@ -2709,6 +3200,7 @@
                   const open = state.expandedReviewId === r.id;
                   const hName = getTeamMeta(r.home).name;
                   const aName = getTeamMeta(r.away).name;
+                  const gr = gradedMap[`${r.date}_${shortCode(r.home)}_${shortCode(r.away)}`];
                   const has3Stage = !!(r.conflictNote || r.tacticalAnalysis || r.nextGameNote);
                   const scoreLine = (r.predH > 0 || r.actH > 0)
                     ? `예상 ${r.predH.toFixed(1)}:${r.predA.toFixed(1)} &nbsp;|&nbsp; <strong class="text-white">실제 ${r.actH}:${r.actA}</strong>`
@@ -2719,6 +3211,7 @@
                         <div class="min-w-0">
                           <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-[12.5px] font-extrabold text-white">${hName} vs ${aName}</span>
+                            ${gradePill(gr)}
                             ${r.videoChecked ? '<span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold bg-[#0a84ff]/20 text-[#60a5fa] border border-[#0a84ff]/35">영상검수</span>' : ''}
                             ${r.missCauseCode ? `<span class="px-1.5 py-[1px] rounded text-[9px] font-bold bg-white/[0.08] text-[#cbd5e1]">${r.missCauseCode}</span>` : ''}
                           </div>
@@ -2731,6 +3224,7 @@
                       </div>
                       ${open ? (has3Stage ? `
                         <div class="mt-2.5 pt-2.5 border-t border-white/[0.07] space-y-2 text-[11.5px] text-[#d1d5db] leading-relaxed">
+                          ${gr && gr.summary_text ? `<div><span class="px-1.5 py-0.5 rounded bg-white/10 text-[#93c5fd] text-[10px] font-extrabold mr-1.5">사전 프리뷰</span>${gr.summary_text}</div>` : ''}
                           ${r.conflictNote ? `<div><span class="px-1.5 py-0.5 rounded bg-[#ef4444]/20 text-[#fca5a5] text-[10px] font-extrabold mr-1.5">① 예측 상충 인정</span>${r.conflictNote}</div>` : ''}
                           ${r.tacticalAnalysis ? `<div><span class="px-1.5 py-0.5 rounded bg-[#0a84ff]/20 text-[#60a5fa] text-[10px] font-extrabold mr-1.5">② 전술 해부</span>${r.tacticalAnalysis}</div>` : ''}
                           ${r.nextGameNote ? `<div><span class="px-1.5 py-0.5 rounded bg-[#d4af37]/20 text-[#ead5a3] text-[10px] font-extrabold mr-1.5">③ 다음 경기 반영</span>${r.nextGameNote}</div>` : ''}
@@ -2744,6 +3238,7 @@
                             </div>` : ''}
                         </div>` : `
                         <div class="mt-2.5 pt-2.5 border-t border-white/[0.07] space-y-1.5 text-[11.5px] text-[#d1d5db] leading-relaxed">
+                          ${gr && gr.summary_text ? `<div><span class="px-1.5 py-0.5 rounded bg-white/10 text-[#93c5fd] text-[10px] font-extrabold mr-1.5">사전 프리뷰</span>${gr.summary_text}</div>` : ''}
                           <div><span class="px-1.5 py-0.5 rounded bg-[#0a84ff]/20 text-[#60a5fa] text-[10px] font-extrabold mr-1.5">복기 메모</span>${r.comment}</div>
                           <div><span class="px-1.5 py-0.5 rounded bg-[#d4af37]/20 text-[#ead5a3] text-[10px] font-extrabold mr-1.5">다음 경기 반영</span>${r.feedback}</div>
                         </div>`) : ''}
@@ -2764,6 +3259,8 @@
             </div>
           </div>`;
 
+        const goPrevBtn = document.getElementById('rev-go-preview-btn');
+        if (goPrevBtn) goPrevBtn.onclick = () => { state.activeTab = 'preview'; renderCurrentView(); };
         document.querySelectorAll('.rev-item').forEach(el => {
           el.onclick = () => { state.expandedReviewId = state.expandedReviewId === el.dataset.rid ? null : el.dataset.rid; renderCurrentView(); };
         });
@@ -2781,15 +3278,19 @@
                   <div class="text-[11px] font-bold text-[#9ca3af]">SCOPE 회원 · user@scope-engine.com</div>
                   <div class="text-[20px] font-black text-white mt-0.5">${state.userTier}</div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold bg-[#0a84ff]/15 text-[#60a5fa] border border-[#0a84ff]/35">
-                  ${state.userTier === 'PREMIUM' ? '얼리버드 월 14,900원' : state.userTier === 'PRO' ? '월 8,900원' : '무료 · 보상형 광고'}
+                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border ${state.userTier === 'PREMIUM' ? 'bg-[#d4af37]/20 text-[#ead5a3] border-[#d4af37]/45' : state.userTier === 'PRO' ? 'bg-[#0a84ff]/15 text-[#60a5fa] border-[#0a84ff]/40' : state.userTier === 'BASIC' ? 'bg-[#30d158]/15 text-[#4ade80] border-[#30d158]/40' : 'bg-white/5 text-[#d1d5db] border-white/15'}">
+                  ${state.userTier === 'PREMIUM' ? '월 12,900원' : state.userTier === 'PRO' ? '월 7,900원' : state.userTier === 'BASIC' ? '월 3,900원' : '무료 · 하루 2경기'}
                 </span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-black/50 border border-white/10">
-                ${['BASIC','PRO','PREMIUM'].map(t => `
-                  <button type="button" data-st="${t}" class="my-tier-btn py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer ${state.userTier === t ? 'bg-white text-black' : 'text-[#8e8e93]'}">${t}</button>
+              <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-black/50 border border-white/10">
+                ${['FREE','BASIC','PRO','PREMIUM'].map(t => `
+                  <button type="button" data-st="${t}" class="my-tier-btn py-1.5 rounded-lg text-[10.5px] font-extrabold cursor-pointer ${state.userTier === t ? 'bg-white text-black' : 'text-[#8e8e93]'}">${t}</button>
                 `).join('')}
               </div>
+              ${state.userTier === 'FREE' ? `
+                <button id="reset-free-unlocks-btn" type="button" class="mt-2 w-full py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-[10.5px] font-bold text-[#9ca3af] hover:text-white cursor-pointer">
+                  테스트용 · 오늘 무료 2경기 열람 기록 초기화
+                </button>` : ''}
             </div>
 
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4 space-y-3">
@@ -2857,6 +3358,8 @@
           </div>`;
 
         document.querySelectorAll('.my-tier-btn').forEach(b => { b.onclick = () => { state.userTier = b.dataset.st; showToast(`${state.userTier} 등급 모드로 전환되었습니다.`); renderCurrentView(); }; });
+        const resetFreeBtn = document.getElementById('reset-free-unlocks-btn');
+        if (resetFreeBtn) resetFreeBtn.onclick = () => { state.freeOpenedByDate = {}; saveFreeUnlocks(); showToast('무료 2경기 열람 기록이 초기화되었습니다.'); renderCurrentView(); };
         document.getElementById('t-push1').onclick = () => { state.globalPushAlert = !state.globalPushAlert; renderCurrentView(); };
         document.getElementById('t-push2').onclick = () => { state.baseballPushAlert = !state.baseballPushAlert; renderCurrentView(); };
         document.getElementById('t-push3').onclick = () => { state.marketingAlert = !state.marketingAlert; renderCurrentView(); };
@@ -2888,7 +3391,7 @@
           options: [
             { lbl: '7일 이내 전액 환불 기준', ans: '결제일로부터 7일 이내에 유료 기능을 이용하지 않으신 경우 100% 전액 환불 처리됩니다.' },
             { lbl: '중도 해지 및 일할 환불', ans: '정기구독은 다음 결제일 24시간 전까지 언제든 해지 가능하며, 이용 후 중도 해지 시 전자상거래법 기준 일할 공제 후 잔액이 환불됩니다.' },
-            { lbl: '얼리버드 14,900원 유지 조건', ans: '얼리버드 기간 중 PREMIUM에 가입하시면 구독을 유지하는 동안 월 14,900원 특가가 평생 유지됩니다.' }
+            { lbl: '4단계 요금제 안내', ans: 'FREE(하루 2경기 무료) · BASIC(월 3,900원 전 경기) · PRO(월 7,900원 상세/선수조정/팀흐름) · PREMIUM(월 12,900원 전술 프리뷰/라이브랩)으로 구성되어 있습니다.' }
           ]
         },
         data: {
@@ -3230,7 +3733,7 @@
         document.getElementById('retry-live-btn').onclick = () => loadDataWithEmergencyRecovery(true);
 
         document.getElementById('header-tier-btn').onclick = () => {
-          const order = ['BASIC', 'PRO', 'PREMIUM'];
+          const order = ['FREE', 'BASIC', 'PRO', 'PREMIUM'];
           state.userTier = order[(order.indexOf(state.userTier) + 1) % order.length];
           showToast(`체험 등급이 ${state.userTier} 모드로 전환되었습니다.`);
           renderCurrentView();
@@ -3268,6 +3771,17 @@
         document.getElementById('open-info-btn').onclick = () => document.getElementById('info-modal').classList.remove('hidden');
         document.getElementById('close-info-btn').onclick = () => document.getElementById('info-modal').classList.add('hidden');
 
+        document.getElementById('close-basic-modal-btn').onclick = () => document.getElementById('basic-modal').classList.add('hidden');
+        document.getElementById('try-basic-btn').onclick = () => {
+          state.userTier = 'BASIC';
+          document.getElementById('basic-modal').classList.add('hidden');
+          showToast('BASIC 등급 체험이 활성화되었습니다. 전 경기를 무제한 열람할 수 있습니다.');
+          renderCurrentView();
+        };
+        document.getElementById('basic-to-pro-btn').onclick = () => {
+          document.getElementById('basic-modal').classList.add('hidden');
+          document.getElementById('pro-modal').classList.remove('hidden');
+        };
         document.getElementById('close-pro-modal-btn').onclick = () => document.getElementById('pro-modal').classList.add('hidden');
         document.getElementById('try-pro-btn').onclick = () => {
           state.userTier = 'PRO';
@@ -3308,7 +3822,7 @@
         document.getElementById('try-premium-btn').onclick = () => {
           state.userTier = 'PREMIUM';
           document.getElementById('premium-modal').classList.add('hidden');
-          showToast('PREMIUM 얼리버드 체험이 활성화되었습니다.');
+          showToast('PREMIUM 멤버십 체험이 활성화되었습니다.');
           renderCurrentView();
         };
 
@@ -3343,7 +3857,7 @@
         };
         document.getElementById('confirm-withdraw-btn').onclick = () => {
           document.getElementById('withdraw-modal').classList.add('hidden');
-          state.userTier = 'BASIC';
+          state.userTier = 'FREE';
           state.favoriteGames = {};
           state.gameAlerts = {};
           showToast('회원 탈퇴 처리가 완료되었습니다.');
