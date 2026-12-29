@@ -309,9 +309,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="text-[19px] font-black text-white tracking-tight">농구 <span class="text-[11px] font-bold text-[#b8a57a] ml-0.5">BASKETBALL</span></div>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#30d158]/15 border border-[#30d158]/35 text-[9.5px] font-extrabold text-[#4ade80] shrink-0">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#30d158] animate-pulse"></span>서비스 중
-                  </span>
+                  
                 </div>
                 <div class="text-[12px] text-[#ead5a3] font-bold">NBA · KBL · WKBL · B.LEAGUE</div>
                 <div class="text-[11px] text-[#94a3b8] mt-1">예상 스코어 · 선수 결장 변수 · 팀 흐름 추세</div>
@@ -2163,9 +2161,6 @@
           const redC = teaser ? Number(teaser.red_count || 0) : 0;
           const closeC = teaser ? Number(teaser.close_game_count || 0) : 0;
           const swC = teaser ? Number(teaser.upset_switch_count || 0) : 0;
-          const perfLine = (perf && Number(perf.total_graded || 0) > 0)
-            ? `최근 ${perf.total_graded}경기 자동 검증 · 초록불 ${Number(perf.green_hit_rate).toFixed(1)}% · 빨간불 포착 ${Number(perf.red_alert_rate).toFixed(1)}%`
-            : '시즌 382경기 검증 완료 · 초록불 안정 / 빨간불 이변 경보 엔진';
 
           container.innerHTML = `
             <div class="animate-view space-y-3.5">
@@ -2183,7 +2178,7 @@
 
                 <div class="grid grid-cols-3 gap-2 pt-1">
                   <div class="bg-[#181217] border border-[#ef4444]/35 rounded-2xl p-2.5">
-                    <div class="text-[9.5px] font-bold text-[#fca5a5]">🔴 이변 경보</div>
+                    <div class="text-[9.5px] font-bold text-[#fca5a5]">🚨 이변 경보</div>
                     <div class="text-[20px] font-black text-[#f87171] mt-0.5 tabular-nums">${redC}경기</div>
                   </div>
                   <div class="bg-[#171612] border border-[#eab308]/35 rounded-2xl p-2.5">
@@ -2196,26 +2191,18 @@
                   </div>
                 </div>
 
-                <div class="bg-[#0b0e16] border border-white/[0.07] rounded-xl px-3 py-2 text-[10.5px] font-bold text-[#4ade80] break-keep">
-                  ${perfLine}
-                </div>
-
                 <button id="preview-unlock-btn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#efd37c] text-black text-[12.5px] font-black hover:brightness-110 cursor-pointer">
                   PREMIUM(월 12,900원)에서 이변 경보 확인하기
                 </button>
               </div>
 
-              <!-- 잠금 블러 미리보기 카드 (팀명·수치 완전 비공개) -->
               <div class="space-y-2.5">
                 ${[1, 2].map(n => `
                   <div class="relative bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4 overflow-hidden">
-                    <div class="blur-[6px] select-none pointer-events-none opacity-55 space-y-2">
-                      <div class="flex justify-between items-center">
-                        <span class="text-[13px] font-black text-white">매치업 ${n} · 홈팀 vs 원정팀</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ef4444]/20 text-[#f87171]">🔴 이변 경보</span>
-                      </div>
+                    <div class="blur-[6px] select-none pointer-events-none opacity-55 space-y-2 text-center">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ef4444]/20 text-[#f87171]">🚨 이변 경보</span>
+                      <div class="text-[13px] font-black text-white">매치업 ${n} · 홈팀 vs 원정팀</div>
                       <div class="text-[11px] text-[#cbd5e1]">핵심 변수: 시즌 체급 역전 · 박빙 3대 전술 우세 전환 포착</div>
-                      <div class="text-[11px] text-[#9ca3af]">한 줄 읽기: 모델 근소 우세이나 핵심 전술이 반대쪽으로 기울어 주의</div>
                     </div>
                     <div class="absolute inset-0 flex items-center justify-center bg-black/35">
                       <span class="px-3 py-1 rounded-full bg-[#111520]/95 border border-[#d4af37]/35 text-[10.5px] font-extrabold text-[#ead5a3]">🔒 PREMIUM 전용 · 팀명 및 전술 브리핑 잠금</span>
@@ -2254,15 +2241,44 @@
           ? '다가올 경기 프리뷰 · 위험 신호등 우선 정렬'
           : `지난 프리뷰 기록 (${curDatePos}일 전 · 최근 3일 보관)`;
 
-        const gradeBadge = (g, sc) => {
-          if (g === 'RED') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ef4444]/20 text-[#f87171] border border-[#ef4444]/40 whitespace-nowrap">🔴 이변 경보 (${sc}점)</span>`;
-          if (g === 'YELLOW') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#eab308]/20 text-[#facc15] border border-[#eab308]/40 whitespace-nowrap">🟡 주의 (${sc}점)</span>`;
-          return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#30d158]/20 text-[#4ade80] border border-[#30d158]/40 whitespace-nowrap">🟢 안정</span>`;
+        const sirenBeacon = (g, sc) => {
+          if (g === 'RED') {
+            return `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ef4444]/20 border border-[#ef4444]/55 text-[#fca5a5] text-[11px] font-black shadow-[0_0_12px_rgba(239,68,68,0.35)]">
+              <span class="w-2 h-2 rounded-full bg-[#ef4444] shadow-[0_0_8px_#ef4444]"></span>
+              <span>🚨 이변 경보 · 위험도 ${sc}점</span>
+            </div>`;
+          }
+          if (g === 'YELLOW') {
+            return `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eab308]/20 border border-[#eab308]/50 text-[#fde047] text-[11px] font-black shadow-[0_0_10px_rgba(234,179,8,0.28)]">
+              <span class="w-2 h-2 rounded-full bg-[#facc15] shadow-[0_0_8px_#facc15]"></span>
+              <span>⚠️ 주의 경보 · 위험도 ${sc}점</span>
+            </div>`;
+          }
+          return `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#30d158]/15 border border-[#30d158]/45 text-[#86efac] text-[11px] font-black shadow-[0_0_10px_rgba(48,209,88,0.22)]">
+            <span class="w-2 h-2 rounded-full bg-[#30d158] shadow-[0_0_8px_#30d158]"></span>
+            <span>안정</span>
+          </div>`;
+        };
+
+        const buildPredSummary = (p, favName, oppName, absPm) => {
+          if (p.close_game_dir === '열세전환') {
+            return `${favName} ${absPm}점 차 근소 우세 예상이나, 핵심 전술·체급 지표상 ${oppName} 쪽으로 우세 전환 가능성이 높습니다.`;
+          }
+          if (p.signal_grade === 'RED') {
+            return `${favName} ${absPm}점 차 우세 예상이나, 구단 체질·일정 변수로 ${oppName} 쪽 이변 가능성이 높은 구간입니다.`;
+          }
+          if (p.close_game_dir === '우세확신') {
+            return `${favName} ${absPm}점 차 근소 우세 예상이며, 박빙 3대 전술에서도 ${favName} 우세가 뒷받침됩니다.`;
+          }
+          if (p.signal_grade === 'YELLOW') {
+            return `${favName} ${absPm}점 차 우세 예상이나, 일부 변동 요인이 포착되어 주의가 필요한 구도입니다.`;
+          }
+          return `${favName} ${absPm}점 차 우세 예상이며, 특이 변수 없는 안정적인 구도입니다.`;
         };
 
         container.innerHTML = `
           <div class="animate-view space-y-3">
-            <!-- 단일 날짜 바: 기본은 다가올 경기일만 표시, ‹ 로 지난 프리뷰 이동 (최대 3일치) -->
+            <!-- 단일 날짜 바 -->
             <div class="flex items-center justify-between bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
               <button id="prev-date-back-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${hasOlder ? '' : 'opacity-30 pointer-events-none'}" title="이전 경기 프리뷰 보기">&lsaquo;</button>
               <div class="text-center min-w-0 px-2">
@@ -2311,6 +2327,8 @@
                 const hM = getTeamMeta(p.home_team_code);
                 const aM = getTeamMeta(p.away_team_code);
                 const favM = getTeamMeta(p.fav_team_code);
+                const oppCode = shortCode(p.fav_team_code) === shortCode(p.home_team_code) ? p.away_team_code : p.home_team_code;
+                const oppM = getTeamMeta(oppCode);
                 const pm = Number(p.pred_margin || 0);
                 const absPm = Math.abs(pm).toFixed(1);
                 const borderCls = p.signal_grade === 'RED' ? 'border-[#ef4444]/45' : p.signal_grade === 'YELLOW' ? 'border-[#eab308]/40' : 'border-white/[0.09]';
@@ -2323,23 +2341,24 @@
                   .split(' + ')
                   .map(s => s.trim())
                   .filter(Boolean);
+                const predDesc = buildPredSummary(p, favM.name, oppM.name, absPm);
                 return `
                   <div class="bg-gradient-to-b from-[#131620] to-[#0b0d13] border ${borderCls} rounded-2xl p-4 space-y-3">
-                    <!-- 1단: 매치업 + 신호등 배지 -->
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="text-[14px] font-black text-white leading-snug min-w-0 break-keep">
-                        ${hM.name} <span class="text-[10.5px] font-bold text-[#6b7280]">(홈)</span> vs ${aM.name}
+                    <!-- 1단: 상단 중앙 경광등 + 중앙 팀명 -->
+                    <div class="text-center space-y-2 pt-0.5">
+                      <div>${sirenBeacon(p.signal_grade, p.risk_score)}</div>
+                      <div class="text-[15px] font-black text-white leading-snug break-keep">
+                        ${hM.name} <span class="text-[11px] font-bold text-[#6b7280]">(홈)</span> vs ${aM.name}
                       </div>
-                      <div class="shrink-0">${gradeBadge(p.signal_grade, p.risk_score)}</div>
                     </div>
 
-                    <!-- 2단: 경기 예상 (단독 줄, 잘림 없음) -->
-                    <div class="flex items-center justify-between bg-[#141824] border border-white/[0.07] rounded-xl px-3 py-2">
-                      <span class="text-[10.5px] font-extrabold text-[#9ca3af]">경기 예상</span>
-                      <span class="text-[12px] font-black text-[#ead5a3] tabular-nums">${favM.name} ${absPm}점 차 우세</span>
+                    <!-- 2단: 경기 예상 (풀어쓴 설명) -->
+                    <div class="bg-[#141824] border border-white/[0.07] rounded-xl px-3 py-2.5 space-y-1">
+                      <div class="text-[10.5px] font-extrabold text-[#ead5a3]">경기 예상</div>
+                      <p class="text-[12px] font-bold text-white leading-relaxed break-keep text-left">${predDesc}</p>
                     </div>
 
-                    <!-- 3단: 핵심 변수 (제목 아래로 정렬) -->
+                    <!-- 3단: 핵심 변수 -->
                     <div class="bg-[#0c0f17] border border-white/[0.06] rounded-xl px-3 py-2.5 space-y-1.5">
                       <div class="text-[10.5px] font-extrabold text-[#60a5fa]">핵심 변수</div>
                       <div class="space-y-1 text-[11.5px] text-[#d1d5db] leading-relaxed break-keep">
@@ -2347,14 +2366,14 @@
                       </div>
                     </div>
 
-                    <!-- 4단: 박빙 3대 전술 (해당 경기만, 제목 아래로 정렬) -->
+                    <!-- 4단: 박빙 3대 전술 (해당 경기만) -->
                     ${p.is_close_game && p.close_game_call ? `
                       <div class="border ${closeCls} rounded-xl px-3 py-2.5 space-y-1">
                         <div class="text-[10.5px] font-extrabold opacity-90">⚡ 박빙 3대 전술 (실책·수비·자유투)</div>
                         <div class="text-[12px] font-black leading-snug break-keep">${p.close_game_call}</div>
                       </div>` : ''}
 
-                    <!-- 5단: 한 줄 읽기 (제목 아래로 본문 정렬) -->
+                    <!-- 5단: 한 줄 읽기 -->
                     <div class="bg-white/[0.03] border border-white/[0.07] rounded-xl px-3 py-2.5 space-y-1.5">
                       <div class="inline-block px-2 py-0.5 rounded bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10px] font-extrabold text-[#ead5a3]">한 줄 읽기</div>
                       <p class="text-[12px] text-[#e5e7eb] leading-relaxed break-keep text-left">${p.summary_text || ''}</p>
@@ -3124,62 +3143,9 @@
           const k = `${gr.game_date}_${shortCode(gr.home_team_code)}_${shortCode(gr.away_team_code)}`;
           if (!gradedMap[k]) gradedMap[k] = gr;
         });
-        const perf = state.previewPerf;
-        const hasPerf = perf && Number(perf.total_graded || 0) > 0;
-        const closeTot = hasPerf ? (Number(perf.close_confident_total || 0) + Number(perf.close_switch_total || 0)) : 0;
-        const closeHit = hasPerf ? (Number(perf.close_confident_hits || 0) + Number(perf.close_switch_hits || 0)) : 0;
-
-        const gradePill = (gr) => {
-          if (!gr || !gr.grade_result) return '';
-          let cls = 'bg-[#30d158]/20 text-[#4ade80] border-[#30d158]/35';
-          let icon = '🟢';
-          if (gr.signal_grade === 'RED') {
-            cls = gr.grade_result === '빨간불 오경보'
-              ? 'bg-white/10 text-[#9ca3af] border-white/15'
-              : 'bg-[#ef4444]/20 text-[#f87171] border-[#ef4444]/40';
-            icon = '🔴';
-          } else if (gr.signal_grade === 'YELLOW') {
-            cls = 'bg-[#eab308]/20 text-[#facc15] border-[#eab308]/40';
-            icon = '🟡';
-          } else if (gr.grade_result === '초록불 미적중') {
-            cls = 'bg-white/10 text-[#9ca3af] border-white/15';
-          }
-          const extra = gr.close_game_hit === true
-            ? '<span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold bg-[#0a84ff]/20 text-[#60a5fa] border border-[#0a84ff]/35">⚡ 박빙전술 적중</span>'
-            : '';
-          return `<span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold border ${cls}">${icon} ${gr.grade_result}</span>${extra}`;
-        };
 
         container.innerHTML = `
           <div class="animate-view space-y-3">
-            ${hasPerf ? `
-              <div class="bg-gradient-to-b from-[#17140e] to-[#0c0e14] border border-[#d4af37]/35 rounded-2xl p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-[12.5px] font-black text-white">프리미엄 프리뷰 자동 채점 누적 <span class="text-[10px] font-bold text-[#ead5a3]">(${perf.total_graded}경기)</span></div>
-                    <div class="text-[10px] text-[#8e8e93]">종료된 경기의 사전 신호등·박빙 전술 사후 검증 기록</div>
-                  </div>
-                  <button id="rev-go-preview-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#d4af37]/20 border border-[#d4af37]/45 text-[10px] font-extrabold text-[#ead5a3] shrink-0 cursor-pointer">오늘 프리뷰 →</button>
-                </div>
-                <div class="grid grid-cols-3 gap-2 text-center">
-                  <div class="bg-[#101915] border border-[#30d158]/30 rounded-xl py-2 px-1">
-                    <div class="text-[9.5px] text-[#86efac] font-bold">🟢 초록불 적중</div>
-                    <div class="text-[14px] font-black text-[#4ade80] mt-0.5 tabular-nums">${Number(perf.green_hit_rate).toFixed(1)}%</div>
-                    <div class="text-[9.5px] text-[#8e8e93] tabular-nums">${perf.green_hits}/${perf.green_total}</div>
-                  </div>
-                  <div class="bg-[#181217] border border-[#ef4444]/30 rounded-xl py-2 px-1">
-                    <div class="text-[9.5px] text-[#fca5a5] font-bold">🔴 빨간불 포착</div>
-                    <div class="text-[14px] font-black text-[#f87171] mt-0.5 tabular-nums">${Number(perf.red_alert_rate).toFixed(1)}%</div>
-                    <div class="text-[9.5px] text-[#8e8e93] tabular-nums">${Number(perf.red_upsets || 0) + Number(perf.red_defenses || 0)}/${perf.red_total}</div>
-                  </div>
-                  <div class="bg-[#121622] border border-[#0a84ff]/30 rounded-xl py-2 px-1">
-                    <div class="text-[9.5px] text-[#93c5fd] font-bold">⚡ 박빙 전술</div>
-                    <div class="text-[14px] font-black text-[#60a5fa] mt-0.5 tabular-nums">${closeTot ? ((closeHit / closeTot) * 100).toFixed(0) + '%' : '-'}</div>
-                    <div class="text-[9.5px] text-[#8e8e93] tabular-nums">${closeHit}/${closeTot}</div>
-                  </div>
-                </div>
-              </div>` : ''}
-
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4">
               <div class="text-[14px] font-black text-white">확정 예측 복기 (${latestRevDate})</div>
               <div class="text-[11px] text-[#8e8e93] mt-0.5 mb-3">각 경기를 터치하면 3단 영상 복기(상충 인정 · 전술 해부 · 다음 경기 반영)를 확인할 수 있습니다</div>
@@ -3209,12 +3175,7 @@
                     <div data-rid="${r.id}" class="rev-item bg-[#141822] border border-white/[0.07] rounded-xl p-3 cursor-pointer">
                       <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-[12.5px] font-extrabold text-white">${hName} vs ${aName}</span>
-                            ${gradePill(gr)}
-                            ${r.videoChecked ? '<span class="px-1.5 py-[1px] rounded text-[9px] font-extrabold bg-[#0a84ff]/20 text-[#60a5fa] border border-[#0a84ff]/35">영상검수</span>' : ''}
-                            ${r.missCauseCode ? `<span class="px-1.5 py-[1px] rounded text-[9px] font-bold bg-white/[0.08] text-[#cbd5e1]">${r.missCauseCode}</span>` : ''}
-                          </div>
+                          <div class="text-[13px] font-extrabold text-white truncate">${hName} vs ${aName}</div>
                           <div class="text-[11px] text-[#8e8e93] mt-0.5 tabular-nums">${scoreLine}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -3249,18 +3210,16 @@
 
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-[#8e8e93]">최근 누적 성적</div>
-                <div class="text-[18px] font-black text-white mt-0.5 tabular-nums">${r7Hits}승 ${r7Miss}패</div>
+                <div class="text-[13.5px] font-extrabold text-[#e5e7eb]">누적 전적</div>
+                <div class="text-[19px] font-black text-white mt-0.5 tabular-nums">${r7Hits}승 ${r7Miss}패</div>
               </div>
               <div class="text-right">
-                <div class="text-[14px] font-black text-[#4ade80] tabular-nums">승률 ${r7Pct}%</div>
-                <div class="text-[10.5px] text-[#8e8e93] mt-0.5">평균 마진 오차 ${r7Mae}점</div>
+                <div class="text-[14.5px] font-black text-[#4ade80] tabular-nums">승률 ${r7Pct}%</div>
+                <div class="text-[11px] text-[#8e8e93] mt-0.5">평균 마진 오차 ${r7Mae}점</div>
               </div>
             </div>
           </div>`;
 
-        const goPrevBtn = document.getElementById('rev-go-preview-btn');
-        if (goPrevBtn) goPrevBtn.onclick = () => { state.activeTab = 'preview'; renderCurrentView(); };
         document.querySelectorAll('.rev-item').forEach(el => {
           el.onclick = () => { state.expandedReviewId = state.expandedReviewId === el.dataset.rid ? null : el.dataset.rid; renderCurrentView(); };
         });
