@@ -1128,7 +1128,7 @@
         },
         {
           id: 'r2', date: '2026-12-24', home: 'ATL', away: 'OKC', predH: 111.5, predA: 122.3, actH: 110, actA: 120, hit: true, err: 0.8,
-          comment: 'OKC의 외곽 압박 수비가 3쿼터부터 효과를 보며 예상 마진과 실제 마진이 0.8점 오차로 일치.',
+          comment: 'OKC의 외곽 압박 수비가 3쿼터부터 효과를 보며 예상 점수 차와 실제 점수 차가 0.8점 오차로 일치.',
           feedback: 'OKC 원정 수비 효율 및 후반 페이스 유지력을 다음 경기 전력 지표에 반영.'
         },
         {
@@ -1728,6 +1728,7 @@
           if ((snaps && snaps.length) || (revs && revs.length)) {
             applyDataset(snaps, revs, summary, rosters, injuries, teamFlows, teamsData);
             await loadPreviewAndGradeData();
+      await loadTeamMemoryData();
             state.lastSyncTime = hhmm;
             try {
               localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary, rosters, injuries, teamFlows, teamsData }));
@@ -2528,7 +2529,171 @@
       // =========================================================================
       // 7-2. GAME DETAIL (PRO) - 4-TIER ORDER (NO 2D COURT SIMULATION)
       // =========================================================================
-      function renderGameDetail(container) {
+      /* === SCOPE_TEAM_MEMORY_START === */
+const TEAM_MEMORY_CACHE_KEY = 'scope_team_memory_v1';
+
+function escTeamMem(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function indexTeamMemories(rows) {
+  const map = {};
+  if (!Array.isArray(rows)) return map;
+  for (const r of rows) {
+    if (!r || !r.team_code) continue;
+    const tc = String(r.team_code).trim().toUpperCase();
+    map[tc] = r;
+    const bare = tc.replace(/^(NBA|KBL|WKBL|BLEAGUE)_/, '');
+    if (bare) map[bare] = r;
+    if (r.team_name_ko) map[String(r.team_name_ko).trim()] = r;
+  }
+  return map;
+}
+
+function hydrateTeamMemoryCache() {
+  try {
+    if (!state.teamMemoryMap || Object.keys(state.teamMemoryMap).length === 0) {
+      const raw = localStorage.getItem(TEAM_MEMORY_CACHE_KEY);
+      if (raw) state.teamMemoryMap = indexTeamMemories(JSON.parse(raw));
+    }
+  } catch (_) {}
+}
+
+async function loadTeamMemoryData() {
+  hydrateTeamMemoryCache();
+  try {
+    const rows = await sbFetchOptional('team_memory?select=*&limit=200');
+    if (Array.isArray(rows) && rows.length > 0) {
+      state.teamMemoryMap = indexTeamMemories(rows);
+      try { localStorage.setItem(TEAM_MEMORY_CACHE_KEY, JSON.stringify(rows)); } catch (_) {}
+    }
+  } catch (e) {
+    console.warn('[TEAM_MEMORY] fetch skipped:', e);
+  }
+}
+
+function lookupTeamMemory(teamRef, meta) {
+  hydrateTeamMemoryCache();
+  const map = state.teamMemoryMap || {};
+  const cands = [];
+  const push = v => { if (v && typeof v === 'string') cands.push(v.trim()); };
+  if (typeof teamRef === 'string') push(teamRef);
+  else if (teamRef && typeof teamRef === 'object') {
+    push(teamRef.team_code); push(teamRef.code); push(teamRef.abbr);
+    push(teamRef.name_ko); push(teamRef.nameKo); push(teamRef.name);
+  }
+  if (meta && typeof meta === 'object') {
+    push(meta.team_code); push(meta.code); push(meta.abbr);
+    push(meta.name_ko); push(meta.nameKo); push(meta.name);
+    push(meta.fullName); push(meta.shortName);
+  }
+  for (const raw of cands) {
+    const u = raw.toUpperCase();
+    if (map[u]) return map[u];
+    const bare = u.replace(/^(NBA|KBL|WKBL|BLEAGUE)_/, '');
+    if (map[bare]) return map[bare];
+    if (map['NBA_' + bare]) return map['NBA_' + bare];
+    if (map[raw]) return map[raw];
+  }
+  return null;
+}
+
+function renderSingleTeamMemBox(mem, sideLabel, fallbackName) {
+  const badgeCls = sideLabel === 'HOME'
+    ? 'bg-[#0a84ff]/15 text-[#60a5fa] border-[#0a84ff]/35'
+    : 'bg-white/5 text-[#d1d5db] border-white/15';
+  if (!mem) {
+    return `
+      <div class="rounded-xl bg-white/[0.02] border border-white/10 p-3.5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${badgeCls}">${sideLabel}</span>
+            <span class="text-[13px] font-bold text-white">${escTeamMem(fallbackName)}</span>
+          </div>
+          <span class="text-[10px] text-[#8e8e93]">학습 대기</span>
+        </div>
+        <p class="text-[11.5px] text-[#8e8e93] leading-relaxed">검수 완료된 최근 경기 영상이 누적되면 구단 전담 AI 브리핑이 자동으로 채워집니다.</p>
+      </div>`;
+  }
+  const strengths = Array.isArray(mem.verified_strengths) ? mem.verified_strengths.slice(0, 3) : [];
+  const weaknesses = Array.isArray(mem.recurring_weaknesses) ? mem.recurring_weaknesses.slice(0, 3) : [];
+  const players = Array.isArray(mem.player_eye_notes) ? mem.player_eye_notes.slice(0, 3) : [];
+  const titleName = mem.team_name_ko || fallbackName || mem.team_code;
+  const watched = Number(mem.games_watched || 0);
+  return `
+    <div class="rounded-xl bg-white/[0.025] border border-white/10 p-3.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border shrink-0 ${badgeCls}">${sideLabel}</span>
+          <span class="text-[13px] font-extrabold text-white truncate">${escTeamMem(titleName)}</span>
+        </div>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#d4af37]/15 text-[#f5df98] border border-[#d4af37]/30 shrink-0">${watched}경기 누적</span>
+      </div>
+      ${mem.identity_summary ? `<p class="text-[12px] text-[#e5e7eb] leading-relaxed">${escTeamMem(mem.identity_summary)}</p>` : ''}
+      ${strengths.length ? `
+        <div>
+          <div class="text-[10px] font-bold text-[#4ade80] mb-1">확인된 강점</div>
+          <ul class="space-y-1">
+            ${strengths.map(x => `<li class="text-[11.5px] text-[#d1d5db] leading-snug flex gap-1.5"><span class="text-[#30d158] shrink-0">•</span><span>${escTeamMem(x)}</span></li>`).join('')}
+          </ul>
+        </div>` : ''}
+      ${weaknesses.length ? `
+        <div>
+          <div class="text-[10px] font-bold text-[#fca5a5] mb-1">반복 체크 약점</div>
+          <ul class="space-y-1">
+            ${weaknesses.map(x => `<li class="text-[11.5px] text-[#d1d5db] leading-snug flex gap-1.5"><span class="text-[#ef4444] shrink-0">•</span><span>${escTeamMem(x)}</span></li>`).join('')}
+          </ul>
+        </div>` : ''}
+      ${players.length ? `
+        <div>
+          <div class="text-[10px] font-bold text-[#93c5fd] mb-1">선수 실체감 메모</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${players.map(x => `<span class="px-2 py-0.5 rounded-md text-[10.5px] bg-[#0a84ff]/10 text-[#bfdbfe] border border-[#0a84ff]/20 leading-snug">${escTeamMem(x)}</span>`).join('')}
+          </div>
+        </div>` : ''}
+      ${mem.next_matchup_watchpoint ? `
+        <div class="mt-auto pt-2 border-t border-white/10">
+          <div class="text-[10px] font-bold text-[#f5df98] mb-0.5">이번 경기 핵심 관전</div>
+          <p class="text-[11.5px] text-[#e5e7eb] leading-relaxed">${escTeamMem(mem.next_matchup_watchpoint)}</p>
+        </div>` : ''}
+    </div>`;
+}
+
+function renderTeamMemoryCardHTML(g, hM, aM) {
+  try {
+    const hMem = lookupTeamMemory(g && g.home, hM);
+    const aMem = lookupTeamMemory(g && g.away, aM);
+    if (!hMem && !aMem) return '';
+    const hName = (hM && (hM.name_ko || hM.name || hM.shortName)) || (g && (g.homeName || (g.home && g.home.name) || g.home)) || '홈팀';
+    const aName = (aM && (aM.name_ko || aM.name || aM.shortName)) || (g && (g.awayName || (g.away && g.away.name) || g.away)) || '원정팀';
+    return `
+      <!-- 3.5단. 구단 전담 AI 누적 스카우팅 브리핑 -->
+      <section class="rounded-2xl bg-[#14171f] border border-[#d4af37]/25 p-4 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold tracking-wider bg-[#d4af37]/20 text-[#f5df98] border border-[#d4af37]/35">AI SCOUTING MEMORY</span>
+              <span class="text-[10.5px] text-[#8e8e93]">영상 복기 자동 누적</span>
+            </div>
+            <h3 class="text-[14px] font-extrabold text-white mt-1">구단 전담 AI 누적 브리핑</h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${renderSingleTeamMemBox(hMem, 'HOME', hName)}
+          ${renderSingleTeamMemBox(aMem, 'AWAY', aName)}
+        </div>
+      </section>`;
+  } catch (e) {
+    console.warn('[TEAM_MEMORY] render skipped:', e);
+    return '';
+  }
+}
+/* === SCOPE_TEAM_MEMORY_END === */
+function renderGameDetail(container) {
         const g = state.games.find(x => x.id === state.selectedGameId) || state.games[0];
         const c = computeGameState(g);
         const hM = getTeamMeta(g.home), aM = getTeamMeta(g.away);
@@ -2640,7 +2805,8 @@
               </div>
             </div>
 
-            <!-- 4단. 핵심 선수 출전/결장 시뮬레이션 버튼 (주전 5인 전원 + 부상자) -->
+            ${renderTeamMemoryCardHTML(g, hM, aM)}
+      <!-- 4단. 핵심 선수 출전/결장 시뮬레이션 버튼 (주전 5인 전원 + 부상자) -->
             <div id="detail-players-card" class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[13px] font-extrabold text-white">핵심 선수 출전/결장 시뮬레이션</span>
@@ -3284,7 +3450,7 @@
                   const has3Stage = !!(r.conflictNote || r.tacticalAnalysis || r.nextGameNote);
                   const scoreLine = (r.predH > 0 || r.actH > 0)
                     ? `예상 ${r.predH.toFixed(1)}:${r.predA.toFixed(1)} &nbsp;|&nbsp; <strong class="text-white">실제 ${r.actH}:${r.actA}</strong>`
-                    : `예상 마진 ${r.predMargin ?? '-'} &nbsp;|&nbsp; <strong class="text-white">실제 마진 ${r.actMargin ?? '-'}</strong>`;
+                    : `예상 점수 차 ${r.predMargin ?? '-'} &nbsp;|&nbsp; <strong class="text-white">실제 점수 차 ${r.actMargin ?? '-'}</strong>`;
                   return `
                     <div data-rid="${r.id}" class="rev-item bg-[#141822] border border-white/[0.07] rounded-xl p-3 cursor-pointer">
                       <div class="flex items-center justify-between gap-2">
