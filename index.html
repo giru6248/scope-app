@@ -125,6 +125,27 @@
       box-shadow: 0 4px 12px rgba(10, 132, 255, 0.45);
       pointer-events: none;
     }
+      /* === SCOPE 신형 전술 프리뷰 전용 스타일 === */
+    @keyframes shiftWaveL {
+      0%, 100% { opacity: 0.25; transform: translateX(1.5px); }
+      50%      { opacity: 1; transform: translateX(-1.5px); }
+    }
+    @keyframes shiftWaveR {
+      0%, 100% { opacity: 0.25; transform: translateX(-1.5px); }
+      50%      { opacity: 1; transform: translateX(1.5px); }
+    }
+    .pv-arrow-l-sm { animation: shiftWaveL 2.0s ease-in-out infinite 0s; }
+    .pv-arrow-l-md { animation: shiftWaveL 2.0s ease-in-out infinite 0.28s; }
+    .pv-arrow-l-lg { animation: shiftWaveL 2.0s ease-in-out infinite 0.56s; }
+    .pv-arrow-r-sm { animation: shiftWaveR 2.0s ease-in-out infinite 0s; }
+    .pv-arrow-r-md { animation: shiftWaveR 2.0s ease-in-out infinite 0.28s; }
+    .pv-arrow-r-lg { animation: shiftWaveR 2.0s ease-in-out infinite 0.56s; }
+    .pv-chevron { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pv-chevron-open { transform: rotate(180deg); }
+    .pv-court-token, .pv-court-ball { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pvTacticalDash { to { stroke-dashoffset: -20; } }
+    .pv-tactical-arrow { stroke-dasharray: 4 4; animation: pvTacticalDash 1.35s linear infinite; }
+    .pv-grid-matchup { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; }
   </style>
 </head>
 <body class="bg-[#000000] text-white min-h-screen flex justify-center">
@@ -188,9 +209,9 @@
     <!-- Main Scrollable Content -->
     <main id="main-content" class="flex-1 px-4 pt-3 pb-24 overflow-y-auto no-scrollbar"></main>
 
-    <!-- Bottom 6-Tab Navigation: 오늘경기 · 팀 흐름 · 프리뷰 · 라이브랩 · 복기 · 메뉴 -->
+    <!-- Bottom 5-Tab Navigation: 오늘경기 · 팀 흐름 · 프리뷰 · 복기 · 메뉴 -->
     <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-[#000000]/95 backdrop-blur-xl border-t border-white/[0.08] px-1 py-2">
-      <div class="grid grid-cols-6 gap-0">
+      <div class="grid grid-cols-5 gap-0">
         <!-- 1. 오늘경기 -->
         <button type="button" data-tab="games" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-white transition-colors cursor-pointer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -228,15 +249,6 @@
             <line x1="18.5" y1="12" x2="21" y2="12"></line>
           </svg>
           <span class="text-[9.5px] font-bold whitespace-nowrap">프리뷰</span>
-        </button>
-
-        <!-- 4. 라이브랩 (PREMIUM 골드) -->
-        <button type="button" data-tab="simulator" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors relative cursor-pointer">
-          <span class="absolute top-0.5 right-0.5 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45 leading-none">PRM</span>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
-          <span class="text-[9.5px] font-bold whitespace-nowrap">라이브랩</span>
         </button>
 
         <!-- 5. 복기 -->
@@ -416,7 +428,7 @@
             <div><span class="text-white font-bold">FREE (무료·광고):</span> 오늘경기 하루 2경기 선택 열람 · 복기</div>
             <div><span class="text-[#4ade80] font-bold">BASIC (월 3,900원):</span> 광고 제거 · 오늘경기 전 경기 무제한 열람</div>
             <div><span class="text-[#60a5fa] font-bold">PRO (월 7,900원):</span> 경기 상세(심판·육각·주전 결장 토글) · 팀 흐름 추세 밴드 &amp; 2라인 비교</div>
-            <div><span class="text-[#ead5a3] font-bold">PREMIUM (월 12,900원):</span> 전술 프리뷰(신호등·박빙 3대 전술) · 라이브랩 2D 가상 경기 · 30분 전 알림</div>
+            <div><span class="text-[#ead5a3] font-bold">PREMIUM (월 12,900원):</span> 전술 프리뷰(최종 예상·우세 전환·쿼터별 2D 전개) · 30분 전 알림</div>
           </div>
           <p class="text-[11px] text-[#6b7280] pt-2 border-t border-[#1e222b]">본 서비스의 예측 수치는 통계 분석 참고용이며, 실제 경기 결과와 다를 수 있습니다.</p>
         </div>
@@ -494,7 +506,7 @@
         <div class="text-left bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 my-3.5 space-y-1.5 text-[11.5px] text-[#d1d5db]">
           <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 프리미엄 전술 프리뷰 (초록/노랑/빨강 신호등 · 이변 경보)</div>
           <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 박빙 승부처(±4.5점) 3대 전술(실책·수비·자유투) 판정</div>
-          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 라이브랩 쿼터별 재예측 &amp; 2D 코트 가상 경기</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 프리뷰 1~4쿼터 2D 코트 전개 &amp; 로테이션 득점 산출</div>
           <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 관심 경기 팁오프 30분 전 라인업 변동 알림 + PRO 전 기능</div>
         </div>
         <div class="flex flex-col gap-2">
@@ -1183,10 +1195,10 @@
         },
         {
           icon: '🧪',
-          screenTag: '프리뷰 · 라이브랩 (PREMIUM)',
-          focusLabel: '전술 프리뷰 & 2D 가상 경기 (PREMIUM)',
-          title: '전술 프리뷰 & 쿼터별 라이브랩 (PREMIUM)',
-          desc: '하단 프리뷰 탭(신호등 이변 경보·박빙 3대 전술)과 라이브랩은 PREMIUM(월 12,900원) 전용 기능입니다. 라이브랩에서 1Q·2Q·3Q 실제 종료 점수를 입력하면 남은 쿼터 최종 스코어와 2D 가상 경기를 실시간으로 예측합니다.',
+          screenTag: '전술 프리뷰 (PREMIUM)',
+          focusLabel: '최종 판도 전환 & 쿼터별 2D 전개 (PREMIUM)',
+          title: '프리미엄 전술 프리뷰 & 쿼터별 2D 전개 (PREMIUM)',
+          desc: '하단 프리뷰 탭은 PREMIUM(월 12,900원) 전용 핵심 분석입니다. 1차 기본 예상 대비 최종 예상 스코어·우세 전환 판정, 최근 10경기 팀 흐름 밴드, 1~4쿼터 2D 코트 전개와 로테이션 득점 산출을 한눈에 확인할 수 있습니다.',
           tip: '프리뷰 탭에서는 무료·베이직·프로 회원도 오늘 포착된 이변 경보 개수를 미리 확인할 수 있습니다.'
         },
         {
@@ -1219,7 +1231,7 @@
                   <span class="text-[10px] text-[#6b7280]">2026.12.25</span>
                 </div>
                 <div class="text-[12.5px] font-bold text-white mb-1">SCOPE 4단계 멤버십 &amp; 전술 프리뷰 오픈 안내</div>
-                <p class="text-[11.5px] text-[#9ca3af]">FREE(하루 2경기 무료) · BASIC(월 3,900원 전 경기) · PRO(월 7,900원 상세·선수 조정·팀 흐름) · PREMIUM(월 12,900원 전술 프리뷰·라이브랩)으로 이용하실 수 있습니다.</p>
+                <p class="text-[11.5px] text-[#9ca3af]">FREE(하루 2경기 무료) · BASIC(월 3,900원 전 경기) · PRO(월 7,900원 상세·선수 조정·팀 흐름) · PREMIUM(월 12,900원 전술 프리뷰·쿼터별 2D 전개)으로 이용하실 수 있습니다.</p>
               </div>
               <div class="bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3">
                 <div class="text-[12px] font-bold text-white mb-1">Q. 야구(KBO·MLB·NPB)는 언제 열리나요?</div>
@@ -1595,11 +1607,12 @@
         if (state.previewLoading) return;
         state.previewLoading = true;
         try {
+          const lg = state.activeLeague || 'NBA';
           const [teaserArr, prevArr, gradedArr, perfArr] = await Promise.all([
-            sbRpcOptional('get_preview_teaser', {}),
-            sbRpcOptional('get_game_previews_for_app', { p_days: 3 }),
+            sbRpcOptional('get_tactical_preview_teaser', { p_league: lg }),
+            sbRpcOptional('get_tactical_previews_for_app', { p_league: lg, p_days: 3 }),
             sbRpcOptional('get_graded_preview_reviews', { p_limit: 100 }),
-            sbRpcOptional('get_preview_performance_summary', {})
+            sbRpcOptional('get_tactical_preview_performance', { p_league: lg, p_days: 45 })
           ]);
           if (teaserArr && teaserArr[0]) state.previewTeaser = teaserArr[0];
           if (Array.isArray(prevArr) && prevArr.length) {
@@ -1607,6 +1620,8 @@
             if (!state.previewDate || !prevArr.some(p => p.game_date === state.previewDate)) {
               state.previewDate = prevArr[0].game_date;
             }
+          } else {
+            state.previews = [];
           }
           if (Array.isArray(gradedArr) && gradedArr.length) state.gradedReviews = gradedArr;
           if (perfArr && perfArr[0]) state.previewPerf = perfArr[0];
@@ -1728,7 +1743,7 @@
           if ((snaps && snaps.length) || (revs && revs.length)) {
             applyDataset(snaps, revs, summary, rosters, injuries, teamFlows, teamsData);
             await loadPreviewAndGradeData();
-      await loadTeamMemoryData();
+      try { localStorage.removeItem('scope_team_memory_v1'); } catch (_) {}
             state.lastSyncTime = hhmm;
             try {
               localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: hhmm, snaps, revs, summary, rosters, injuries, teamFlows, teamsData }));
@@ -2018,7 +2033,7 @@
           if (state.selectedTeamCode) renderTeamDetail(main);
           else renderTeamsList(main);
         } else if (state.activeTab === 'simulator') {
-          renderLiveLab(main);
+          state.activeTab = 'preview'; renderPreviewTab(main);
         } else if (state.activeTab === 'review') {
           renderReviewTab(main);
         } else if (state.activeTab === 'menu') {
@@ -2260,78 +2275,93 @@
       // 7-1B. TAB 2: 프리미엄 전술 프리뷰 (PREMIUM 전용 · 타 등급 실시간 티저 잠금)
       // =========================================================================
       function renderPreviewTab(container) {
+        if (!state.previewOpenMap) state.previewOpenMap = {};
+        if (!state.previewQuarterMap) state.previewQuarterMap = {};
+
         if (!state.previewTeaser && (!state.previews || !state.previews.length) && !state.previewLoading) {
           loadPreviewAndGradeData().then(() => {
             if (state.activeTab === 'preview') renderPreviewTab(container);
           });
         }
 
-        const teaser = state.previewTeaser;
-        const perf = state.previewPerf;
+        const pvEsc = (s) => String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const pvCode = (c) => String(c || '').replace(/^(NBA|KBL|WKBL|BLEAGUE)_/i, '').toUpperCase();
+        const pvShort = (ko, code) => {
+          const t = String(ko || '').trim();
+          return t ? t.split(/\s+/)[0] : pvCode(code);
+        };
+        const PV_COLORS = {
+          ATL:'#c8102e', BOS:'#007a33', BKN:'#334155', CHA:'#00788c', CHI:'#991b1b',
+          CLE:'#860038', DAL:'#00538c', DEN:'#0e2240', DET:'#c8102e', GSW:'#1d428a',
+          HOU:'#ce1141', IND:'#002d62', LAC:'#c8102e', LAL:'#552583', MEM:'#5d76a9',
+          MIA:'#98002e', MIL:'#00471b', MIN:'#0c2340', NOP:'#0c2340', NYK:'#006bb6',
+          OKC:'#007ac1', ORL:'#0057b8', PHI:'#006bb6', PHX:'#1d1160', POR:'#c8102e',
+          SAC:'#5a2d81', SAS:'#475569', TOR:'#ce1141', UTA:'#002b5c', WAS:'#002b5c'
+        };
+        const pvColor = (code, isHome) => PV_COLORS[pvCode(code)] || (isHome ? '#c8102e' : '#334155');
 
-        // 무료 / 베이직 / 프로 유저 -> 실시간 개수 티저 + 잠금 화면 (PREMIUM 골드 톤)
+        const teaser = state.previewTeaser;
+
         if (state.userTier !== 'PREMIUM') {
           const tDate = teaser && teaser.target_date ? teaser.target_date : '최신 경기일';
           const tot = teaser ? Number(teaser.total_games || 0) : 0;
-          const redC = teaser ? Number(teaser.red_count || 0) : 0;
-          const closeC = teaser ? Number(teaser.close_game_count || 0) : 0;
-          const swC = teaser ? Number(teaser.upset_switch_count || 0) : 0;
+          const swC = teaser ? Number(teaser.switch_count || 0) : 0;
+          const hdC = teaser ? Number(teaser.hold_count || 0) : 0;
+          const clC = teaser ? Number(teaser.close_game_count || 0) : 0;
 
           container.innerHTML = `
             <div class="animate-view space-y-3.5">
               <div class="bg-gradient-to-b from-[#17140e] to-[#0b0d13] border border-[#d4af37]/40 rounded-3xl p-5 text-center space-y-3">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[10.5px] font-extrabold text-[#ead5a3]">
-                  <span>PREMIUM 전용</span><span>·</span><span>전술 프리뷰 엔진</span>
+                  <span>PREMIUM 전용</span><span>·</span><span>전술 프리뷰</span>
                 </div>
                 <h2 class="text-[18px] font-black text-white leading-snug break-keep">
-                  ${tDate} ${tot > 0 ? `${tot}경기` : '예정 경기'} 전술 스캔 완료
+                  ${pvEsc(tDate)} ${tot > 0 ? `${tot}경기` : '예정 경기'} 전술 분석 완료
                 </h2>
                 <p class="text-[11.5px] text-[#9ca3af] leading-relaxed break-keep">
-                  구단 체질·리매치·연전 피로·박빙 3대 전술(실책·수비·자유투)로<br>
-                  <strong class="text-white">모델이 놓치기 쉬운 이변 경기</strong>를 사전에 포착합니다.
+                  1차 기본 예상 대비 최종 판도 전환, 최근 10경기 팀 흐름,<br>
+                  <strong class="text-white">쿼터별 2D 코트 전개와 로테이션 득점</strong>을 제공합니다.
                 </p>
-
                 <div class="grid grid-cols-3 gap-2 pt-1">
-                  <div class="bg-[#181217] border border-[#ef4444]/35 rounded-2xl p-2.5">
-                    <div class="text-[9.5px] font-bold text-[#fca5a5]">🚨 이변 경보</div>
-                    <div class="text-[20px] font-black text-[#f87171] mt-0.5 tabular-nums">${redC}경기</div>
+                  <div class="bg-[#181217] border border-[#f43f5e]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#fda4af]">우세 전환</div>
+                    <div class="text-[20px] font-black text-[#fb7185] mt-0.5 tabular-nums">${swC}경기</div>
                   </div>
-                  <div class="bg-[#171612] border border-[#eab308]/35 rounded-2xl p-2.5">
-                    <div class="text-[9.5px] font-bold text-[#fde047]">⚡ 박빙 승부처</div>
-                    <div class="text-[20px] font-black text-[#facc15] mt-0.5 tabular-nums">${closeC}경기</div>
+                  <div class="bg-[#111726] border border-[#3b82f6]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#93c5fd]">우세 유지</div>
+                    <div class="text-[20px] font-black text-[#60a5fa] mt-0.5 tabular-nums">${hdC}경기</div>
                   </div>
                   <div class="bg-[#18150f] border border-[#d4af37]/35 rounded-2xl p-2.5">
-                    <div class="text-[9.5px] font-bold text-[#ead5a3]">🔄 전술 전환</div>
-                    <div class="text-[20px] font-black text-[#f3d98b] mt-0.5 tabular-nums">${swC}경기</div>
+                    <div class="text-[9.5px] font-bold text-[#ead5a3]">박빙 승부처</div>
+                    <div class="text-[20px] font-black text-[#f3d98b] mt-0.5 tabular-nums">${clC}경기</div>
                   </div>
                 </div>
-
                 <button id="preview-unlock-btn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#efd37c] text-black text-[12.5px] font-black hover:brightness-110 cursor-pointer">
-                  PREMIUM(월 12,900원)에서 이변 경보 확인하기
+                  PREMIUM(월 12,900원)에서 전술 프리뷰 열기
                 </button>
               </div>
-
               <div class="space-y-2.5">
                 ${[1, 2].map(n => `
                   <div class="relative bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4 overflow-hidden">
                     <div class="blur-[6px] select-none pointer-events-none opacity-55 space-y-2 text-center">
-                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ef4444]/20 text-[#f87171]">🚨 이변 경보</span>
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f43f5e]/20 text-[#fda4af]">우세 전환</span>
                       <div class="text-[13px] font-black text-white">매치업 ${n} · 홈팀 vs 원정팀</div>
-                      <div class="text-[11px] text-[#cbd5e1]">핵심 변수: 시즌 체급 역전 · 박빙 3대 전술 우세 전환 포착</div>
+                      <div class="text-[11px] text-[#cbd5e1]">최종 예상 스코어 · 최근 10경기 흐름 · 1~4쿼터 2D 전개</div>
                     </div>
                     <div class="absolute inset-0 flex items-center justify-center bg-black/35">
-                      <span class="px-3 py-1 rounded-full bg-[#111520]/95 border border-[#d4af37]/35 text-[10.5px] font-extrabold text-[#ead5a3]">🔒 PREMIUM 전용 · 팀명 및 전술 브리핑 잠금</span>
+                      <span class="px-3 py-1 rounded-full bg-[#111520]/95 border border-[#d4af37]/35 text-[10.5px] font-extrabold text-[#ead5a3]">🔒 PREMIUM 전용 · 전술 프리뷰 잠금</span>
                     </div>
                   </div>`).join('')}
               </div>
             </div>`;
-          document.getElementById('preview-unlock-btn').onclick = () => document.getElementById('premium-modal').classList.remove('hidden');
+          const ub = document.getElementById('preview-unlock-btn');
+          if (ub) ub.onclick = () => document.getElementById('premium-modal').classList.remove('hidden');
           return;
         }
 
-        // PREMIUM 유저 -> 전체 전술 프리뷰 브리핑 (다가올 경기일 기본 표시 + 뒤로가기 최대 3일치)
         const allPrevs = Array.isArray(state.previews) ? state.previews : [];
-        const dates = [...new Set(allPrevs.map(p => p.game_date))]
+        const dates = [...new Set(allPrevs.map(p => p.game_date).filter(Boolean))]
           .sort((a, b) => (a < b ? 1 : -1))
           .slice(0, 3);
         const activeDate = (state.previewDate && dates.includes(state.previewDate)) ? state.previewDate : (dates[0] || '');
@@ -2339,360 +2369,583 @@
         const hasOlder = curDatePos < dates.length - 1;
         const hasNewer = curDatePos > 0;
         const dayPrevs = activeDate ? allPrevs.filter(p => p.game_date === activeDate) : [];
-        const redCnt = dayPrevs.filter(p => p.signal_grade === 'RED').length;
-        const yelCnt = dayPrevs.filter(p => p.signal_grade === 'YELLOW').length;
-        const grnCnt = dayPrevs.filter(p => p.signal_grade === 'GREEN').length;
 
-        const filtered = dayPrevs.filter(p => {
-          if (state.previewFilter === 'RED') return p.signal_grade === 'RED' || p.signal_grade === 'YELLOW';
-          if (state.previewFilter === 'CLOSE') return !!p.is_close_game;
-          return true;
-        });
+        if (dayPrevs.length && !dayPrevs.some(p => Object.prototype.hasOwnProperty.call(state.previewOpenMap, p.game_key))) {
+          state.previewOpenMap[dayPrevs[0].game_key] = true;
+        }
+
+        const switchCnt = dayPrevs.filter(p => String(p.verdict_type || '').toUpperCase() === 'SWITCH').length;
+        const holdCnt = dayPrevs.length - switchCnt;
 
         const dateTitle = activeDate
           ? (typeof formatKoreanDateLabel === 'function' ? formatKoreanDateLabel(activeDate) : activeDate)
           : '예정 경기 프리뷰';
         const dateSub = curDatePos === 0
-          ? '다가올 경기 프리뷰 · 위험 신호등 우선 정렬'
-          : `지난 프리뷰 기록 (${curDatePos}일 전 · 최근 3일 보관)`;
+          ? '전술 프리뷰 · 경기 시작 30분 전 최종 라인업 반영'
+          : `지난 전술 프리뷰 (${curDatePos}일 전 · 최근 3일 보관)`;
 
-        const sirenBeacon = (g, sc) => {
-          if (g === 'RED') {
-            return `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ef4444]/20 border border-[#ef4444]/55 text-[#fca5a5] text-[11px] font-black shadow-[0_0_12px_rgba(239,68,68,0.35)]">
-              <span class="w-2 h-2 rounded-full bg-[#ef4444] shadow-[0_0_8px_#ef4444]"></span>
-              <span>🚨 이변 경보 · 위험도 ${sc}점</span>
-            </div>`;
-          }
-          if (g === 'YELLOW') {
-            return `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eab308]/20 border border-[#eab308]/50 text-[#fde047] text-[11px] font-black shadow-[0_0_10px_rgba(234,179,8,0.28)]">
-              <span class="w-2 h-2 rounded-full bg-[#facc15] shadow-[0_0_8px_#facc15]"></span>
-              <span>⚠️ 주의 경보 · 위험도 ${sc}점</span>
-            </div>`;
-          }
-          return `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#30d158]/15 border border-[#30d158]/45 text-[#86efac] text-[11px] font-black shadow-[0_0_10px_rgba(48,209,88,0.22)]">
-            <span class="w-2 h-2 rounded-full bg-[#30d158] shadow-[0_0_8px_#30d158]"></span>
-            <span>안정</span>
-          </div>`;
+        const alertIconSVG = (isSwitch) => {
+          const color = isSwitch ? '#f43f5e' : '#3b82f6';
+          return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17V11a5 5 0 0110 0v6" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 17h14a1 1 0 011 1v1H4v-1a1 1 0 011-1z" fill="${color}"/>
+            <path d="M12 3v2M4.5 6.5l1.4 1.4M19.5 6.5l-1.4 1.4" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`;
         };
 
-        const buildPredSummary = (p, favName, oppName, absPm) => {
-          if (p.close_game_dir === '열세전환') {
-            return `${favName} ${absPm}점 차 근소 우세 예상이나, 핵심 전술·체급 지표상 ${oppName} 쪽으로 우세 전환 가능성이 높습니다.`;
+        const renderFlowCard = (code, fullName, bgCol, snap) => {
+          const s = snap && typeof snap === 'object' ? snap : {};
+          const series = Array.isArray(s.trend_series) ? s.trend_series : [];
+          const avgBase = Number(s.period_avg != null ? s.period_avg : 100);
+          const stdDev = Number(s.std_dev != null ? s.std_dev : 8);
+          const chg = Number(s.change_pct != null ? s.change_pct : 0);
+          const trendPts = series.map(pt => Number(pt.ewma != null ? pt.ewma : (pt.p != null ? pt.p : avgBase))).filter(v => !isNaN(v));
+          const curVal = trendPts.length ? trendPts[trendPts.length - 1] : avgBase;
+          const badge = String(s.status_badge || (chg >= 2 ? '상승세' : chg <= -2 ? '하락세' : '유지'));
+          const pillCls = /상승|과열|강세/.test(badge)
+            ? 'text-[#34d399] bg-[#34d399]/10 border-[#34d399]/25'
+            : /하락|침체|약세/.test(badge)
+              ? 'text-[#fb7185] bg-[#fb7185]/10 border-[#fb7185]/25'
+              : 'text-slate-300 bg-white/[0.06] border-white/[0.12]';
+          const chgStr = `${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
+          const chgCls = chg > 0.3 ? 'text-[#34d399]' : chg < -0.3 ? 'text-[#fb7185]' : 'text-slate-200';
+          const flowTrend = chg >= 3 ? '강한 상승' : chg >= 1 ? '안정 상승' : chg <= -3 ? '하락 변동' : chg <= -1 ? '완만 하락' : '횡보 유지';
+
+          let svgHtml = '';
+          if (trendPts.length >= 2) {
+            const W = 310, H = 86, padL = 30, padR = 10, padT = 10, padB = 16;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+            const halfBand = Math.max(2.5, Math.min(11, stdDev * 0.42));
+            const upper = trendPts.map(() => avgBase + halfBand);
+            const lower = trendPts.map(() => avgBase - halfBand);
+            const allV = [...trendPts, avgBase + halfBand, avgBase - halfBand];
+            const minV = Math.floor(Math.min(...allV) - 1.5);
+            const maxV = Math.ceil(Math.max(...allV) + 1.5);
+            const rng = Math.max(maxV - minV, 1);
+            const xOf = (i) => padL + (i / (trendPts.length - 1)) * plotW;
+            const yOf = (v) => padT + ((maxV - v) / rng) * plotH;
+            const upPts = upper.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`);
+            const loPts = lower.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).reverse();
+            const bandPoly = [...upPts, ...loPts].join(' ');
+            const linePts = trendPts.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+            const baseY = yOf(avgBase).toFixed(1);
+            const midV = Math.round((maxV + minV) / 2);
+            const dots = trendPts.map((v, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="2.5" fill="${v >= avgBase ? '#34d399' : '#fb7185'}" stroke="#0b0f18" stroke-width="1"/>`).join('');
+            svgHtml = `
+              <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+                <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#1e293b" stroke-width="0.8"/>
+                <line x1="${padL}" y1="${(padT + plotH / 2).toFixed(1)}" x2="${W - padR}" y2="${(padT + plotH / 2).toFixed(1)}" stroke="#1e293b" stroke-width="0.8"/>
+                <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#1e293b" stroke-width="0.8"/>
+                <text x="${padL - 5}" y="${padT + 3}" text-anchor="end" fill="#64748b" font-size="8" font-weight="600">${maxV}</text>
+                <text x="${padL - 5}" y="${(padT + plotH / 2 + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="8" font-weight="600">${midV}</text>
+                <text x="${padL - 5}" y="${H - padB + 2}" text-anchor="end" fill="#64748b" font-size="8" font-weight="600">${minV}</text>
+                <polygon points="${bandPoly}" fill="#3b82f6" fill-opacity="0.18"/>
+                <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" opacity="0.75"/>
+                <polyline points="${linePts}" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+                ${dots}
+                <text x="${padL}" y="${H - 3}" text-anchor="start" fill="#64748b" font-size="8">${trendPts.length}경기 전</text>
+                <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle" fill="#64748b" font-size="8">중반</text>
+                <text x="${W - padR}" y="${H - 3}" text-anchor="end" fill="#94a3b8" font-size="8" font-weight="700">직전</text>
+              </svg>`;
+          } else {
+            svgHtml = `<div class="py-3 text-center text-[10.5px] text-slate-500">최근 흐름 데이터 집계 중</div>`;
           }
-          if (p.signal_grade === 'RED') {
-            return `${favName} ${absPm}점 차 우세 예상이나, 구단 체질·일정 변수로 ${oppName} 쪽 이변 가능성이 높은 구간입니다.`;
+
+          return `
+            <div class="rounded-xl bg-[#0b0f18] border border-white/[0.07] p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-extrabold text-white shrink-0 border border-white/15" style="background:${bgCol};">${pvEsc(code)}</span>
+                  <span class="text-[12px] font-bold text-white truncate">${pvEsc(fullName)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border ${pillCls} shrink-0">${pvEsc(badge)}</span>
+              </div>
+              ${svgHtml}
+              <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                <div class="rounded-lg bg-[#111725] border border-white/[0.06] px-2 py-1.5 text-center">
+                  <div class="text-[9px] text-slate-400">현재 지수</div>
+                  <div class="text-[11.5px] font-extrabold text-white tabular-nums mt-0.5">${curVal.toFixed(1)}</div>
+                </div>
+                <div class="rounded-lg bg-[#111725] border border-white/[0.06] px-2 py-1.5 text-center">
+                  <div class="text-[9px] text-slate-400">최근 변동</div>
+                  <div class="text-[11.5px] font-extrabold ${chgCls} tabular-nums mt-0.5">${chgStr}</div>
+                </div>
+                <div class="rounded-lg bg-[#111725] border border-white/[0.06] px-2 py-1.5 text-center">
+                  <div class="text-[9px] text-slate-400">흐름 추세</div>
+                  <div class="text-[11px] font-bold text-slate-200 mt-0.5 truncate">${flowTrend}</div>
+                </div>
+              </div>
+            </div>`;
+        };
+
+        const extractRotList = (q, side) => {
+          const directKeys = side === 'home'
+            ? ['home_rotation', 'home_players', 'home_rotations', 'home_scorers', 'home_roster', 'home_lineup', 'home_rot']
+            : ['away_rotation', 'away_players', 'away_rotations', 'away_scorers', 'away_roster', 'away_lineup', 'away_rot'];
+          for (const k of directKeys) {
+            if (Array.isArray(q[k]) && q[k].length) return { type: 'rot', items: q[k] };
           }
-          if (p.close_game_dir === '우세확신') {
-            return `${favName} ${absPm}점 차 근소 우세 예상이며, 박빙 3대 전술에서도 ${favName} 우세가 뒷받침됩니다.`;
+          for (const k of Object.keys(q || {})) {
+            if (k.toLowerCase().includes(side) && /(rot|play|scor|rost|line|unit)/i.test(k) && Array.isArray(q[k]) && q[k].length) {
+              return { type: 'rot', items: q[k] };
+            }
           }
-          if (p.signal_grade === 'YELLOW') {
-            return `${favName} ${absPm}점 차 우세 예상이나, 일부 변동 요인이 포착되어 주의가 필요한 구도입니다.`;
+          const zones = side === 'home' ? q.home_zones : q.away_zones;
+          if (Array.isArray(zones) && zones.length) {
+            return { type: 'zone', items: zones };
           }
-          return `${favName} ${absPm}점 차 우세 예상이며, 특이 변수 없는 안정적인 구도입니다.`;
+          return { type: 'empty', items: [] };
+        };
+
+        const renderCourtSVG = (gid, homeShort, awayShort, homeTokenBg, awayTokenBg, q, qIdx, accentHex, homeAdv) => {
+          const POS = ['PG', 'SG', 'SF', 'PF', 'C'];
+          const FORMATIONS = [
+            { h: [[136,90],[104,40],[102,140],[62,88],[52,110]], a: [[156,92],[122,54],[120,128],[82,90],[72,108]] },
+            { h: [[146,88],[106,40],[104,142],[68,96],[56,76]], a: [[164,88],[122,54],[120,130],[84,96],[72,80]] },
+            { h: [[134,90],[100,42],[102,138],[64,84],[54,108]], a: [[154,92],[120,56],[118,126],[82,88],[72,106]] },
+            { h: [[140,92],[118,44],[98,138],[58,86],[52,108]], a: [[160,94],[134,56],[116,126],[76,88],[72,108]] }
+          ];
+          const fm = FORMATIONS[qIdx % FORMATIONS.length];
+          const domZones = (homeAdv ? (q.home_zones || q.away_zones) : (q.away_zones || q.home_zones)) || [];
+          const topZone = domZones.length
+            ? [...domZones].sort((a, b) => Number(b.pts || b.share_pct || 0) - Number(a.pts || a.share_pct || 0))[0]
+            : null;
+
+          let hzX = 64, hzY = 88;
+          if (topZone) {
+            const zKey = String(topZone.zone || '').toLowerCase();
+            if (zKey === 'paint') { hzX = 56; hzY = 90; }
+            else if (zKey === 'corner3') { hzX = 46; hzY = 30; }
+            else if (zKey === 'wing3') { hzX = 104; hzY = 44; }
+            else if (zKey === 'mid') { hzX = 96; hzY = 114; }
+            else if (zKey === 'transition') { hzX = 128; hzY = 90; }
+            else if (topZone.x != null && topZone.y != null) {
+              hzX = Math.max(30, Math.min(155, 22 + (100 - Number(topZone.y)) * 1.35));
+              hzY = Math.max(26, Math.min(154, 18 + Number(topZone.x) * 1.44));
+            }
+          }
+          if (!homeAdv) hzX = 340 - hzX;
+          const startX = homeAdv ? 142 : 198;
+          const startY = 90;
+          const ctrlX = (startX + hzX) / 2;
+          const ctrlY = Math.max(24, Math.min(156, (startY + hzY) / 2 - 22));
+          const arrowPath = `M ${startX} ${startY} Q ${ctrlX.toFixed(0)} ${ctrlY.toFixed(0)} ${hzX.toFixed(0)} ${hzY.toFixed(0)}`;
+          const safeId = String(gid).replace(/[^a-zA-Z0-9_-]/g, '');
+
+          const homePos = homeAdv ? fm.h : fm.a.map(([x, y]) => [340 - x, y]);
+          const awayPos = homeAdv ? fm.a : fm.h.map(([x, y]) => [340 - x, y]);
+
+          const hTokens = homePos.map((pos, i) => `
+            <g class="pv-court-token" style="transform: translate(${pos[0]}px, ${pos[1]}px);">
+              <circle r="9.2" fill="${homeTokenBg}" stroke="#ffffff" stroke-width="1.3"/>
+              <text y="2.8" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="800">${POS[i]}</text>
+            </g>`).join('');
+          const aTokens = awayPos.map((pos, i) => `
+            <g class="pv-court-token" style="transform: translate(${pos[0]}px, ${pos[1]}px);">
+              <circle r="8.6" fill="${awayTokenBg}" stroke="#cbd5e1" stroke-width="1.1"/>
+              <text y="2.8" text-anchor="middle" fill="#f8fafc" font-size="6.2" font-weight="700">${POS[i]}</text>
+            </g>`).join('');
+
+          return `
+            <svg viewBox="0 0 340 180" class="w-full h-auto block rounded-lg">
+              <defs>
+                <radialGradient id="hz-${safeId}-${qIdx}" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="${accentHex}" stop-opacity="0.46"/>
+                  <stop offset="100%" stop-color="${accentHex}" stop-opacity="0"/>
+                </radialGradient>
+                <marker id="ar-${safeId}-${qIdx}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="${accentHex}"/>
+                </marker>
+              </defs>
+              <rect x="6" y="6" width="328" height="168" rx="8" fill="#0d1524" stroke="#334155" stroke-width="1.4"/>
+              <line x1="170" y1="6" x2="170" y2="174" stroke="#334155" stroke-width="1.1"/>
+              <circle cx="170" cy="90" r="22" fill="none" stroke="#334155" stroke-width="1.1"/>
+              <circle cx="170" cy="90" r="2.5" fill="#475569"/>
+              <rect x="6" y="60" width="56" height="60" fill="#131e33" stroke="#334155" stroke-width="1.1"/>
+              <circle cx="62" cy="90" r="18" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M 6 26 L 38 26 A 68 68 0 0 1 38 154 L 6 154" fill="none" stroke="#334155" stroke-width="1.1"/>
+              <circle cx="20" cy="90" r="4" fill="none" stroke="#64748b" stroke-width="1.2"/>
+              <rect x="278" y="60" width="56" height="60" fill="#131e33" stroke="#334155" stroke-width="1.1"/>
+              <circle cx="278" cy="90" r="18" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M 334 26 L 302 26 A 68 68 0 0 0 302 154 L 334 154" fill="none" stroke="#334155" stroke-width="1.1"/>
+              <circle cx="320" cy="90" r="4" fill="none" stroke="#64748b" stroke-width="1.2"/>
+              <circle cx="${hzX.toFixed(0)}" cy="${hzY.toFixed(0)}" r="30" fill="url(#hz-${safeId}-${qIdx})"/>
+              <path d="${arrowPath}" fill="none" stroke="${accentHex}" stroke-width="2" class="pv-tactical-arrow" marker-end="url(#ar-${safeId}-${qIdx})"/>
+              ${aTokens}
+              ${hTokens}
+              <g class="pv-court-ball" style="transform: translate(${(hzX + 10).toFixed(0)}px, ${(hzY - 9).toFixed(0)}px);">
+                <circle r="4.2" fill="#f59e0b" stroke="#0b0f18" stroke-width="1.1"/>
+              </g>
+              <g transform="translate(14, 165)">
+                <circle cx="4" cy="0" r="3.5" fill="${homeTokenBg}"/>
+                <text x="11" y="2.8" fill="#e2e8f0" font-size="7.5" font-weight="700">${pvEsc(homeShort)}</text>
+                <circle cx="72" cy="0" r="3.5" fill="${awayTokenBg}"/>
+                <text x="79" y="2.8" fill="#94a3b8" font-size="7.5" font-weight="700">${pvEsc(awayShort)}</text>
+                ${topZone && topZone.label ? `<text x="312" y="2.8" text-anchor="end" fill="#cbd5e1" font-size="7.2" font-weight="700">핵심 공략: ${pvEsc(topZone.label)}</text>` : ''}
+              </g>
+            </svg>`;
+        };
+
+        const renderRotBox = (shortName, totalPts, extracted, isFav, accentTextCls) => {
+          const rows = (extracted.items || []).slice(0, 5).map(it => {
+            const label = it.name || it.player_name || it.player || it.unit || it.label || '로테이션';
+            const sub = it.mins != null ? String(it.mins)
+              : it.minutes != null ? `${it.minutes}분`
+              : it.est_min != null ? `${it.est_min}분`
+              : it.min != null ? `${it.min}분`
+              : it.share_pct != null ? `비중 ${Number(it.share_pct).toFixed(0)}%`
+              : (it.role || it.pos || '');
+            const rawPts = it.pts != null ? it.pts : (it.points != null ? it.points : (it.est_pts != null ? it.est_pts : (it.score != null ? it.score : 0)));
+            const pts = Math.round(Number(rawPts));
+            return `
+              <div class="flex items-center justify-between gap-1.5 text-[10.5px]">
+                <div class="min-w-0">
+                  <div class="text-slate-200 font-semibold truncate">${pvEsc(label)}</div>
+                  ${sub ? `<div class="text-[9.5px] text-slate-500">${pvEsc(sub)}</div>` : ''}
+                </div>
+                <span class="px-1.5 py-0.5 rounded bg-[#141b2b] border border-white/[0.06] text-[10.5px] font-bold text-slate-100 tabular-nums shrink-0">+${pts}</span>
+              </div>`;
+          }).join('');
+          return `
+            <div class="rounded-xl bg-[#0b0f18] border border-white/[0.07] p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-1 pb-1 border-b border-white/[0.06]">
+                <span class="text-[11px] font-extrabold ${isFav ? accentTextCls : 'text-slate-300'} truncate">${pvEsc(shortName)}</span>
+                <span class="text-[11px] font-extrabold text-white tabular-nums shrink-0">${totalPts}점</span>
+              </div>
+              <div class="space-y-1.5">${rows || '<div class="text-[10px] text-slate-500 py-1">산출 내역 반영 중</div>'}</div>
+            </div>`;
+        };
+
+        const renderCard = (p) => {
+          const gid = p.game_key;
+          const isOpen = !!state.previewOpenMap[gid];
+          const isSwitch = String(p.verdict_type || '').toUpperCase() === 'SWITCH';
+          const homeCode = pvCode(p.home_team_code);
+          const awayCode = pvCode(p.away_team_code);
+          const homeFull = p.home_team_name_ko || homeCode;
+          const awayFull = p.away_team_name_ko || awayCode;
+          const homeShort = pvShort(homeFull, homeCode);
+          const awayShort = pvShort(awayFull, awayCode);
+          const homeBg = pvColor(homeCode, true);
+          const awayBg = pvColor(awayCode, false);
+
+          const baseH = Number(p.base_home_score || 0);
+          const baseA = Number(p.base_away_score || 0);
+          const finalH = Math.round(Number(p.final_home_score || 0));
+          const finalA = Math.round(Number(p.final_away_score || 0));
+          const baseDiffAbs = Math.abs(Number(p.base_diff != null ? p.base_diff : (baseH - baseA))).toFixed(1);
+
+          const homeFinalFav = p.final_fav_team ? (pvCode(p.final_fav_team) === homeCode) : (finalH >= finalA);
+          const homeBaseFav = p.base_fav_team ? (pvCode(p.base_fav_team) === homeCode) : (baseH >= baseA);
+          const favShort = homeFinalFav ? homeShort : awayShort;
+          const baseFavShort = homeBaseFav ? homeShort : awayShort;
+
+          const rawHPct = Number(p.home_win_prob != null ? p.home_win_prob : (homeFinalFav ? 62 : 38));
+          const homePct = Math.max(8, Math.min(92, Math.round(rawHPct)));
+          const awayPct = 100 - homePct;
+
+          const theme = isSwitch ? {
+            text: 'text-[#fda4af]',
+            statusPill: 'bg-[#f43f5e]/15 text-[#fda4af] border-[#f43f5e]/35',
+            barGrad: 'linear-gradient(90deg, #be123c 0%, #e11d48 55%, #f43f5e 100%)',
+            accentHex: '#f43f5e',
+            borderL: 'border-l-[#f43f5e]',
+            alertLabel: '이변 경보',
+            statusLabel: '우세 전환'
+          } : {
+            text: 'text-[#93c5fd]',
+            statusPill: 'bg-[#3b82f6]/15 text-[#93c5fd] border-[#3b82f6]/35',
+            barGrad: 'linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%)',
+            accentHex: '#3b82f6',
+            borderL: 'border-l-[#3b82f6]',
+            alertLabel: p.is_close_game ? '박빙 주의' : '우세 안정',
+            statusLabel: '우세 유지'
+          };
+          const slateGrad = 'linear-gradient(90deg, #2b3447 0%, #374258 100%)';
+
+          const rawQs = Array.isArray(p.quarter_breakdown) ? p.quarter_breakdown : [];
+          let rH = 0, rA = 0;
+          const quarters = rawQs.map((q, idx) => {
+            const qH = Math.round(Number(q.home_pts != null ? q.home_pts : (q.qH || 0)));
+            const qA = Math.round(Number(q.away_pts != null ? q.away_pts : (q.qA || 0)));
+            rH += qH; rA += qA;
+            return {
+              ...q,
+              label: q.label || `${idx + 1}쿼터`,
+              qH, qA,
+              cumH: q.cum_home != null ? Math.round(Number(q.cum_home)) : rH,
+              cumA: q.cum_away != null ? Math.round(Number(q.cum_away)) : rA,
+              note: q.pace_note || q.note || q.tactical_note || ''
+            };
+          });
+          const qIdx = Math.min(Math.max(0, state.previewQuarterMap[gid] || 0), Math.max(0, quarters.length - 1));
+          const curQ = quarters[qIdx] || null;
+          const cumText = curQ
+            ? (qIdx === quarters.length - 1 ? `최종 ${curQ.cumH} : ${curQ.cumA}` : `${curQ.label} 누적 ${curQ.cumH} : ${curQ.cumA}`)
+            : `최종 ${finalH} : ${finalA}`;
+
+          const shiftBanner = isSwitch ? (homeFinalFav ? `
+            <div class="rounded-xl bg-[#141925] border border-white/[0.08] px-3 py-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div class="min-w-0">
+                <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#0e131e] border border-[#f43f5e]/35">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#f43f5e] shrink-0"></span>
+                  <span class="text-[11.5px] font-extrabold text-[#fda4af] leading-tight">${pvEsc(homeShort)} 승리 유력</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-center -space-x-1 px-0.5" aria-hidden="true">
+                <svg class="w-5 h-5 pv-arrow-l-lg" fill="none" stroke="#e11d48" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                <svg class="w-4 h-4 pv-arrow-l-md" fill="none" stroke="#f43f5e" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                <svg class="w-3 h-3 pv-arrow-l-sm" fill="none" stroke="#fb7185" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+              <div class="text-right min-w-0">
+                <span class="text-[10.5px] font-semibold text-slate-400 leading-tight block">${pvEsc(baseFavShort)} 기본 우세 (+${baseDiffAbs})</span>
+              </div>
+            </div>` : `
+            <div class="rounded-xl bg-[#141925] border border-white/[0.08] px-3 py-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div class="text-left min-w-0">
+                <span class="text-[10.5px] font-semibold text-slate-400 leading-tight block">${pvEsc(baseFavShort)} 기본 우세 (+${baseDiffAbs})</span>
+              </div>
+              <div class="flex items-center justify-center -space-x-1 px-0.5" aria-hidden="true">
+                <svg class="w-3 h-3 pv-arrow-r-sm" fill="none" stroke="#fb7185" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                <svg class="w-4 h-4 pv-arrow-r-md" fill="none" stroke="#f43f5e" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                <svg class="w-5 h-5 pv-arrow-r-lg" fill="none" stroke="#e11d48" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="text-right min-w-0">
+                <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#0e131e] border border-[#f43f5e]/35">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#f43f5e] shrink-0"></span>
+                  <span class="text-[11.5px] font-extrabold text-[#fda4af] leading-tight">${pvEsc(awayShort)} 승리 유력</span>
+                </div>
+              </div>
+            </div>`) : `
+            <div class="rounded-xl bg-[#141925] border border-[#3b82f6]/25 px-3.5 py-3 flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0"></span>
+                <span class="text-[12px] font-extrabold text-[#93c5fd] truncate">${pvEsc(favShort)} 승리 유력 · 우세 유지</span>
+              </div>
+              <span class="text-[10.5px] font-semibold text-slate-400 shrink-0">1차 우세 (+${baseDiffAbs}) 유지</span>
+            </div>`;
+
+          const tipStr = p.tipoff_kst ? `${String(p.tipoff_kst).slice(0, 5)} 팁오프` : '팁오프 예정';
+
+          return `
+            <article class="rounded-2xl bg-[#0d111b] border ${isOpen ? 'border-white/[0.14]' : 'border-white/[0.08]'} overflow-hidden transition-colors">
+              <button type="button" data-pv-toggle="${pvEsc(gid)}" class="w-full text-left px-3.5 py-3.5 hover:bg-white/[0.02] transition-colors cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10.5px] font-bold text-slate-400 tabular-nums">${pvEsc(tipStr)}</span>
+                    <span class="inline-flex items-center gap-1 text-[10.5px] font-bold ${isSwitch ? 'text-[#fda4af]' : 'text-[#93c5fd]'}">
+                      ${alertIconSVG(isSwitch)}
+                      <span>${theme.alertLabel}</span>
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${theme.statusPill}">${theme.statusLabel}</span>
+                    <svg class="w-4 h-4 text-slate-400 pv-chevron ${isOpen ? 'pv-chevron-open' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="pv-grid-matchup gap-1">
+                  <div class="flex flex-col items-center text-center min-w-0">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-black text-white border border-white/15 shadow-inner" style="background:${homeBg};">${pvEsc(homeCode)}</div>
+                    <span class="mt-1.5 text-[9px] font-bold tracking-wider text-slate-500">HOME</span>
+                    <span class="text-[12px] font-extrabold text-white leading-tight truncate max-w-full px-0.5">${pvEsc(homeFull)}</span>
+                    <span class="mt-1 text-[15px] font-extrabold text-slate-300 tabular-nums">${baseH.toFixed(1)}</span>
+                  </div>
+                  <div class="flex flex-col items-center justify-center text-center">
+                    <span class="text-[10px] font-black tracking-widest text-slate-500">VS</span>
+                    <span class="mt-5 px-2 py-0.5 rounded-full bg-[#151b29] border border-white/[0.08] text-[9.5px] font-bold text-slate-400 whitespace-nowrap">1차 기본 예상</span>
+                  </div>
+                  <div class="flex flex-col items-center text-center min-w-0">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-black text-white border border-white/15 shadow-inner" style="background:${awayBg};">${pvEsc(awayCode)}</div>
+                    <span class="mt-1.5 text-[9px] font-bold tracking-wider text-slate-500">AWAY</span>
+                    <span class="text-[12px] font-extrabold text-white leading-tight truncate max-w-full px-0.5">${pvEsc(awayFull)}</span>
+                    <span class="mt-1 text-[15px] font-extrabold text-slate-300 tabular-nums">${baseA.toFixed(1)}</span>
+                  </div>
+                </div>
+              </button>
+
+              ${isOpen ? `
+                <div class="border-t border-white/[0.08] px-3.5 py-4 space-y-4 bg-[#10141f]">
+                  <section class="space-y-2.5">
+                    <div class="pv-grid-matchup gap-1 py-1.5">
+                      <div class="text-center text-3xl font-black tracking-tight tabular-nums ${homeFinalFav ? theme.text : 'text-[#94a3b8]'}">${finalH}</div>
+                      <div class="flex justify-center">
+                        <span class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold tracking-wide border ${theme.statusPill} whitespace-nowrap">최종 예상</span>
+                      </div>
+                      <div class="text-center text-3xl font-black tracking-tight tabular-nums ${!homeFinalFav ? theme.text : 'text-[#94a3b8]'}">${finalA}</div>
+                    </div>
+                    ${shiftBanner}
+                    <div class="space-y-1.5 pt-0.5">
+                      <div class="text-[11.5px] font-bold text-slate-200 px-0.5">최종 판도 · ${pvEsc(favShort)} ${theme.statusLabel}</div>
+                      <div class="w-full h-[30px] rounded-lg overflow-hidden flex border border-white/[0.08]">
+                        <div class="h-full flex items-center justify-center text-[11px] font-extrabold text-white tabular-nums px-1.5 whitespace-nowrap overflow-hidden"
+                          style="width:${homePct}%; background:${homeFinalFav ? theme.barGrad : slateGrad};">
+                          ${pvEsc(homeShort)} ${homePct}%
+                        </div>
+                        <div class="flex-1 h-full flex items-center justify-center text-[11px] font-extrabold text-[#e2e8f0] tabular-nums px-1.5 whitespace-nowrap overflow-hidden"
+                          style="background:${!homeFinalFav ? theme.barGrad : slateGrad};">
+                          ${pvEsc(awayShort)} ${awayPct}%
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="rounded-xl bg-[#121723] border border-white/[0.08] p-3.5 space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-[11.5px]">
+                      ${alertIconSVG(isSwitch)}
+                      <span class="font-bold ${isSwitch ? 'text-[#fda4af]' : 'text-[#93c5fd]'}">${pvEsc(p.tactical_headline || theme.alertLabel)}</span>
+                    </div>
+                    <p class="text-[12px] text-slate-200 leading-[1.65] break-keep">${pvEsc(p.tactical_briefing || p.swing_summary || '')}</p>
+                    ${(p.home_watchpoint || p.away_watchpoint) ? `
+                      <div class="pt-1.5 grid grid-cols-1 gap-1 text-[11px] text-slate-300 border-t border-white/[0.06]">
+                        ${p.home_watchpoint ? `<div><span class="font-bold text-white">${pvEsc(homeShort)}:</span> ${pvEsc(p.home_watchpoint)}</div>` : ''}
+                        ${p.away_watchpoint ? `<div><span class="font-bold text-white">${pvEsc(awayShort)}:</span> ${pvEsc(p.away_watchpoint)}</div>` : ''}
+                      </div>` : ''}
+                  </section>
+
+                  <section class="space-y-2.5">
+                    <div class="flex items-baseline justify-between gap-2 px-0.5">
+                      <h3 class="text-[13px] font-extrabold text-white">분석 보충 팁 · 팀 흐름</h3>
+                      <span class="text-[10px] font-medium text-slate-400">최근 10경기 경기력 추세 (구간 밴드)</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[9.5px] text-slate-400 px-0.5">
+                      <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2 rounded-[2px] bg-[#3b82f6]/35 inline-block"></span>평소 경기력 범위</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-2.5 border-t border-dashed border-slate-400 inline-block"></span>기준점</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-2.5 h-[2px] bg-white inline-block"></span>최근 추세</span>
+                    </div>
+                    <div class="space-y-2">
+                      ${renderFlowCard(homeCode, homeFull, homeBg, p.home_flow_snapshot)}
+                      ${renderFlowCard(awayCode, awayFull, awayBg, p.away_flow_snapshot)}
+                    </div>
+                  </section>
+
+                  ${curQ ? `
+                  <section class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 px-0.5">
+                      <h3 class="text-[13px] font-extrabold text-white">최종 판도 · 쿼터별 전개</h3>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold text-slate-300 bg-[#0b0f18] border border-white/[0.08]">로테이션 득점 산출</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#090c14] border border-white/[0.07]">
+                      ${quarters.map((qt, i) => `
+                        <button type="button" data-pv-q-game="${pvEsc(gid)}" data-pv-q-idx="${i}"
+                          class="py-1.5 rounded-lg text-[11px] transition-all cursor-pointer ${i === qIdx
+                            ? 'bg-[#1a2234] text-white font-extrabold border border-white/[0.12] shadow-sm'
+                            : 'text-slate-400 font-semibold hover:text-slate-200 border border-transparent'}">
+                          ${pvEsc(qt.label)}
+                        </button>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="rounded-xl bg-[#0b0f18] border border-white/[0.07] px-3 py-2">
+                        <div class="text-[9.5px] font-semibold text-slate-400">선택 쿼터 단독 득점</div>
+                        <div class="text-[13px] font-extrabold text-white tabular-nums mt-0.5">${pvEsc(curQ.label)} · ${curQ.qH} : ${curQ.qA}</div>
+                      </div>
+                      <div class="rounded-xl bg-[#0b0f18] border border-white/[0.07] px-3 py-2">
+                        <div class="text-[9.5px] font-semibold ${theme.text}">해당 쿼터 종료 누적</div>
+                        <div class="text-[13px] font-extrabold text-slate-100 tabular-nums mt-0.5">${pvEsc(cumText)}</div>
+                      </div>
+                    </div>
+                    <div class="rounded-xl overflow-hidden border border-white/[0.08] bg-[#0a0f1a] p-1.5">
+                      ${renderCourtSVG(gid, homeShort, awayShort, homeFinalFav ? theme.accentHex : '#475569', !homeFinalFav ? theme.accentHex : '#475569', curQ, qIdx, theme.accentHex, curQ.qH >= curQ.qA)}
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between px-0.5">
+                        <span class="text-[11px] font-bold text-slate-200">로테이션 · 구역별 득점 산출 내역</span>
+                        <span class="text-[9.5px] font-medium text-slate-500">12분 로테이션 합산</span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2">
+                        ${renderRotBox(homeShort, curQ.qH, extractRotList(curQ, 'home'), homeFinalFav, theme.text)}
+                        ${renderRotBox(awayShort, curQ.qA, extractRotList(curQ, 'away'), !homeFinalFav, theme.text)}
+                      </div>
+                    </div>
+                    ${curQ.note ? `
+                    <div class="rounded-xl bg-[#0b0f18] border-l-2 ${theme.borderL} border border-white/[0.07] px-3.5 py-2.5 space-y-1">
+                      <div class="text-[10.5px] font-bold ${theme.text}">쿼터 핵심 전술 포인트</div>
+                      <p class="text-[11.5px] text-slate-200 leading-relaxed break-keep">${pvEsc(curQ.note)}</p>
+                    </div>` : ''}
+                  </section>` : ''}
+                </div>
+              ` : ''}
+            </article>`;
         };
 
         container.innerHTML = `
-          <div class="animate-view space-y-3">
-            <!-- 단일 날짜 바 -->
-            <div class="flex items-center justify-between bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
-              <button id="prev-date-back-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${hasOlder ? '' : 'opacity-30 pointer-events-none'}" title="이전 경기 프리뷰 보기">&lsaquo;</button>
-              <div class="text-center min-w-0 px-2">
-                <div class="text-[13.5px] font-extrabold text-white flex items-center justify-center gap-1.5">
-                  <span>${dateTitle}</span>
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${curDatePos === 0 ? 'bg-[#d4af37]/20 text-[#ead5a3]' : 'bg-white/10 text-[#9ca3af]'}">${curDatePos === 0 ? '예정' : '지난 기록'}</span>
-                </div>
-                <div class="text-[10px] text-[#8e8e93] font-medium mt-0.5">${dateSub}</div>
+          <div class="animate-view space-y-3 pb-4">
+            <div class="rounded-2xl bg-[#10141e] border border-white/[0.08] px-2.5 py-2 flex items-center justify-between gap-2">
+              <button id="prev-date-back-btn" type="button" class="px-2.5 h-8 rounded-full bg-[#171d2b] border border-white/[0.08] flex items-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer shrink-0 ${hasOlder ? '' : 'opacity-35 pointer-events-none'}">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                <span>전일</span>
+              </button>
+              <div class="text-center min-w-0">
+                <div class="text-[13px] font-extrabold text-white tracking-tight truncate">${pvEsc(dateTitle)}</div>
+                <div class="text-[10px] text-slate-400 font-medium truncate mt-0.5">${pvEsc(dateSub)}</div>
               </div>
-              <button id="prev-date-next-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${hasNewer ? '' : 'opacity-30 pointer-events-none'}" title="다가올 경기 프리뷰 보기">&rsaquo;</button>
+              <button id="prev-date-next-btn" type="button" class="px-2.5 h-8 rounded-full bg-[#171d2b] border border-white/[0.08] flex items-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer shrink-0 ${hasNewer ? '' : 'opacity-35 pointer-events-none'}">
+                <span>내일</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
             </div>
 
-            <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-[13.5px] font-black text-white flex items-center gap-1.5">
-                  <span>전술 프리뷰 브리핑</span>
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45">PREMIUM</span>
-                </div>
-                <button id="preview-refresh-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-[#e5e7eb] hover:text-white cursor-pointer shrink-0">↻ 새로고침</button>
+            <div class="px-3 py-2 rounded-xl bg-[#0a0d15] border border-white/[0.07] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[13px] font-extrabold text-white tracking-tight">전술 프리뷰</span>
+                <span class="px-1.5 py-[2px] rounded text-[8.5px] font-extrabold tracking-wider bg-[#d4af37]/15 text-[#f5df98] border border-[#d4af37]/30 leading-none">PREMIUM</span>
               </div>
-
-              <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="bg-[#181217] border border-[#ef4444]/30 rounded-xl py-1.5">
-                  <div class="text-[9.5px] text-[#fca5a5] font-bold">🔴 빨간불</div>
-                  <div class="text-[15px] font-black text-[#f87171] tabular-nums">${redCnt}경기</div>
-                </div>
-                <div class="bg-[#171612] border border-[#eab308]/30 rounded-xl py-1.5">
-                  <div class="text-[9.5px] text-[#fde047] font-bold">🟡 노란불</div>
-                  <div class="text-[15px] font-black text-[#facc15] tabular-nums">${yelCnt}경기</div>
-                </div>
-                <div class="bg-[#101915] border border-[#30d158]/30 rounded-xl py-1.5">
-                  <div class="text-[9.5px] text-[#86efac] font-bold">🟢 초록불</div>
-                  <div class="text-[15px] font-black text-[#4ade80] tabular-nums">${grnCnt}경기</div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-1.5">
-                ${[['ALL','전체 보기'],['RED','🔴 경보·주의'],['CLOSE','⚡ 박빙 전술']].map(([k, lbl]) => `
-                  <button type="button" data-pfilter="${k}" class="prev-filter-btn py-1.5 rounded-xl text-[10.5px] font-extrabold border cursor-pointer ${state.previewFilter === k ? 'bg-[#d4af37] text-black border-[#f5df98]' : 'bg-[#141822] text-[#9ca3af] border-white/10'}">${lbl}</button>
-                `).join('')}
+              <div class="flex items-center gap-2.5 text-[11px] font-semibold shrink-0">
+                <span class="inline-flex items-center gap-1 text-slate-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#f43f5e]"></span>
+                  <span>우세 전환 <strong class="text-[#fda4af] tabular-nums">${switchCnt}경기</strong></span>
+                </span>
+                <span class="inline-flex items-center gap-1 text-slate-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"></span>
+                  <span>우세 유지 <strong class="text-[#93c5fd] tabular-nums">${holdCnt}경기</strong></span>
+                </span>
+                <button id="prev-refresh-btn" type="button" title="새로고침" class="p-1 rounded-lg bg-[#141a27] border border-white/[0.08] text-slate-400 hover:text-white cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
               </div>
             </div>
 
             <div class="space-y-3">
-              ${filtered.length ? filtered.map(p => {
-                const hM = getTeamMeta(p.home_team_code);
-                const aM = getTeamMeta(p.away_team_code);
-                const favM = getTeamMeta(p.fav_team_code);
-                const oppCode = shortCode(p.fav_team_code) === shortCode(p.home_team_code) ? p.away_team_code : p.home_team_code;
-                const oppM = getTeamMeta(oppCode);
-                const pm = Number(p.pred_margin || 0);
-                const absPm = Math.abs(pm).toFixed(1);
-                const borderCls = p.signal_grade === 'RED' ? 'border-[#ef4444]/45' : p.signal_grade === 'YELLOW' ? 'border-[#eab308]/40' : 'border-white/[0.09]';
-                const closeCls = p.close_game_dir === '열세전환'
-                  ? 'bg-[#ef4444]/10 border-[#ef4444]/35 text-[#fca5a5]'
-                  : p.close_game_dir === '우세확신'
-                    ? 'bg-[#30d158]/10 border-[#30d158]/35 text-[#86efac]'
-                    : 'bg-[#eab308]/10 border-[#eab308]/30 text-[#fde047]';
-                const reasons = String(p.signal_reasons || '특이 변수 없음')
-                  .split(' + ')
-                  .map(s => s.trim())
-                  .filter(Boolean);
-                const predDesc = buildPredSummary(p, favM.name, oppM.name, absPm);
-                return `
-                  <div class="bg-gradient-to-b from-[#131620] to-[#0b0d13] border ${borderCls} rounded-2xl p-4 space-y-3">
-                    <!-- 1단: 상단 중앙 경광등 + 중앙 팀명 -->
-                    <div class="text-center space-y-2 pt-0.5">
-                      <div>${sirenBeacon(p.signal_grade, p.risk_score)}</div>
-                      <div class="text-[15px] font-black text-white leading-snug break-keep">
-                        ${hM.name} <span class="text-[11px] font-bold text-[#6b7280]">(홈)</span> vs ${aM.name}
-                      </div>
-                    </div>
-
-                    <!-- 2단: 경기 예상 (풀어쓴 설명) -->
-                    <div class="bg-[#141824] border border-white/[0.07] rounded-xl px-3 py-2.5 space-y-1">
-                      <div class="text-[10.5px] font-extrabold text-[#ead5a3]">경기 예상</div>
-                      <p class="text-[12px] font-bold text-white leading-relaxed break-keep text-left">${predDesc}</p>
-                    </div>
-
-                    <!-- 3단: 핵심 변수 -->
-                    <div class="bg-[#0c0f17] border border-white/[0.06] rounded-xl px-3 py-2.5 space-y-1.5">
-                      <div class="text-[10.5px] font-extrabold text-[#60a5fa]">핵심 변수</div>
-                      <div class="space-y-1 text-[11.5px] text-[#d1d5db] leading-relaxed break-keep">
-                        ${reasons.map(r => `<div class="flex items-start gap-1.5"><span class="text-[#6b7280] shrink-0">•</span><span>${r}</span></div>`).join('')}
-                      </div>
-                    </div>
-
-                    <!-- 4단: 박빙 3대 전술 (해당 경기만) -->
-                    ${p.is_close_game && p.close_game_call ? `
-                      <div class="border ${closeCls} rounded-xl px-3 py-2.5 space-y-1">
-                        <div class="text-[10.5px] font-extrabold opacity-90">⚡ 박빙 3대 전술 (실책·수비·자유투)</div>
-                        <div class="text-[12px] font-black leading-snug break-keep">${p.close_game_call}</div>
-                      </div>` : ''}
-
-                    <!-- 5단: 한 줄 읽기 -->
-                    <div class="bg-white/[0.03] border border-white/[0.07] rounded-xl px-3 py-2.5 space-y-1.5">
-                      <div class="inline-block px-2 py-0.5 rounded bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10px] font-extrabold text-[#ead5a3]">한 줄 읽기</div>
-                      <p class="text-[12px] text-[#e5e7eb] leading-relaxed break-keep text-left">${p.summary_text || ''}</p>
-                    </div>
-                  </div>`;
-              }).join('') : `
-                <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-7 text-center space-y-2">
-                  <div class="text-[12.5px] font-bold text-white">표시할 프리뷰 경기가 없습니다</div>
-                  <div class="text-[11px] text-[#8e8e93]">상단 ↻ 새로고침 버튼을 눌러 주세요.</div>
+              ${dayPrevs.length ? dayPrevs.map(renderCard).join('') : `
+                <div class="rounded-2xl bg-[#0e121b] border border-white/[0.08] px-5 py-12 text-center space-y-2">
+                  <div class="text-[13.5px] font-extrabold text-white">${state.previewLoading ? '전술 프리뷰를 불러오는 중...' : '표시할 전술 프리뷰가 없습니다'}</div>
+                  <p class="text-[11.5px] text-slate-400">잠시 후 오른쪽 새로고침 버튼을 눌러주세요.</p>
                 </div>`}
             </div>
           </div>`;
 
         const backBtn = document.getElementById('prev-date-back-btn');
-        if (backBtn) backBtn.onclick = () => {
-          if (curDatePos < dates.length - 1) {
-            state.previewDate = dates[curDatePos + 1];
-            renderCurrentView();
-          }
-        };
+        if (backBtn && hasOlder) backBtn.onclick = () => { state.previewDate = dates[curDatePos + 1]; renderPreviewTab(container); };
         const nextBtn = document.getElementById('prev-date-next-btn');
-        if (nextBtn) nextBtn.onclick = () => {
-          if (curDatePos > 0) {
-            state.previewDate = dates[curDatePos - 1];
-            renderCurrentView();
-          }
-        };
-        document.getElementById('preview-refresh-btn').onclick = async () => {
+        if (nextBtn && hasNewer) nextBtn.onclick = () => { state.previewDate = dates[curDatePos - 1]; renderPreviewTab(container); };
+        const refBtn = document.getElementById('prev-refresh-btn');
+        if (refBtn) refBtn.onclick = async () => {
           await loadPreviewAndGradeData();
-          showToast('프리뷰 브리핑을 새로고침했습니다.');
-          renderCurrentView();
+          if (typeof showToast === 'function') showToast('최신 전술 프리뷰 데이터를 반영했습니다');
+          if (state.activeTab === 'preview') renderPreviewTab(container);
         };
-        document.querySelectorAll('.prev-filter-btn').forEach(b => {
-          b.onclick = () => { state.previewFilter = b.dataset.pfilter; renderCurrentView(); };
+        container.querySelectorAll('[data-pv-toggle]').forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.getAttribute('data-pv-toggle');
+            state.previewOpenMap[k] = !state.previewOpenMap[k];
+            renderPreviewTab(container);
+          };
+        });
+        container.querySelectorAll('[data-pv-q-game]').forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.getAttribute('data-pv-q-game');
+            const idx = Number(btn.getAttribute('data-pv-q-idx') || 0);
+            state.previewQuarterMap[k] = idx;
+            renderPreviewTab(container);
+          };
         });
       }
 
       // =========================================================================
       // 7-2. GAME DETAIL (PRO) - 4-TIER ORDER (NO 2D COURT SIMULATION)
       // =========================================================================
-      /* === SCOPE_TEAM_MEMORY_START === */
-const TEAM_MEMORY_CACHE_KEY = 'scope_team_memory_v1';
-
-function escTeamMem(s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function indexTeamMemories(rows) {
-  const map = {};
-  if (!Array.isArray(rows)) return map;
-  for (const r of rows) {
-    if (!r || !r.team_code) continue;
-    const tc = String(r.team_code).trim().toUpperCase();
-    map[tc] = r;
-    const bare = tc.replace(/^(NBA|KBL|WKBL|BLEAGUE)_/, '');
-    if (bare) map[bare] = r;
-    if (r.team_name_ko) map[String(r.team_name_ko).trim()] = r;
-  }
-  return map;
-}
-
-function hydrateTeamMemoryCache() {
-  try {
-    if (!state.teamMemoryMap || Object.keys(state.teamMemoryMap).length === 0) {
-      const raw = localStorage.getItem(TEAM_MEMORY_CACHE_KEY);
-      if (raw) state.teamMemoryMap = indexTeamMemories(JSON.parse(raw));
-    }
-  } catch (_) {}
-}
-
-async function loadTeamMemoryData() {
-  hydrateTeamMemoryCache();
-  try {
-    const rows = await sbFetchOptional('team_memory?select=*&limit=200');
-    if (Array.isArray(rows) && rows.length > 0) {
-      state.teamMemoryMap = indexTeamMemories(rows);
-      try { localStorage.setItem(TEAM_MEMORY_CACHE_KEY, JSON.stringify(rows)); } catch (_) {}
-    }
-  } catch (e) {
-    console.warn('[TEAM_MEMORY] fetch skipped:', e);
-  }
-}
-
-function lookupTeamMemory(teamRef, meta) {
-  hydrateTeamMemoryCache();
-  const map = state.teamMemoryMap || {};
-  const cands = [];
-  const push = v => { if (v && typeof v === 'string') cands.push(v.trim()); };
-  if (typeof teamRef === 'string') push(teamRef);
-  else if (teamRef && typeof teamRef === 'object') {
-    push(teamRef.team_code); push(teamRef.code); push(teamRef.abbr);
-    push(teamRef.name_ko); push(teamRef.nameKo); push(teamRef.name);
-  }
-  if (meta && typeof meta === 'object') {
-    push(meta.team_code); push(meta.code); push(meta.abbr);
-    push(meta.name_ko); push(meta.nameKo); push(meta.name);
-    push(meta.fullName); push(meta.shortName);
-  }
-  for (const raw of cands) {
-    const u = raw.toUpperCase();
-    if (map[u]) return map[u];
-    const bare = u.replace(/^(NBA|KBL|WKBL|BLEAGUE)_/, '');
-    if (map[bare]) return map[bare];
-    if (map['NBA_' + bare]) return map['NBA_' + bare];
-    if (map[raw]) return map[raw];
-  }
-  return null;
-}
-
-function renderSingleTeamMemBox(mem, sideLabel, fallbackName) {
-  const badgeCls = sideLabel === 'HOME'
-    ? 'bg-[#0a84ff]/15 text-[#60a5fa] border-[#0a84ff]/35'
-    : 'bg-white/5 text-[#d1d5db] border-white/15';
-  if (!mem) {
-    return `
-      <div class="rounded-xl bg-white/[0.02] border border-white/10 p-3.5">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${badgeCls}">${sideLabel}</span>
-            <span class="text-[13px] font-bold text-white">${escTeamMem(fallbackName)}</span>
-          </div>
-          <span class="text-[10px] text-[#8e8e93]">학습 대기</span>
-        </div>
-        <p class="text-[11.5px] text-[#8e8e93] leading-relaxed">검수 완료된 최근 경기 영상이 누적되면 구단 전담 AI 브리핑이 자동으로 채워집니다.</p>
-      </div>`;
-  }
-  const strengths = Array.isArray(mem.verified_strengths) ? mem.verified_strengths.slice(0, 3) : [];
-  const weaknesses = Array.isArray(mem.recurring_weaknesses) ? mem.recurring_weaknesses.slice(0, 3) : [];
-  const players = Array.isArray(mem.player_eye_notes) ? mem.player_eye_notes.slice(0, 3) : [];
-  const titleName = mem.team_name_ko || fallbackName || mem.team_code;
-  const watched = Number(mem.games_watched || 0);
-  return `
-    <div class="rounded-xl bg-white/[0.025] border border-white/10 p-3.5 flex flex-col gap-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border shrink-0 ${badgeCls}">${sideLabel}</span>
-          <span class="text-[13px] font-extrabold text-white truncate">${escTeamMem(titleName)}</span>
-        </div>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#d4af37]/15 text-[#f5df98] border border-[#d4af37]/30 shrink-0">${watched}경기 누적</span>
-      </div>
-      ${mem.identity_summary ? `<p class="text-[12px] text-[#e5e7eb] leading-relaxed">${escTeamMem(mem.identity_summary)}</p>` : ''}
-      ${strengths.length ? `
-        <div>
-          <div class="text-[10px] font-bold text-[#4ade80] mb-1">확인된 강점</div>
-          <ul class="space-y-1">
-            ${strengths.map(x => `<li class="text-[11.5px] text-[#d1d5db] leading-snug flex gap-1.5"><span class="text-[#30d158] shrink-0">•</span><span>${escTeamMem(x)}</span></li>`).join('')}
-          </ul>
-        </div>` : ''}
-      ${weaknesses.length ? `
-        <div>
-          <div class="text-[10px] font-bold text-[#fca5a5] mb-1">반복 체크 약점</div>
-          <ul class="space-y-1">
-            ${weaknesses.map(x => `<li class="text-[11.5px] text-[#d1d5db] leading-snug flex gap-1.5"><span class="text-[#ef4444] shrink-0">•</span><span>${escTeamMem(x)}</span></li>`).join('')}
-          </ul>
-        </div>` : ''}
-      ${players.length ? `
-        <div>
-          <div class="text-[10px] font-bold text-[#93c5fd] mb-1">선수 실체감 메모</div>
-          <div class="flex flex-wrap gap-1.5">
-            ${players.map(x => `<span class="px-2 py-0.5 rounded-md text-[10.5px] bg-[#0a84ff]/10 text-[#bfdbfe] border border-[#0a84ff]/20 leading-snug">${escTeamMem(x)}</span>`).join('')}
-          </div>
-        </div>` : ''}
-      ${mem.next_matchup_watchpoint ? `
-        <div class="mt-auto pt-2 border-t border-white/10">
-          <div class="text-[10px] font-bold text-[#f5df98] mb-0.5">이번 경기 핵심 관전</div>
-          <p class="text-[11.5px] text-[#e5e7eb] leading-relaxed">${escTeamMem(mem.next_matchup_watchpoint)}</p>
-        </div>` : ''}
-    </div>`;
-}
-
-function renderTeamMemoryCardHTML(g, hM, aM) {
-  try {
-    const hMem = lookupTeamMemory(g && g.home, hM);
-    const aMem = lookupTeamMemory(g && g.away, aM);
-    if (!hMem && !aMem) return '';
-    const hName = (hM && (hM.name_ko || hM.name || hM.shortName)) || (g && (g.homeName || (g.home && g.home.name) || g.home)) || '홈팀';
-    const aName = (aM && (aM.name_ko || aM.name || aM.shortName)) || (g && (g.awayName || (g.away && g.away.name) || g.away)) || '원정팀';
-    return `
-      <!-- 3.5단. 구단 전담 AI 누적 스카우팅 브리핑 -->
-      <section class="rounded-2xl bg-[#14171f] border border-[#d4af37]/25 p-4 mb-3">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold tracking-wider bg-[#d4af37]/20 text-[#f5df98] border border-[#d4af37]/35">AI SCOUTING MEMORY</span>
-              <span class="text-[10.5px] text-[#8e8e93]">영상 복기 자동 누적</span>
-            </div>
-            <h3 class="text-[14px] font-extrabold text-white mt-1">구단 전담 AI 누적 브리핑</h3>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${renderSingleTeamMemBox(hMem, 'HOME', hName)}
-          ${renderSingleTeamMemBox(aMem, 'AWAY', aName)}
-        </div>
-      </section>`;
-  } catch (e) {
-    console.warn('[TEAM_MEMORY] render skipped:', e);
-    return '';
-  }
-}
-/* === SCOPE_TEAM_MEMORY_END === */
+      
 function renderGameDetail(container) {
         const g = state.games.find(x => x.id === state.selectedGameId) || state.games[0];
         const c = computeGameState(g);
@@ -2805,7 +3058,7 @@ function renderGameDetail(container) {
               </div>
             </div>
 
-            ${renderTeamMemoryCardHTML(g, hM, aM)}
+            
       <!-- 4단. 핵심 선수 출전/결장 시뮬레이션 버튼 (주전 5인 전원 + 부상자) -->
             <div id="detail-players-card" class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4">
               <div class="flex items-center justify-between mb-1">
@@ -3436,7 +3689,7 @@ function renderGameDetail(container) {
                   <div class="text-[17px] font-black text-white mt-1 tabular-nums">${dayHits}승 ${dayMiss}패 <span class="text-[#4ade80] text-[13px]">(${dayPct}%)</span></div>
                 </div>
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
-                  <div class="text-[10.5px] text-[#8e8e93]">해당일 평균 마진 오차</div>
+                  <div class="text-[10.5px] text-[#8e8e93]">해당일 평균 점수 차 오차</div>
                   <div class="text-[17px] font-black text-[#ead5a3] mt-1 tabular-nums">${dayMae}점</div>
                 </div>
               </div>
@@ -3495,7 +3748,7 @@ function renderGameDetail(container) {
               </div>
               <div class="text-right">
                 <div class="text-[14.5px] font-black text-[#4ade80] tabular-nums">승률 ${r7Pct}%</div>
-                <div class="text-[11px] text-[#8e8e93] mt-0.5">평균 마진 오차 ${r7Mae}점</div>
+                <div class="text-[11px] text-[#8e8e93] mt-0.5">평균 점수 차 오차 ${r7Mae}점</div>
               </div>
             </div>
           </div>`;
@@ -3630,7 +3883,7 @@ function renderGameDetail(container) {
           options: [
             { lbl: '7일 이내 전액 환불 기준', ans: '결제일로부터 7일 이내에 유료 기능을 이용하지 않으신 경우 100% 전액 환불 처리됩니다.' },
             { lbl: '중도 해지 및 일할 환불', ans: '정기구독은 다음 결제일 24시간 전까지 언제든 해지 가능하며, 이용 후 중도 해지 시 전자상거래법 기준 일할 공제 후 잔액이 환불됩니다.' },
-            { lbl: '4단계 요금제 안내', ans: 'FREE(하루 2경기 무료) · BASIC(월 3,900원 전 경기) · PRO(월 7,900원 상세/선수조정/팀흐름) · PREMIUM(월 12,900원 전술 프리뷰/라이브랩)으로 구성되어 있습니다.' }
+            { lbl: '4단계 요금제 안내', ans: 'FREE(하루 2경기 무료) · BASIC(월 3,900원 전 경기) · PRO(월 7,900원 상세/선수조정/팀흐름) · PREMIUM(월 12,900원 전술 프리뷰/쿼터별 2D 전개)으로 구성되어 있습니다.' }
           ]
         },
         data: {
