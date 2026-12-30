@@ -598,6 +598,7 @@
       // =========================================================================
       const SUPABASE_URL = 'https://pipvltyspjwztgrurnjg.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_AtJiFOfwgHomDDItXKCJAA_WJmogWpb';
+      const EMERGENCY_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzy4SmbCENkh6E823LbdkSJdZ7GehKFUcUXEWJnzCFVuXXi2B4O81erZoxfv-Lgj3j2Sg/exec';
       const EMERGENCY_SNAPSHOT_URL = './backup/latest_snapshot.json';
       const LOCAL_CACHE_KEY = 'SCOPE_NBA_EMERGENCY_CACHE_V1';
 
@@ -1349,7 +1350,7 @@
             dot.className = 'w-1.5 h-1.5 rounded-full bg-[#30d158] shadow-[0_0_6px_#30d158]';
             txt.textContent = 'LIVE';
             txt.className = 'text-[#4ade80]';
-          } else if (mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE') {
+          } else if (mode === 'READ_ONLY_SHEET' || mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE') {
             dot.className = 'w-1.5 h-1.5 rounded-full bg-[#ead5a3]';
             txt.textContent = '읽기전용';
             txt.className = 'text-[#ead5a3]';
@@ -1365,7 +1366,7 @@
         }
 
         if (banner) {
-          const showBanner = mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE';
+          const showBanner = mode === 'READ_ONLY_SHEET' || mode === 'READ_ONLY_SNAPSHOT' || mode === 'READ_ONLY_CACHE';
           banner.classList.toggle('hidden', !showBanner);
           if (showBanner && bTxt && bannerText) bTxt.textContent = bannerText;
         }
@@ -1615,12 +1616,99 @@
         }
       }
 
+      function convertSheetEmergencyData(sheetJson) {
+        const parseTeams = (matchup) => {
+          const parts = String(matchup || '').split(/\s+vs\s+/i);
+          return [resolveTeamCode('', parts[0] || ''), resolveTeamCode('', parts[1] || '')];
+        };
+        const previewRows = Array.isArray(sheetJson.preview) ? sheetJson.preview : [];
+        const reviewRows = Array.isArray(sheetJson.reviews) ? sheetJson.reviews : [];
+        const teamRows = Array.isArray(sheetJson.teams) ? sheetJson.teams : [];
+
+        const snapMap = new Map();
+        const addSnap = (r, fromPreview) => {
+          const gd = String(r['경기일자'] || '').slice(0, 10);
+          if (!gd) return;
+          const [hc, ac] = parseTeams(r['매치업']);
+          if (!hc || !ac) return;
+          const k = `${gd}_${hc}_${ac}`;
+          const prev = snapMap.get(k);
+          const hs = Number(fromPreview ? r['홈예상득점'] : r['예상홈']);
+          const as = Number(fromPreview ? r['원정예상득점'] : r['예상원정']);
+          const fm = Number(fromPreview ? r['최종마진'] : r['예상마진']);
+          snapMap.set(k, {
+            league: 'NBA',
+            game_date: gd,
+            tipoff_kst: String(r['팁오프(KST)'] || '09:00').slice(0, 5),
+            home_team_code: hc,
+            away_team_code: ac,
+            matchup: r['매치업'] || `${hc} vs ${ac}`,
+            home_proj_score: Number.isFinite(hs) && hs > 0 ? hs : (prev ? prev.home_proj_score : 112.0),
+            away_proj_score: Number.isFinite(as) && as > 0 ? as : (prev ? prev.away_proj_score : 110.0),
+            proj_total: Number(r['예상총점']) || ((Number.isFinite(hs) ? hs : 112) + (Number.isFinite(as) ? as : 110)),
+            final_margin: Number.isFinite(fm) ? fm : (prev ? prev.final_margin : 0),
+            home_b2b: fromPreview ? String(r['홈B2B']).toUpperCase() === 'TRUE' : (prev ? prev.home_b2b : false),
+            away_b2b: fromPreview ? String(r['원정B2B']).toUpperCase() === 'TRUE' : (prev ? prev.away_b2b : false),
+            status_note: r['부상·GTD반영내역'] || r['부상·GTD메모'] || (prev ? prev.status_note : ''),
+            is_locked: String(r['잠금상태'] || '') === '잠금'
+          });
+        };
+        reviewRows.forEach(r => addSnap(r, false));
+        previewRows.forEach(r => addSnap(r, true));
+
+        const revs = [];
+        reviewRows.forEach((r, idx) => {
+          const ah = r['실제홈'], aa = r['실제원정'];
+          if (ah === '' || ah === null || ah === undefined || aa === '' || aa === null || aa === undefined) return;
+          const gd = String(r['경기일자'] || '').slice(0, 10);
+          const [hc, ac] = parseTeams(r['매치업']);
+          const rawTags = String(r['전술태그'] || '').trim();
+          revs.push({
+            league: 'NBA',
+            game_id: `sheet_${gd}_${hc}_${ac}_${idx}`,
+            game_date: gd,
+            home_team_code: hc,
+            away_team_code: ac,
+            pred_home_score: Number(r['예상홈'] || 0),
+            pred_away_score: Number(r['예상원정'] || 0),
+            actual_home_score: Number(ah),
+            actual_away_score: Number(aa),
+            predicted_margin: r['예상마진'],
+            actual_margin: r['실제마진'],
+            is_winner_hit: String(r['승패적중'] || '').trim() === '적중',
+            mae: Math.abs(Number(r['오차마진'] || 0)),
+            video_checked: !!String(r['영상검수여부'] || '').trim(),
+            highlight_url: String(r['하이라이트URL'] || '').trim(),
+            miss_cause_code: String(r['원인코드'] || '').trim(),
+            tactical_tags: rawTags ? rawTags.split('/').map(s => s.trim()).filter(Boolean) : [],
+            conflict_note: String(r['예측상충인정'] || '').trim(),
+            tactical_analysis: String(r['구조적전술해부'] || '').trim(),
+            next_game_note: String(r['다음경기반영'] || '').trim()
+          });
+        });
+
+        const teamsData = teamRows.map(t => ({
+          team_code: t['team_code (구단코드)'] || t.team_code || '',
+          axis_1: t['axis_1 (공격조직·자동)'],
+          axis_2: t['axis_2 (수비페인트·자동)'],
+          axis_3: t['axis_3 (외곽·자동)'],
+          axis_4: t['axis_4 (트랜지션기동력·자동)'],
+          axis_5: t['axis_5 (클러치뒷심·자동)'],
+          axis_6: t['axis_6 (최근폼·자동)'],
+          ft_pct: t['ft_pct (자유투%·자동)'],
+          tov_pg: t['tov_pg (턴오버·자동)']
+        })).filter(t => t.team_code);
+
+        return { snaps: Array.from(snapMap.values()), revs, teamsData };
+      }
+
       async function loadDataWithEmergencyRecovery(manualToast = false) {
         setConnectionUI('SYNC');
         const now = new Date();
         const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const forceSheetTest = !manualToast && typeof URLSearchParams !== 'undefined' && new URLSearchParams(window.location.search).get('emergency') === 'sheet';
 
-        try {
+        if (!forceSheetTest) try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
           const [snaps, revs, sumArr, teamRosters, altRosters, injuries, teamFlows, teamsData] = await Promise.all([
@@ -1650,7 +1738,33 @@
             return;
           }
         } catch (err) {
-          // Proceed seamlessly to 2nd tier emergency snapshot
+          // Proceed seamlessly to 2nd tier Google Sheets (SCOPE_NBA_DB) emergency read-only API
+        }
+
+        try {
+          const sCtrl = new AbortController();
+          const sTimer = setTimeout(() => sCtrl.abort(), 9000);
+          const sRes = await fetch(`${EMERGENCY_SHEET_URL}?tab=all&t=${Date.now()}`, { signal: sCtrl.signal });
+          clearTimeout(sTimer);
+          if (sRes.ok) {
+            const sJson = await sRes.json();
+            if (sJson && sJson.ok) {
+              const conv = convertSheetEmergencyData(sJson);
+              if (conv.snaps.length || conv.revs.length) {
+                applyDataset(conv.snaps, conv.revs, null, [], [], [], conv.teamsData);
+                state.lastSyncTime = sJson.updated_at || hhmm;
+                try {
+                  localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ savedAt: state.lastSyncTime, snaps: conv.snaps, revs: conv.revs, summary: null, rosters: [], injuries: [], teamFlows: [], teamsData: conv.teamsData }));
+                } catch (e) {}
+                setConnectionUI('READ_ONLY_SHEET', `비상 읽기 전용 모드(SCOPE_NBA_DB 시트 · ${state.lastSyncTime}) · 서버 복구 전까지 구글 시트 백업 데이터를 표시합니다.`);
+                if (manualToast || forceSheetTest) showToast('SCOPE_NBA_DB 구글 시트 비상 읽기 전용 모드로 연결되었습니다.');
+                renderCurrentView();
+                return;
+              }
+            }
+          }
+        } catch (err) {
+          // Proceed seamlessly to 3rd tier static emergency snapshot
         }
 
         try {
