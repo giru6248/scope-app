@@ -152,6 +152,64 @@
     #detail-sticky-bar svg { display: block; width: 84px; height: 84px; }
     #detail-sticky-bar svg text { display: none; }
     #detail-players-card { scroll-margin-top: 112px !important; }
+
+    /* === SCOPE 가독성 보강 (CI 워드마크 제외) === */
+    body { font-size: 15px; line-height: 1.6; }
+    [class~="text-[8px]"], [class~="text-[8.5px]"] { font-size: 11px !important; }
+    [class~="text-[9px]"], [class~="text-[9.5px]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[11px]"], [class~="text-[11.5px]"] { font-size: 12.5px !important; line-height: 1.45 !important; }
+    [class~="text-[12px]"], [class~="text-[12.5px]"] { font-size: 13.5px !important; }
+    [class~="text-[13px]"], [class~="text-[13.5px]"] { font-size: 14.5px !important; }
+    #main-content p, #info-modal p, #basic-modal p, #pro-modal p, #premium-modal p, #alert-premium-modal p, #doc-modal-body p, #tut-desc, #tut-tip, #ai-cs-messages > div, #app-toast-msg { font-size: 14.5px !important; line-height: 1.65 !important; }
+    #main-content, #doc-modal-body { word-break: keep-all; overflow-wrap: anywhere; }
+    .tut-focus-tag { font-size: 12.5px; }
+
+    /* 고대비 */
+    .text-slate-400, .text-slate-500, [class~="text-[#6b7280]"], [class~="text-[#64748b]"], [class~="text-[#8e8e93]"] { color: #b8c4d6 !important; }
+    .text-slate-300, [class~="text-[#9ca3af]"], [class~="text-[#94a3b8]"] { color: #d5dde8 !important; }
+
+    /* 실시간 전광판 */
+    #lineup-ticker .lineup-ticker-track, #lineup-ticker [class~="text-[11.5px]"] { font-size: 14.5px !important; line-height: 1.6 !important; }
+
+    /* 경기 카드: 팀명·팁오프·스코어·부상자 */
+    .game-card > div:first-child { flex-wrap: wrap; }
+    .game-card > div:first-child > div { flex: 1 1 100%; }
+    .game-card > div:first-child > button { margin-left: auto; }
+    .game-card > div:first-child .truncate { white-space: normal; }
+    .game-card [class~="text-[12px]"] { font-size: 15.5px !important; font-weight: 900 !important; }
+    .game-card [class~="text-[11.5px]"] { font-size: 14px !important; color: #f1f5f9 !important; }
+    .game-card [class~="text-[11px]"] { font-size: 14.5px !important; line-height: 1.6 !important; }
+    #main-content [class~="text-[26px]"] { font-size: 28px !important; }
+    #main-content [class~="text-[22px]"] { font-size: 24px !important; }
+    #main-content svg[viewBox="0 0 270 228"] text { font-size: 12.5px; }
+
+    /* 프리뷰·팀 흐름 레이아웃 보호 */
+    .pv-grid-matchup .truncate { white-space: normal; }
+    .pv-grid-matchup [class~="text-[9.5px]"], .pv-grid-matchup [class~="text-[10.5px]"] { font-size: 12px !important; padding-left: 4px; padding-right: 4px; }
+    [class~="grid-cols-[72px_1fr_104px]"] { grid-template-columns: 82px 1fr 122px !important; }
+    [class~="grid-cols-[72px_1fr_104px]"] [class~="w-[34px]"], [class~="grid-cols-[72px_1fr_104px]"] [class~="w-[36px]"] { width: 42px !important; }
+
+    /* 상단 바 */
+    #main-header > div:first-child { flex-wrap: wrap; }
+    #main-header > div:first-child > div:last-child { margin-left: auto; }
+    #league-bar .league-btn { font-size: 13px !important; white-space: nowrap; }
+
+    /* 하단 5탭 */
+    #bottom-nav .nav-tab { min-width: 0; min-height: 54px; }
+    #bottom-nav .nav-tab > span:last-child { font-size: 12.5px !important; font-weight: 700 !important; line-height: 1.2 !important; white-space: nowrap; letter-spacing: -0.04em; }
+    #bottom-nav .nav-tab > span.absolute { font-size: 9px !important; }
+    #bottom-nav .nav-tab[class~="text-[#6b7280]"] { color: #cbd5e1 !important; }
+    #bottom-nav .nav-tab.text-white { background: rgba(255,255,255,0.12); }
+
+    /* 모달 높이 보호 */
+    #info-modal > div, #basic-modal > div, #pro-modal > div, #premium-modal > div, #alert-premium-modal > div, #withdraw-modal > div { max-height: 90vh; overflow-y: auto; }
+
+    @media (min-width: 390px) {
+      #bottom-nav .nav-tab > span:last-child { font-size: 13px !important; }
+    }
+    @media (max-width: 389px) {
+      #main-content [class~="text-[26px]"] { font-size: 24px !important; }
+      #main-content [class~="text-[22px]"] { font-size: 21px !important; }
+    }
   </style>
 </head>
 <body class="bg-[#000000] text-white min-h-screen flex justify-center">
