@@ -238,6 +238,19 @@
       #main-content [class~="text-[26px]"] { font-size: 24px !important; }
       #main-content [class~="text-[22px]"] { font-size: 21px !important; }
     }
+
+    /* 모바일 시스템 글꼴 확대 방어 및 줄바꿈 보호 */
+    html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+    body { word-break: keep-all; overflow-x: hidden; }
+    .game-card .tabular-nums,
+    .preview-game-card .tabular-nums,
+    #main-content [class~="text-[26px]"],
+    #main-content [class~="text-[22px]"],
+    .preview-game-card span[class~="rounded-full"],
+    .rev-item span[class~="rounded"],
+    .rev-item strong,
+    #main-content [class~="bg-[#0a0d15]"] span,
+    .preview-game-card [class~="h-[30px]"] > div { white-space: nowrap !important; flex-shrink: 0 !important; }
   </style>
 </head>
 <body class="bg-[#000000] text-white min-h-screen flex justify-center">
