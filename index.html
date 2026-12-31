@@ -429,9 +429,9 @@
         <div class="space-y-2.5 text-[12px] text-[#d1d5db] leading-relaxed">
           <p><strong class="text-white">SCOPE · SPORTS DATA ENGINE</strong>은 팀 전력·일정 피로도·부상자 변수를 반영해 예상 스코어를 산출하는 리얼 블랙 스포츠 분석 엔진입니다.</p>
           <div class="bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 space-y-1.5 text-[11.5px]">
-            <div><span class="text-white font-bold">FREE (무료·광고):</span> 1차 프리뷰 하루 2경기 선택 열람 · 복기</div>
+            <div><span class="text-white font-bold">FREE (무료·광고):</span> 1차 프리뷰 하루 2경기 선택 열람 · 실시간 라인업 변동 전광판 · 복기(당일분 18:00 공개)</div>
             <div><span class="text-[#4ade80] font-bold">BASIC (월 3,900원):</span> 광고 제거 · 1차 프리뷰 전 경기 무제한 열람</div>
-            <div><span class="text-[#60a5fa] font-bold">PRO (월 7,900원):</span> 경기 상세(심판·육각·주전 결장 토글) · 팀 흐름 추세 밴드 &amp; 2라인 비교</div>
+            <div><span class="text-[#60a5fa] font-bold">PRO (월 7,900원):</span> 경기 상세(육각·스탯 비교·주전 결장 토글) · 팀 흐름 추세 밴드 &amp; 2라인 비교</div>
             <div><span class="text-[#ead5a3] font-bold">PREMIUM (월 12,900원):</span> 최종 프리뷰(최종 예상·우세 전환·쿼터별 2D 전개) · 30분 전 알림</div>
           </div>
           <p class="text-[11px] text-[#6b7280] pt-2 border-t border-[#1e222b]">본 서비스의 예측 수치는 통계 분석 참고용이며, 실제 경기 결과와 다를 수 있습니다.</p>
@@ -472,7 +472,7 @@
         </div>
         <h3 class="text-[16px] font-black text-white mb-1.5">프로 가입 시 확인할 수 있습니다</h3>
         <p class="text-[12px] text-[#9ca3af] leading-relaxed mb-3.5">
-          경기 상세(배정 심판·육각 비교·주전 결장/복귀 토글)와<br>NBA 30구단 <strong class="text-white">팀 흐름 추세 밴드 · 2라인 대조</strong>를 무제한 이용하세요.
+          경기 상세(육각·스탯 비교·주전 결장/복귀 토글)와<br>NBA 30구단 <strong class="text-white">팀 흐름 추세 밴드 · 2라인 대조</strong>를 무제한 이용하세요.
         </p>
         <div class="flex flex-col gap-2">
           <button id="watch-ad-unlock-btn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[12px] font-extrabold transition-all cursor-pointer">
@@ -527,8 +527,8 @@
         </div>
         <h3 class="text-[16px] font-black text-white mb-1.5">프리미엄 가입 시 이용할 수 있습니다</h3>
         <div class="text-left bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 my-3.5 space-y-1.5 text-[11.5px] text-[#d1d5db]">
-          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 최종 프리뷰 (초록/노랑/빨강 신호등 · 이변 경보)</div>
-          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 박빙 승부처(±4.5점) 3대 전술(실책·수비·자유투) 판정</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 최종 프리뷰 (우세 전환·우세 유지 · 이변 경보)</div>
+          <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 박빙 주의 표시 · 핵심 전술 브리핑 · 최근 10경기 팀 흐름</div>
           <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 최종 프리뷰 1~4쿼터 2D 코트 전개 &amp; 로테이션 득점 산출</div>
           <div class="flex items-center gap-2"><span class="text-[#ead5a3]">✓</span> 관심 경기 팁오프 30분 전 라인업 변동 알림 + PRO 전 기능</div>
         </div>
@@ -1208,7 +1208,7 @@
           screenTag: '1차 프리뷰 (FREE · BASIC)',
           focusLabel: '무료 2경기 · 🔔 30분 전 알림(PREMIUM)',
           title: '무료 2경기 열람 · 즐겨찾기(★) · 30분 전 알림(PREMIUM)',
-          desc: 'FREE(무료) 회원은 경기일당 원하는 2경기를 직접 골라 예상 점수와 부상자를 열람할 수 있으며, BASIC(월 3,900원)부터는 광고 없이 전 경기가 무제한 열립니다. ★ 별표로 관심 경기를 맨 위에 고정할 수 있고, 🔔 30분 전 라인업 변동 알림은 PREMIUM 등급에 한해 발송됩니다.',
+          desc: 'FREE(무료) 회원은 경기일당 원하는 2경기를 직접 골라 예상 점수와 부상자를 열람할 수 있으며, BASIC(월 3,900원)부터는 광고 없이 전 경기가 무제한 열립니다. 목록 위 실시간 라인업 변동 전광판은 전 등급이 볼 수 있습니다. ★ 별표로 관심 경기를 맨 위에 고정할 수 있고, 🔔 30분 전 라인업 변동 알림은 PREMIUM 등급에 한해 발송됩니다.',
           tip: '열람된 경기 카드를 한 번 더 터치하면 PRO 등급부터 제공되는 상세 분석(선수 넣고 빼기) 화면으로 이동합니다.'
         },
         {
@@ -1233,14 +1233,14 @@
           focusLabel: '최종 판도 전환 & 쿼터별 2D 전개 (PREMIUM)',
           title: '최종 프리뷰 & 쿼터별 2D 전개 (PREMIUM)',
           desc: '하단 최종 프리뷰 탭은 PREMIUM(월 12,900원) 전용 핵심 분석입니다. 1차 기본 예상 대비 최종 예상 스코어·우세 전환 판정, 최근 10경기 팀 흐름 밴드, 1~4쿼터 2D 코트 전개와 로테이션 득점 산출을 한눈에 확인할 수 있습니다.',
-          tip: '최종 프리뷰 탭에서는 무료·베이직·프로 회원도 오늘 포착된 이변 경보 개수를 미리 확인할 수 있습니다.'
+          tip: '최종 프리뷰 탭에서는 무료·베이직·프로 회원도 최신 경기일의 우세 전환·우세 유지·박빙 경기 수를 미리 확인할 수 있습니다.'
         },
         {
           icon: '✅',
           screenTag: '복기 탭 (전 등급 공개)',
           focusLabel: '경기 터치 시 3단 복기 펼침',
           title: '복기 경기 & 최종 프리뷰 자동 채점 확인 (전 등급 공개)',
-          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 3단 영상 복기와 어제 최종 프리뷰 신호등의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
+          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개되며, 당일 경기 복기는 매일 18:00(KST) 정시에 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 복기와 최종 프리뷰의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
           tip: '상단 ? 버튼이나 하단 [메뉴 → 튜토리얼 다시 보기]에서 언제든 이 가이드를 다시 볼 수 있습니다.'
         }
       ];
