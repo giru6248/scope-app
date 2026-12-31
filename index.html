@@ -2505,9 +2505,12 @@
         const dateTitle = activeDate
           ? (typeof formatKoreanDateLabel === 'function' ? formatKoreanDateLabel(activeDate) : activeDate)
           : '예정 경기 최종 프리뷰';
-        const dateSub = curDatePos === 0
-          ? '최종 프리뷰 · 경기 시작 30분 전 최종 라인업 반영'
-          : `지난 최종 프리뷰 (${curDatePos}일 전 · 최근 3일 보관)`;
+        const isStaleLatest = curDatePos === 0 && !!activeDate && activeDate < getKstTodayYmd();
+        const dateSub = isStaleLatest
+          ? '오늘 최종 프리뷰 미수신 · 지난 경기일 자료 표시 중'
+          : curDatePos === 0
+            ? '최종 프리뷰 · 경기 시작 30분 전 최종 라인업 반영'
+            : `지난 최종 프리뷰 (${curDatePos}일 전 · 최근 3일 보관)`;
 
         const alertIconSVG = (isSwitch) => {
           const color = 'currentColor';
