@@ -200,6 +200,24 @@
     #bottom-nav .nav-tab[class~="text-[#6b7280]"] { color: #cbd5e1 !important; }
     #bottom-nav .nav-tab.text-white { background: rgba(255,255,255,0.12); }
 
+    /* 모바일 줄바꿈 깨짐 방지: 부상자 명단 */
+    .game-card .grid-cols-2 > div { min-width: 0; }
+    .game-card .grid-cols-2 > div > div { gap: 4px; }
+    .game-card .grid-cols-2 .truncate { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .game-card .grid-cols-2 .tabular-nums { white-space: nowrap; flex-shrink: 0; text-align: right; }
+
+    /* 최종 프리뷰 헤더·배지·중앙 정렬 */
+    #main-content [class~='bg-[#0a0d15]'] { flex-wrap: wrap; row-gap: 6px; }
+    #main-content [class~='bg-[#0a0d15]'] span { white-space: nowrap; flex-shrink: 0; }
+    #main-content [class~='bg-[#0a0d15]'] > div:last-child { flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+    .preview-game-card span[class~='rounded-full'] { white-space: nowrap; flex-shrink: 0; }
+    .pv-grid-matchup > div { min-width: 0; }
+    .pv-grid-matchup > div:nth-child(2) { align-items: center; justify-self: stretch; text-align: center; }
+
+    /* 복기 카드 점수·배지 */
+    .rev-item strong { display: inline-block; white-space: nowrap; }
+    .rev-item > div:first-child > div:last-child, .rev-item > div:first-child > div:last-child span { white-space: nowrap; flex-shrink: 0; }
+
     /* 모달 높이 보호 */
     #info-modal > div, #basic-modal > div, #pro-modal > div, #premium-modal > div, #alert-premium-modal > div, #withdraw-modal > div { max-height: 90vh; overflow-y: auto; }
 
@@ -355,7 +373,7 @@
           </p>
         </div>
         <style>
-          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 70s linear infinite; }
+          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 210s linear infinite; }
           @keyframes lineupTickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         </style>
 
@@ -1389,7 +1407,7 @@
           3: { home: 88, away: 85 }
         },
         labSimRunning: false,
-        expandedReviewId: 'r1',
+        expandedReviewId: null,
         userTier: 'FREE',
         playerToggles: {},
         favoriteGames: { g4: true },
@@ -1659,7 +1677,7 @@
                 : (!hitVal ? '박빙 경기 클러치 구간 및 매치업 변수 점검.' : '현행 팀 전력 지표 기준 유지.'))
             });
           });
-          if (state.reviews[0]) state.expandedReviewId = state.reviews[0].id;
+          // 복기 목록은 기본 접힘 상태 유지
         }
 
         state.summary45d = summary || null;
