@@ -218,6 +218,13 @@
     .rev-item strong { display: inline-block; white-space: nowrap; }
     .rev-item > div:first-child > div:last-child, .rev-item > div:first-child > div:last-child span { white-space: nowrap; flex-shrink: 0; }
 
+    /* 프리뷰 카드 탭 보장·줄바꿈 방지 */
+    .preview-game-card button { cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+    .preview-game-card button * { pointer-events: none; }
+    #main-content [class~='bg-[#0a0d15]'] > div { flex-shrink: 0; max-width: 100%; }
+    #main-content [class~='bg-[#0a0d15]'] > div:first-child { flex-wrap: wrap; }
+    .game-card .grid-cols-2 .tabular-nums, .rev-item strong { white-space: nowrap; flex-shrink: 0; }
+
     /* 모달 높이 보호 */
     #info-modal > div, #basic-modal > div, #pro-modal > div, #premium-modal > div, #alert-premium-modal > div, #withdraw-modal > div { max-height: 90vh; overflow-y: auto; }
 
@@ -2505,6 +2512,7 @@
         const pvEsc = (s) => String(s == null ? '' : s)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         const pvCode = (c) => shortCode(c);
+        const pvKey = (p) => String(p.game_key || `${p.game_date}_${p.home_team_code}_${p.away_team_code}`);
 
         const teaser = state.previewTeaser;
 
@@ -2821,7 +2829,7 @@
         };
 
         const renderCard = (p) => {
-          const gid = p.game_key;
+          const gid = pvKey(p);
           const isDetail = state.selectedPreviewKey === gid;
           const isSwitch = String(p.verdict_type || '').toUpperCase() === 'SWITCH';
           const homeCode = pvCode(p.home_team_code);
@@ -2966,7 +2974,17 @@
               </button>
             </article>`;
 
-          if (!isDetail) return listCard;
+          if (!isDetail) {
+            const hasFinal = p.final_home_score != null && p.final_away_score != null;
+            const finalRow = `
+              <div class='pv-grid-matchup gap-1 mt-2.5 py-2 rounded-xl bg-[#141925] border ${theme.border}'>
+                <div class='text-center text-[22px] font-black tabular-nums whitespace-nowrap ${homeFinalFav ? theme.text : 'text-slate-400'}'>${hasFinal ? finalH : '-'}</div>
+                <div class='flex justify-center'><span class='px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border whitespace-nowrap ${theme.statusPill}'>최종 예상</span></div>
+                <div class='text-center text-[22px] font-black tabular-nums whitespace-nowrap ${!homeFinalFav ? theme.text : 'text-slate-400'}'>${hasFinal ? finalA : '-'}</div>
+              </div>
+              <div class='mt-2 text-right text-[11px] font-bold text-slate-400 whitespace-nowrap'>상세 전술 보기 ›</div>`;
+            return listCard.replace('</button>', finalRow + '</button>');
+          }
 
           return `
             <div class="animate-view space-y-3 pb-4">
@@ -3106,7 +3124,7 @@
         };
 
         const selectedPrev = state.selectedPreviewKey
-          ? (dayPrevs.find(p => p.game_key === state.selectedPreviewKey) || allPrevs.find(p => p.game_key === state.selectedPreviewKey))
+          ? (dayPrevs.find(p => pvKey(p) === state.selectedPreviewKey) || allPrevs.find(p => pvKey(p) === state.selectedPreviewKey))
           : null;
         if (selectedPrev) {
           container.innerHTML = renderCard(selectedPrev);
@@ -3746,7 +3764,7 @@ function renderGameDetail(container) {
 
         const openRevs = state.reviews.filter(r => !isReviewLocked(r.date)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
         const todayLocked = isReviewLocked(getKstTodayYmd());
-        if (state.reviews.some(r => r.id === state.expandedReviewId && isReviewLocked(r.date))) state.expandedReviewId = openRevs[0] ? openRevs[0].id : null;
+        if (state.reviews.some(r => r.id === state.expandedReviewId && isReviewLocked(r.date))) state.expandedReviewId = null;
         const latestRevDate = openRevs[0] ? openRevs[0].date : '공개 대기';
         const dayRevs = openRevs.filter(r => r.date === latestRevDate);
         const dayGrades = dayRevs.map(r => resolveOfficialReviewGrade(r));
@@ -3802,7 +3820,7 @@ function renderGameDetail(container) {
                   const grade = resolveOfficialReviewGrade(r);
                   const has3Stage = !!(r.conflictNote || r.tacticalAnalysis || r.nextGameNote);
                   const officialLabel = grade.source === 'final' ? '최종 프리뷰 공식 픽' : '1차 기본 예상 참고 채점';
-                  const scoreLine = `${officialLabel} ${Number(grade.officialH).toFixed(grade.source === 'final' ? 0 : 1)}:${Number(grade.officialA).toFixed(grade.source === 'final' ? 0 : 1)} &nbsp;|&nbsp; <strong class="text-white">실제 ${grade.actH}:${grade.actA}</strong>`;
+                  const scoreLine = `${officialLabel} ${Number(grade.officialH).toFixed(grade.source === 'final' ? 0 : 1)}:${Number(grade.officialA).toFixed(grade.source === 'final' ? 0 : 1)} &nbsp;|&nbsp; <strong class="text-white whitespace-nowrap">실제 ${grade.actH}:${grade.actA}</strong>`;
                   const baseRef = `1차 기본 예상 ${Number(r.predH || 0).toFixed(1)}:${Number(r.predA || 0).toFixed(1)}`;
                   return `
                     <div data-rid="${r.id}" class="rev-item bg-[#141822] border border-white/[0.07] rounded-xl p-3 cursor-pointer">
@@ -4348,6 +4366,7 @@ function renderGameDetail(container) {
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.onclick = () => {
             state.activeTab = btn.dataset.tab;
+            state.expandedReviewId = null;
             state.selectedGameId = null;
             state.selectedTeamCode = null;
             state.selectedPreviewKey = null;
