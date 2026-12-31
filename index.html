@@ -291,7 +291,7 @@
           </p>
         </div>
         <style>
-          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 28s linear infinite; }
+          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 70s linear infinite; }
           @keyframes lineupTickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         </style>
 
@@ -1769,7 +1769,7 @@
             sbFetchOptional('game_reviews?select=*&order=game_date.desc&limit=200', ctrl.signal),
             sbFetchOptional('v_nba_review_45d_summary?league=eq.NBA&limit=1', ctrl.signal),
             sbFetchOptional('rosters?select=*&limit=800', ctrl.signal),
-            sbFetchOptional('player_injuries?league_code=eq.NBA&select=*&limit=500', ctrl.signal),
+            sbFetchOptional('player_injuries?league_code=eq.NBA&select=*&limit=1000', ctrl.signal),
             sbFetchOptional('team_flow_snapshots?select=*&order=as_of_date.desc&limit=120', ctrl.signal),
             sbFetchOptional('teams?team_code=like.NBA_*&select=team_code,axis_1,axis_2,axis_3,axis_4,axis_5,axis_6,axis_scores,ft_pct,tov_pg,season_ft_pct,season_tov&limit=50', ctrl.signal)
           ]);
@@ -2158,16 +2158,21 @@
         const teamSet = new Set();
         (dayGames || []).forEach(g => { teamSet.add(g.home); teamSet.add(g.away); });
         const items = [];
+        const injSeen = new Map();
         (state.liveInjuries || []).forEach(row => {
           const tc = resolveInjuryTeamCode(row);
           if (!teamSet.has(tc)) return;
+          if (row.league_code && !String(row.league_code).toUpperCase().includes('NBA')) return;
           const st = normalizeInjuryStatus(row.status || row.injury_status || row.designation || (row.is_out ? 'OUT' : ''));
           if (st !== 'OUT' && st !== 'GTD') return;
-          const name = String(row.player_name_en || row.player_name || row.name || '').trim();
-          if (!name) return;
+          const name = String(row.player_name_en || row.player_name || row.player_name_ko || row.name || '').trim();
+          if (!name || /^[0-9]+月[0-9]+日$/.test(name)) return;
+          const key = `${tc}_${normPlayerKey(name)}`;
+          if (injSeen.has(key) && st !== 'OUT') return;
           const clock = formatInjuryClock(row.updated_at);
-          items.push(`${getTeamMeta(tc).name} · ${name} ${st}${clock ? ` · ${clock} 갱신` : ''}`);
+          injSeen.set(key, `${getTeamMeta(tc).name} · ${name} ${st}${clock ? ` · ${clock} 갱신` : ''}`);
         });
+        items.push(...injSeen.values());
         (dayGames || []).forEach(g => {
           const note = String(g.statusNote || '').trim();
           if (note && !/변동\s*없음/.test(note)) items.push(`${getTeamMeta(g.home).name} vs ${getTeamMeta(g.away).name} · ${note}`);
@@ -2176,7 +2181,7 @@
           return `
             <div id="lineup-ticker" class="bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
               <div class="text-[10px] font-extrabold text-[#ead5a3] mb-0.5">실시간 라인업 변동</div>
-              <div class="text-[11.5px] font-semibold text-[#9ca3af]">당일 라인업 변동 없음 · 정상</div>
+              <div class="text-[11.5px] font-semibold text-[#9ca3af]">${(state.liveInjuries || []).length ? '당일 라인업 변동 없음 · 정상' : '라인업 데이터 수신 대기 중'}</div>
             </div>`;
         }
         const line = items.map(t => `<span class="whitespace-nowrap">${t}</span>`).join('<span class="text-[#4b5563]">●</span>');
@@ -3585,6 +3590,13 @@ function renderGameDetail(container) {
       // =========================================================================
       // 7-5. TAB 4: 복기 (전일 · 7일 · 45일 누적 성적 + 아코디언 상세)
       // =========================================================================
+      function isReviewLocked(date) {
+        const d = String(date || '').slice(0, 10);
+        const today = getKstTodayYmd();
+        const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
+        return d > today || (d === today && kstHour < 18);
+      }
+
       function findGradedFinalPreview(date, home, away) {
         const hc = shortCode(home);
         const ac = shortCode(away);
@@ -3628,8 +3640,11 @@ function renderGameDetail(container) {
           });
         }
 
-        const latestRevDate = state.reviews[0] ? state.reviews[0].date : '2026-12-24';
-        const dayRevs = state.reviews.filter(r => r.date === latestRevDate);
+        const openRevs = state.reviews.filter(r => !isReviewLocked(r.date)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        const todayLocked = isReviewLocked(getKstTodayYmd());
+        if (state.reviews.some(r => r.id === state.expandedReviewId && isReviewLocked(r.date))) state.expandedReviewId = openRevs[0] ? openRevs[0].id : null;
+        const latestRevDate = openRevs[0] ? openRevs[0].date : '공개 대기';
+        const dayRevs = openRevs.filter(r => r.date === latestRevDate);
         const dayGrades = dayRevs.map(r => resolveOfficialReviewGrade(r));
         const dayHits = dayGrades.filter(g => g.hit).length;
         const dayMiss = dayGrades.length - dayHits;
@@ -3638,18 +3653,19 @@ function renderGameDetail(container) {
           ? (dayGrades.reduce((acc, g) => acc + Math.abs(Number(g.err || 0)), 0) / dayGrades.length).toFixed(1)
           : '0.0';
 
-        const recent7 = state.reviews.slice(0, 60);
+        const recent7 = openRevs.slice(0, 60);
         const recentGrades = recent7.map(r => resolveOfficialReviewGrade(r));
         const perf = state.previewPerf;
         const gradedCount = perf ? Number(perf.graded_games || 0) : 0;
-        const useFinalPerf = gradedCount > 0;
+        const hasLockedResult = state.reviews.some(r => isReviewLocked(r.date)) || (state.previews || []).some(p => isReviewLocked(p.game_date) && (p.is_graded === true || p.actual_home_score != null));
+        const useFinalPerf = gradedCount > 0 && !hasLockedResult;
         const r7Hits = useFinalPerf ? Number(perf.final_hits || 0) : recentGrades.filter(g => g.hit).length;
         const r7Total = useFinalPerf ? gradedCount : recentGrades.length;
         const r7Miss = Math.max(0, r7Total - r7Hits);
         const r7Pct = useFinalPerf
           ? Number(perf.final_hit_rate || 0).toFixed(1)
           : (r7Total ? ((r7Hits / r7Total) * 100).toFixed(1) : '0.0');
-        const gradedFinals = (state.previews || []).filter(p => p.is_graded === true || (p.actual_home_score != null && p.final_home_score != null));
+        const gradedFinals = (state.previews || []).filter(p => !isReviewLocked(p.game_date) && (p.is_graded === true || (p.actual_home_score != null && p.final_home_score != null)));
         const r7Mae = useFinalPerf && gradedFinals.length
           ? (gradedFinals.reduce((acc, p) => acc + Math.abs((Math.round(Number(p.final_home_score || 0)) - Math.round(Number(p.final_away_score || 0))) - (Number(p.actual_home_score || 0) - Number(p.actual_away_score || 0))), 0) / gradedFinals.length).toFixed(1)
           : (recentGrades.length
@@ -3661,6 +3677,7 @@ function renderGameDetail(container) {
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4">
               <div class="text-[14px] font-black text-white">최종 프리뷰 공식 픽 복기 (${latestRevDate})</div>
               <div class="text-[11px] text-[#8e8e93] mt-0.5 mb-3">공식 채점은 최종 프리뷰 기준이며, 1차 기본 예상은 참고 행으로 함께 표시합니다</div>
+              ${todayLocked ? '<div class="mb-3 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/35 px-3 py-2 text-[11px] font-bold text-[#ead5a3]">⏰ 오늘 경기 복기는 매일 18:00(KST) 정시 공개 예정</div>' : ''}
 
               <div class="grid grid-cols-2 gap-2.5 mb-3.5">
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
