@@ -146,6 +146,12 @@
     @keyframes pvTacticalDash { to { stroke-dashoffset: -20; } }
     .pv-tactical-arrow { stroke-dasharray: 4 4; animation: pvTacticalDash 1.35s linear infinite; }
     .pv-grid-matchup { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; }
+    html.detail-sticky, html.detail-sticky body { overflow-x: clip; }
+    html.detail-sticky #main-content { overflow: visible; }
+    #detail-sticky-bar { position: sticky; top: 0; z-index: 47; }
+    #detail-sticky-bar svg { display: block; width: 84px; height: 84px; }
+    #detail-sticky-bar svg text { display: none; }
+    #detail-players-card { scroll-margin-top: 112px !important; }
   </style>
 </head>
 <body class="bg-[#000000] text-white min-h-screen flex justify-center">
@@ -2090,6 +2096,7 @@
         const mainHeader = document.getElementById('main-header');
         const isSubView = (state.activeTab === 'games' && state.selectedGameId) || (state.activeTab === 'teams' && state.selectedTeamCode) || (state.activeTab === 'preview' && state.selectedPreviewKey);
         if (mainHeader) mainHeader.classList.toggle('hidden', !!isSubView);
+        document.documentElement.classList.toggle('detail-sticky', state.activeLeague === 'NBA' && state.activeTab === 'games' && !!state.selectedGameId);
       }
 
       // =========================================================================
@@ -3140,6 +3147,24 @@ function renderGameDetail(container) {
             <div class="flex items-center justify-between py-1">
               <button id="detail-back-btn" type="button" class="text-[13.5px] font-extrabold text-white flex items-center gap-1 cursor-pointer">&lsaquo; 1차 프리뷰</button>
               <button id="detail-reset-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-bold text-[#cbd5e1] hover:text-white cursor-pointer">초기화</button>
+            </div>
+
+            <!-- 상단 고정 바: 실시간 예상 스코어 + 축소 레이더 -->
+            <div id="detail-sticky-bar" class="-mx-4 px-4 py-1.5 bg-[#000000]/95 backdrop-blur-xl border-b border-white/10 flex items-center justify-between gap-3">
+              <div class="flex-1 min-w-0 tabular-nums">
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="min-w-0">
+                    <div class="text-[10.5px] font-extrabold text-[#60a5fa] truncate">${hM.short}</div>
+                    <div class="text-[22px] leading-tight font-black ${hWin ? 'text-white' : 'text-[#9ca3af]'}">${c.hScore.toFixed(1)}</div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10.5px] font-extrabold text-[#4ade80] truncate">${aM.short}</div>
+                    <div class="text-[22px] leading-tight font-black ${!hWin ? 'text-white' : 'text-[#9ca3af]'}">${c.aScore.toFixed(1)}</div>
+                  </div>
+                </div>
+                <div class="text-center text-[10.5px] font-extrabold text-[#ead5a3] mt-0.5">예상 점수차 ${Math.abs(c.diff).toFixed(1)}점</div>
+              </div>
+              <div class="shrink-0">${renderRadarSvg(c.hRadar, c.aRadar).replace('viewBox="0 0 270 228"', 'viewBox="59 38 152 152"')}</div>
             </div>
 
             <!-- 1단. 점수판 -->
