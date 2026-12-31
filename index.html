@@ -380,7 +380,7 @@
           </p>
         </div>
         <style>
-          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 210s linear infinite; }
+          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 120s linear infinite; }
           @keyframes lineupTickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         </style>
 
@@ -2248,7 +2248,9 @@
         const teamSet = new Set();
         (dayGames || []).forEach(g => { teamSet.add(g.home); teamSet.add(g.away); });
         const items = [];
-        const injSeen = new Map();
+        const teamMap = new Map();
+        let latestAt = 0;
+        let latestRaw = '';
         (state.liveInjuries || []).forEach(row => {
           const tc = resolveInjuryTeamCode(row);
           if (!teamSet.has(tc)) return;
@@ -2257,27 +2259,36 @@
           if (st !== 'OUT' && st !== 'GTD') return;
           const name = String(row.player_name_en || row.player_name || row.player_name_ko || row.name || '').trim();
           if (!name || /^[0-9]+月[0-9]+日$/.test(name)) return;
-          const key = `${tc}_${normPlayerKey(name)}`;
-          if (injSeen.has(key) && st !== 'OUT') return;
-          const clock = formatInjuryClock(row.updated_at);
-          injSeen.set(key, `${getTeamMeta(tc).name} · ${name} ${st}${clock ? ` · ${clock} 갱신` : ''}`);
+          const at = Date.parse(row.updated_at || '');
+          if (at > latestAt) { latestAt = at; latestRaw = row.updated_at; }
+          if (!teamMap.has(tc)) teamMap.set(tc, new Map());
+          const players = teamMap.get(tc);
+          const key = normPlayerKey(name);
+          if (players.has(key) && st !== 'OUT') return;
+          players.set(key, `${name} <span class="font-extrabold ${st === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${st}</span>`);
         });
-        items.push(...injSeen.values());
+        teamMap.forEach((players, tc) => {
+          items.push(`<strong class="font-black text-[#ead5a3]">[${getTeamMeta(tc).name}]</strong> ${[...players.values()].join(', ')}`);
+        });
         (dayGames || []).forEach(g => {
-          const note = String(g.statusNote || '').trim();
+          const note = String(g.statusNote || '').replace(/\s*·?\s*\d{1,2}:\d{2}\s*갱신/g, '').trim();
           if (note && !/변동\s*없음/.test(note)) items.push(`${getTeamMeta(g.home).name} vs ${getTeamMeta(g.away).name} · ${note}`);
         });
+        const syncRaw = String(state.lastSyncTime || '');
+        const clock = latestRaw ? formatInjuryClock(latestRaw) : (/^\d{2}:\d{2}$/.test(syncRaw) ? syncRaw : formatInjuryClock(syncRaw));
+        const headerHtml = `<div class="flex items-center justify-between gap-2 text-[10px] font-extrabold mb-1"><span class="text-[#ead5a3]">실시간 라인업 변동</span>${clock ? `<span class="text-[#9ca3af] tabular-nums shrink-0">${clock} 갱신</span>` : ''}</div>`;
         if (!items.length) {
           return `
             <div id="lineup-ticker" class="bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
-              <div class="text-[10px] font-extrabold text-[#ead5a3] mb-0.5">실시간 라인업 변동</div>
+              ${headerHtml}
               <div class="text-[11.5px] font-semibold text-[#9ca3af]">${(state.liveInjuries || []).length ? '당일 라인업 변동 없음 · 정상' : '라인업 데이터 수신 대기 중'}</div>
             </div>`;
         }
-        const line = items.map(t => `<span class="whitespace-nowrap">${t}</span>`).join('<span class="text-[#4b5563]">●</span>');
+        const sep = '<span class="text-[#6b7280]">|</span>';
+        const line = items.map(t => `<span class="whitespace-nowrap">${t}</span>`).join(sep) + sep;
         return `
           <div id="lineup-ticker" class="bg-[#0d0f14] border border-[#d4af37]/30 rounded-2xl px-3 py-2.5 overflow-hidden">
-            <div class="text-[10px] font-extrabold text-[#ead5a3] mb-1">실시간 라인업 변동</div>
+            ${headerHtml}
             <div class="overflow-hidden">
               <div class="lineup-ticker-track text-[11px] font-semibold text-[#e5e7eb]">${line}${line}</div>
             </div>
@@ -2425,6 +2436,9 @@
                 AD · <strong class="text-white">BASIC (월 3,900원)</strong> 구독 시 광고 제거 + 오늘의 전 경기 무제한 열람
               </div>` : ''}
           </div>`;
+
+        const tickerTrack = container.querySelector('.lineup-ticker-track');
+        if (tickerTrack) tickerTrack.style.animationDuration = `${Math.max(120, Math.ceil(tickerTrack.scrollWidth / 2 / 24))}s`;
 
         document.getElementById('date-prev-btn').onclick = () => { state.dateIdx = Math.max(0, state.dateIdx - 1); renderCurrentView(); };
         document.getElementById('date-next-btn').onclick = () => { state.dateIdx = Math.min(state.dates.length - 1, state.dateIdx + 1); renderCurrentView(); };
