@@ -3165,8 +3165,8 @@ function renderGameDetail(container) {
               </div>
             </div>
 
-            <!-- 2단. 배정 심판 · 파울 콜 성향 -->
-            <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-3.5">
+            <!-- 2단. 배정 심판 · 파울 콜 성향 (숨김) -->
+            <div class="hidden">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-[12.5px] font-extrabold text-white">배정 심판 · 파울 콜 성향</span>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">PRO</span>
@@ -4225,6 +4225,8 @@ function renderGameDetail(container) {
             state.selectedTeamCode = null;
             state.selectedPreviewKey = null;
             renderCurrentView();
+            document.getElementById('main-content').scrollTop = 0;
+            window.scrollTo({ top: 0, behavior: 'instant' });
           };
         });
 
