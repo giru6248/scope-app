@@ -2445,13 +2445,13 @@
                     <div class="text-[9.5px] font-bold text-[#fda4af]">우세 전환</div>
                     <div class="text-[20px] font-black text-[#fb7185] mt-0.5 tabular-nums">${swC}경기</div>
                   </div>
-                  <div class="bg-[#111726] border border-[#3b82f6]/35 rounded-2xl p-2.5">
-                    <div class="text-[9.5px] font-bold text-[#93c5fd]">우세 유지</div>
-                    <div class="text-[20px] font-black text-[#60a5fa] mt-0.5 tabular-nums">${hdC}경기</div>
+                  <div class="bg-[#101812] border border-[#30d158]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#4ade80]">우세 유지</div>
+                    <div class="text-[20px] font-black text-[#30d158] mt-0.5 tabular-nums">${hdC}경기</div>
                   </div>
-                  <div class="bg-[#18150f] border border-[#d4af37]/35 rounded-2xl p-2.5">
-                    <div class="text-[9.5px] font-bold text-[#ead5a3]">박빙 승부처</div>
-                    <div class="text-[20px] font-black text-[#f3d98b] mt-0.5 tabular-nums">${clC}경기</div>
+                  <div class="bg-[#181610] border border-[#f59e0b]/35 rounded-2xl p-2.5">
+                    <div class="text-[9.5px] font-bold text-[#fbbf24]">박빙 승부처</div>
+                    <div class="text-[20px] font-black text-[#f59e0b] mt-0.5 tabular-nums">${clC}경기</div>
                   </div>
                 </div>
                 <button id="preview-unlock-btn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#efd37c] text-black text-[12.5px] font-black hover:brightness-110 cursor-pointer">
@@ -2498,7 +2498,7 @@
           : `지난 최종 프리뷰 (${curDatePos}일 전 · 최근 3일 보관)`;
 
         const alertIconSVG = (isSwitch) => {
-          const color = isSwitch ? '#f43f5e' : '#3b82f6';
+          const color = 'currentColor';
           return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M7 17V11a5 5 0 0110 0v6" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
             <path d="M5 17h14a1 1 0 011 1v1H4v-1a1 1 0 011-1z" fill="${color}"/>
@@ -2762,14 +2762,16 @@
             barGrad: 'linear-gradient(90deg, #be123c 0%, #e11d48 55%, #f43f5e 100%)',
             accentHex: '#f43f5e',
             borderL: 'border-l-[#f43f5e]',
+            border: 'border-[#f43f5e]/45',
             alertLabel: '이변 경보',
             statusLabel: '우세 전환'
           } : {
-            text: 'text-[#93c5fd]',
-            statusPill: 'bg-[#3b82f6]/15 text-[#93c5fd] border-[#3b82f6]/35',
-            barGrad: 'linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%)',
-            accentHex: '#3b82f6',
-            borderL: 'border-l-[#3b82f6]',
+            text: p.is_close_game ? 'text-[#fbbf24]' : 'text-[#4ade80]',
+            statusPill: p.is_close_game ? 'bg-[#f59e0b]/15 text-[#fbbf24] border-[#f59e0b]/35' : 'bg-[#30d158]/15 text-[#4ade80] border-[#30d158]/35',
+            barGrad: p.is_close_game ? 'linear-gradient(90deg, #92400e 0%, #b45309 55%, #d97706 100%)' : 'linear-gradient(90deg, #166534 0%, #15803d 55%, #16a34a 100%)',
+            accentHex: p.is_close_game ? '#f59e0b' : '#30d158',
+            borderL: p.is_close_game ? 'border-l-[#f59e0b]' : 'border-l-[#30d158]',
+            border: p.is_close_game ? 'border-[#f59e0b]/45' : 'border-[#30d158]/45',
             alertLabel: p.is_close_game ? '박빙 주의' : '우세 안정',
             statusLabel: '우세 유지'
           };
@@ -2829,10 +2831,10 @@
                 </div>
               </div>
             </div>`) : `
-            <div class="rounded-xl bg-[#141925] border border-[#3b82f6]/25 px-3.5 py-3 flex items-center justify-between gap-2">
+            <div class="rounded-xl bg-[#141925] border ${theme.border} px-3.5 py-3 flex items-center justify-between gap-2">
               <div class="inline-flex items-center gap-1.5 min-w-0">
-                <span class="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0"></span>
-                <span class="text-[12px] font-extrabold text-[#93c5fd] truncate">${pvEsc(favShort)} 승리 유력 · 우세 유지</span>
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${theme.accentHex};"></span>
+                <span class="text-[12px] font-extrabold ${theme.text} truncate">${pvEsc(favShort)} 승리 유력 · 우세 유지</span>
               </div>
               <span class="text-[10.5px] font-semibold text-slate-400 shrink-0">1차 우세 (+${baseDiffAbs}) 유지</span>
             </div>`;
@@ -2840,12 +2842,12 @@
           const tipStr = p.tipoff_kst ? `${String(p.tipoff_kst).slice(0, 5)} 팁오프` : '팁오프 예정';
 
           const listCard = `
-            <article class="preview-game-card rounded-2xl bg-[#0d111b] border border-white/20 border-l-4 ${isSwitch ? 'border-l-[#f43f5e]' : 'border-l-[#3b82f6]'} overflow-hidden transition-colors shadow-[0_0_0_1px_rgba(255,255,255,0.04)]">
+            <article class="preview-game-card rounded-2xl bg-[#0d111b] border ${theme.border} overflow-hidden transition-colors">
               <button type="button" data-pv-open="${pvEsc(gid)}" class="w-full text-left px-3.5 py-3.5 hover:bg-white/[0.03] transition-colors cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center gap-2 min-w-0">
                     <span class="text-[10.5px] font-bold text-slate-400 tabular-nums">${pvEsc(tipStr)}</span>
-                    <span class="inline-flex items-center gap-1 text-[10.5px] font-bold ${isSwitch ? 'text-[#fda4af]' : 'text-[#93c5fd]'}">
+                    <span class="inline-flex items-center gap-1 text-[10.5px] font-bold ${theme.text}">
                       ${alertIconSVG(isSwitch)}
                       <span>${theme.alertLabel}</span>
                     </span>
@@ -2878,7 +2880,7 @@
           return `
             <div class="animate-view space-y-3 pb-4">
               <button id="preview-detail-back-btn" type="button" class="text-[13.5px] font-extrabold text-white flex items-center gap-1 cursor-pointer">&lsaquo; 최종 프리뷰</button>
-              <article class="preview-game-card rounded-2xl bg-[#0d111b] border border-white/20 border-l-4 ${isSwitch ? 'border-l-[#f43f5e]' : 'border-l-[#3b82f6]'} overflow-hidden">
+              <article class="preview-game-card rounded-2xl bg-[#0d111b] border ${theme.border} overflow-hidden">
                 <div class="px-3.5 py-4 space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[10.5px] font-bold text-slate-400 tabular-nums">${pvEsc(tipStr)}</span>
@@ -2931,9 +2933,9 @@
                   </section>
 
                   <section class="rounded-xl bg-[#121723] border border-white/[0.08] p-3.5 space-y-1.5">
-                    <div class="flex items-center gap-1.5 text-[11.5px]">
+                    <div class="flex items-center gap-1.5 text-[11.5px] ${theme.text}">
                       ${alertIconSVG(isSwitch)}
-                      <span class="font-bold ${isSwitch ? 'text-[#fda4af]' : 'text-[#93c5fd]'}">${pvEsc(koreanizeTeamText(p.tactical_headline || theme.alertLabel))}</span>
+                      <span class="font-bold ${theme.text}">${pvEsc(koreanizeTeamText(p.tactical_headline || theme.alertLabel))}</span>
                     </div>
                     <p class="text-[12px] text-slate-200 leading-[1.65] break-keep">${pvEsc(koreanizeTeamText(p.tactical_briefing || p.swing_summary || ''))}</p>
                     ${(p.home_watchpoint || p.away_watchpoint) ? `
@@ -3054,8 +3056,8 @@
                   <span>우세 전환 <strong class="text-[#fda4af] tabular-nums">${switchCnt}경기</strong></span>
                 </span>
                 <span class="inline-flex items-center gap-1 text-slate-300">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"></span>
-                  <span>우세 유지 <strong class="text-[#93c5fd] tabular-nums">${holdCnt}경기</strong></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                  <span>우세 유지 <strong class="text-[#4ade80] tabular-nums">${holdCnt}경기</strong></span>
                 </span>
                 <button id="prev-refresh-btn" type="button" title="새로고침" class="p-1 rounded-lg bg-[#141a27] border border-white/[0.08] text-slate-400 hover:text-white cursor-pointer">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
