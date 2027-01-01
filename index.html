@@ -3807,10 +3807,17 @@ function renderGameDetail(container) {
                   const hasFinal = grade.source === 'final';
                   const baseErr = hasFinal ? Math.abs((Number(r.predH || 0) - Number(r.predA || 0)) - (grade.actH - grade.actA)) : Number(grade.err);
                   const scoreRow = (label, score, dev, tone) => `<div class="grid grid-cols-[1fr_auto_68px] items-center gap-x-2"><span class="font-semibold whitespace-nowrap ${tone}">${label}</span><strong class="text-right text-white">${score}</strong><span class="text-right whitespace-nowrap text-[#9ca3af]">${dev}</span></div>`;
+                  const pv3 = (state.previews || []).find(p => p.game_date === r.date && shortCode(p.home_team_code) === shortCode(r.home) && shortCode(p.away_team_code) === shortCode(r.away));
+                  const s3H = pv3 ? (pv3.final_locked_home_score ?? pv3.stage3_home_score) : null;
+                  const s3A = pv3 ? (pv3.final_locked_away_score ?? pv3.stage3_away_score) : null;
+                  const hasStage3 = [s3H, s3A].every(v => v != null && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) > 0);
+                  const stage3Dev = hasStage3 ? `오차 ${Math.abs((Math.round(Number(s3H)) - Math.round(Number(s3A))) - (grade.actH - grade.actA)).toFixed(1)}` : '-';
+                  const stage2Dev = hasFinal ? `오차 ${Number(grade.err).toFixed(1)}` : '-';
                   const scoreRows = [
-                    scoreRow('1차 기본 예상', `${Number(r.predH || 0).toFixed(1)} : ${Number(r.predA || 0).toFixed(1)}`, `오차 ${baseErr.toFixed(1)}`, 'text-[#cbd5e1]'),
-                    scoreRow('최종 프리뷰', hasFinal ? `${grade.officialH} : ${grade.officialA}` : '기록 없음 · 1차 채점', hasFinal ? `오차 ${Number(grade.err).toFixed(1)}` : '-', 'text-[#ead5a3]'),
-                    scoreRow('실제 결과', `${grade.actH} : ${grade.actA}`, '확정', 'text-[#4ade80]')
+                    scoreRow('1차 예상', `${Number(r.predH || 0).toFixed(1)} : ${Number(r.predA || 0).toFixed(1)}`, `오차 ${baseErr.toFixed(1)}`, 'text-[#cbd5e1]'),
+                    scoreRow('2차 예상', hasFinal ? `${grade.officialH} : ${grade.officialA}` : '기록 없음 · 1차 채점', stage2Dev, 'text-[#ead5a3]'),
+                    scoreRow('최종 예상', hasStage3 ? `${Math.round(Number(s3H))} : ${Math.round(Number(s3A))}` : '- : -', stage3Dev, 'text-[#ead5a3]'),
+                    scoreRow('실제 결과', `${grade.actH} : ${grade.actA}`, hasStage3 ? stage3Dev : stage2Dev, 'text-[#4ade80]')
                   ].join('');
                   return `
                     <div data-rid="${r.id}" class="rev-item bg-[#141822] border border-white/[0.07] rounded-xl p-3 cursor-pointer">
