@@ -537,7 +537,7 @@
         <div class="space-y-2.5 text-[12px] text-[#d1d5db] leading-relaxed">
           <p><strong class="text-white">SCOPE · SPORTS DATA ENGINE</strong>은 팀 전력·일정 피로도·부상자 변수를 반영해 예상 스코어를 산출하는 리얼 블랙 스포츠 분석 엔진입니다.</p>
           <div class="bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 space-y-1.5 text-[11.5px]">
-            <div><span class="text-white font-bold">FREE (무료·광고):</span> 1차 프리뷰 하루 2경기 선택 열람 · 복기(당일분 18:00 공개)</div>
+            <div><span class="text-white font-bold">FREE (무료·광고):</span> 1차 프리뷰 하루 2경기 선택 열람 · 복기(당일분은 결과 등록 후 공개)</div>
             <div><span class="text-[#4ade80] font-bold">BASIC (월 3,900원):</span> 광고 제거 · 1차 프리뷰 전 경기 무제한 열람</div>
             <div><span class="text-[#60a5fa] font-bold">PRO (월 7,900원):</span> 경기 상세(육각·스탯 비교·주전 결장 토글) · 팀 흐름 추세 밴드 &amp; 2라인 비교</div>
             <div><span class="text-[#ead5a3] font-bold">PREMIUM (월 12,900원):</span> 최종 프리뷰(2차 예상·우세 전환·쿼터별 2D 전개) · 30분 전 알림</div>
@@ -1348,7 +1348,7 @@
           screenTag: '복기 탭 (전 등급 공개)',
           focusLabel: '경기 터치 시 3단 복기 펼침',
           title: '복기 경기 & 최종 프리뷰 자동 채점 확인 (전 등급 공개)',
-          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개되며, 당일 경기 복기는 매일 18:00(KST) 정시에 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 복기와 최종 프리뷰의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
+          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개되며, 당일 경기 복기는 결과 등록 후 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 복기와 최종 프리뷰의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
           tip: '상단 ? 버튼이나 하단 [메뉴 → 튜토리얼 다시 보기]에서 언제든 이 가이드를 다시 볼 수 있습니다.'
         }
       ];
@@ -1667,6 +1667,7 @@
           state.reviews = [];
           revs.forEach((r, i) => {
             if (r.league && String(r.league).toUpperCase() !== 'NBA') return;
+            if (r.actual_home_score == null || r.actual_away_score == null) return;
             const hc = shortCode(r.home_team_code || r.home_team);
             const ac = shortCode(r.away_team_code || r.away_team);
             const rKey = `${r.game_date || ''}_${hc}_${ac}`;
@@ -3690,8 +3691,7 @@ function renderGameDetail(container) {
       function isReviewLocked(date) {
         const d = String(date || '').slice(0, 10);
         const today = getKstTodayYmd();
-        const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
-        return d > today || (d === today && kstHour < 18);
+        return d > today;
       }
 
       function findGradedFinalPreview(date, home, away) {
@@ -3738,7 +3738,7 @@ function renderGameDetail(container) {
         }
 
         const openRevs = state.reviews.filter(r => !isReviewLocked(r.date)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-        const todayLocked = isReviewLocked(getKstTodayYmd());
+        
         if (state.reviews.some(r => r.id === state.expandedReviewId && isReviewLocked(r.date))) state.expandedReviewId = null;
         const revDates = [...new Set(openRevs.map(r => r.date))].slice(0, 3);
         const revDate = revDates.includes(state.reviewDate) ? state.reviewDate : (revDates[0] || '공개 대기');
@@ -3784,7 +3784,7 @@ function renderGameDetail(container) {
                 <button id="rev-date-next-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer shrink-0 ${hasNewerRev ? '' : 'opacity-30 pointer-events-none'}">&rsaquo;</button>
               </div>
               
-              ${todayLocked ? '<div class="mb-3 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/35 px-3 py-2 text-[11px] font-bold text-[#ead5a3]">⏰ 오늘 경기 복기는 매일 18:00(KST) 정시 공개 예정</div>' : ''}
+              
 
               <div class="grid grid-cols-2 gap-2.5 mb-3.5">
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
@@ -4515,4 +4515,44 @@ function renderGameDetail(container) {
     })();
   </script>
 
+<!-- AUDIT_004A_OK 2027-01-02 -->
+<script id="scope-direct-edit-mode">
+(() => {
+  if (new URLSearchParams(location.search).get('edit') !== '1') return;
+  const E = window.__scopeEdit = { sel: null, log: [], undoStack: [], pushUndo: u => E.undoStack.push(u), addLog: l => E.log.push(l) };
+  const make = (tag, txt, css, parent) => { const n = document.createElement(tag); n.textContent = txt; n.style.cssText = css; return parent.appendChild(n); };
+  make('style', '.scope-edit-sel{outline:2px dashed #38bdf8!important;outline-offset:2px;user-select:text!important;-webkit-user-select:text!important}.preview-game-card button *{pointer-events:auto!important}body{padding-top:44px}#main-header{top:44px!important}', '', document.head);
+  const bar = make('div', '', 'position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:44px;z-index:2147483647;display:flex;gap:4px;align-items:center;justify-content:center;background:#111318;border-bottom:1px solid #38bdf8', document.body);
+  const btn = (label, fn) => { const b = make('button', label, 'padding:6px 8px;font-size:12px;font-weight:700;color:#fff;border:1px solid #475569;border-radius:8px;white-space:nowrap', bar); b.type = 'button'; b.onclick = () => { if (E.sel) E.sel.blur(); fn(b); }; };
+  let editing = true; const text = el => el.textContent.replace(/\s+/g, ' ').trim();
+  const snap = n => ({ n, v: n.nodeValue, kids: [...n.childNodes].map(snap) });
+  const restore = s => { if (s.n.nodeType === 1) { s.n.replaceChildren(...s.kids.map(k => k.n)); s.kids.forEach(restore); } else s.n.nodeValue = s.v; };
+  btn('직접 편집 모드', b => { editing = !editing; b.textContent = editing ? '직접 편집 모드' : '화면 이동 모드'; });
+  btn('되돌리기', () => { const u = E.undoStack.pop(); if (u) { restore(u); E.log.pop(); } });
+  btn('수정내역 복사', () => {
+    const out = E.log.map((l, i) => `${i + 1}. "${l.before}" → "${l.after}"`).join('\n') || '수정 내역 없음';
+    const fallback = () => window.prompt('아래 내용을 복사하세요', out);
+    navigator.clipboard ? navigator.clipboard.writeText(out).then(() => alert('복사했습니다'), fallback) : fallback();
+  });
+  btn('종료', () => { const u = new URL(location.href); u.searchParams.delete('edit'); location.replace(u.href); });
+  document.addEventListener('click', e => {
+    const el = e.target; if (!editing || bar.contains(el)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (E.sel && E.sel.contains(el)) return;
+    if (E.sel) E.sel.blur();
+    if (!(el instanceof HTMLElement) || ![...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) return;
+    const old = snap(el), before = text(el);
+    E.sel = el; el.contentEditable = 'true'; el.classList.add('scope-edit-sel'); el.focus();
+    el.addEventListener('blur', () => {
+      el.removeAttribute('contenteditable'); el.classList.remove('scope-edit-sel'); E.sel = null;
+      if (text(el) !== before) { E.pushUndo(old); E.addLog({ before, after: text(el) }); }
+    }, { once: true });
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (!E.sel || e.isComposing) return; e.stopImmediatePropagation();
+    if (e.key === 'Enter') { e.preventDefault(); E.sel.blur(); }
+    else if (e.key === ' ' && E.sel.closest('button')) { e.preventDefault(); document.execCommand('insertText', false, ' '); }
+  }, true);
+})();
+</script>
 </body></html>
