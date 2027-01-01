@@ -3740,8 +3740,12 @@ function renderGameDetail(container) {
         const openRevs = state.reviews.filter(r => !isReviewLocked(r.date)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
         const todayLocked = isReviewLocked(getKstTodayYmd());
         if (state.reviews.some(r => r.id === state.expandedReviewId && isReviewLocked(r.date))) state.expandedReviewId = null;
-        const latestRevDate = openRevs[0] ? openRevs[0].date : '공개 대기';
-        const dayRevs = openRevs.filter(r => r.date === latestRevDate);
+        const revDates = [...new Set(openRevs.map(r => r.date))].slice(0, 3);
+        const revDate = revDates.includes(state.reviewDate) ? state.reviewDate : (revDates[0] || '공개 대기');
+        const revPos = Math.max(0, revDates.indexOf(revDate));
+        const hasOlderRev = revPos < revDates.length - 1;
+        const hasNewerRev = revPos > 0;
+        const dayRevs = openRevs.filter(r => r.date === revDate);
         const dayGrades = dayRevs.map(r => resolveOfficialReviewGrade(r));
         const dayHits = dayGrades.filter(g => g.hit).length;
         const dayMiss = dayGrades.length - dayHits;
@@ -3772,17 +3776,23 @@ function renderGameDetail(container) {
         container.innerHTML = `
           <div class="animate-view space-y-3">
             <div class="bg-[#0e1015] border border-white/[0.08] rounded-2xl p-4">
-              <div class="text-[14px] font-black text-white">최종 프리뷰 공식 픽 복기 (${latestRevDate})</div>
-              <div class="text-[11px] text-[#8e8e93] mt-0.5 mb-3">공식 채점은 최종 프리뷰 기준이며, 1차 기본 예상은 참고 행으로 함께 표시합니다</div>
+              <div class="rounded-2xl bg-[#10141e] border border-white/[0.08] px-2.5 py-2 mb-3 flex items-center justify-between gap-2">
+                <button id="rev-date-prev-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer shrink-0 ${hasOlderRev ? '' : 'opacity-30 pointer-events-none'}">&lsaquo;</button>
+                <div class="text-center min-w-0">
+                  <div class="text-[13.5px] font-extrabold text-white">${formatKoreanDateLabel(revDate).split(' ').slice(0, 2).join(' ')}</div>
+                </div>
+                <button id="rev-date-next-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer shrink-0 ${hasNewerRev ? '' : 'opacity-30 pointer-events-none'}">&rsaquo;</button>
+              </div>
+              
               ${todayLocked ? '<div class="mb-3 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/35 px-3 py-2 text-[11px] font-bold text-[#ead5a3]">⏰ 오늘 경기 복기는 매일 18:00(KST) 정시 공개 예정</div>' : ''}
 
               <div class="grid grid-cols-2 gap-2.5 mb-3.5">
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
-                  <div class="text-[10.5px] text-[#8e8e93]">금일 승패 적중</div>
+                  <div class="text-[10.5px] text-[#8e8e93]">승패 적중</div>
                   <div class="text-[17px] font-black text-white mt-1 tabular-nums">${dayHits}승 ${dayMiss}패 <span class="text-[#4ade80] text-[13px]">(${dayPct}%)</span></div>
                 </div>
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
-                  <div class="text-[10.5px] text-[#8e8e93]">해당일 평균 점수 차 오차</div>
+                  <div class="text-[10.5px] text-[#8e8e93]">최종 예상 평균 점수 오차</div>
                   <div class="text-[17px] font-black text-[#ead5a3] mt-1 tabular-nums">${dayMae}점</div>
                 </div>
               </div>
@@ -3847,6 +3857,17 @@ function renderGameDetail(container) {
               </div>
             </div>
           </div>`;
+
+        const moveRevDate = (pos) => {
+          if (!revDates[pos]) return;
+          state.reviewDate = revDates[pos];
+          state.expandedReviewId = null;
+          renderCurrentView();
+        };
+        const revPrevBtn = document.getElementById('rev-date-prev-btn');
+        if (revPrevBtn) revPrevBtn.onclick = () => moveRevDate(revPos + 1);
+        const revNextBtn = document.getElementById('rev-date-next-btn');
+        if (revNextBtn) revNextBtn.onclick = () => moveRevDate(revPos - 1);
 
         document.querySelectorAll('.rev-item').forEach(el => {
           el.onclick = () => { state.expandedReviewId = state.expandedReviewId === el.dataset.rid ? null : el.dataset.rid; renderCurrentView(); };
