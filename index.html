@@ -2907,7 +2907,17 @@
           const baseA = snapBase ? snapBase.away : Number(p.base_away_score || 0);
           const finalH = Math.round(Number(p.final_home_score || 0));
           const finalA = Math.round(Number(p.final_away_score || 0));
-          const baseDiffAbs = Math.abs(baseH - baseA).toFixed(1);
+          const shownBaseH = Number(baseH.toFixed(1));
+          const shownBaseA = Number(baseA.toFixed(1));
+          const baseDiffAbs = Math.abs(shownBaseH - shownBaseA).toFixed(1);
+          const finalGap = Math.abs(finalH - finalA);
+          const signedPts = (d) => { const v = Math.round(d * 10) / 10; return `${v > 0 ? '+' : ''}${v.toFixed(1)}`; };
+          const gapRow = (p.final_home_score != null && p.final_away_score != null && shownBaseH > 0 && shownBaseA > 0) ? `
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] font-bold text-slate-300 tabular-nums">
+              <span class="text-[#ead5a3] whitespace-nowrap">${finalGap}점 차 예상</span>
+              <span class="whitespace-nowrap">1차 대비 ${pvEsc(homeShort)} ${signedPts(finalH - shownBaseH)}점</span>
+              <span class="whitespace-nowrap">${pvEsc(awayShort)} ${signedPts(finalA - shownBaseA)}점</span>
+            </div>` : '';
 
           const homeFinalFav = p.final_fav_team ? (pvCode(p.final_fav_team) === homeCode) : (finalH >= finalA);
           const homeBaseFav = baseH >= baseA;
@@ -2975,12 +2985,12 @@
                 </div>
               </div>
             </div>`) : `
-            <div class="rounded-xl bg-[#141925] border ${theme.border} px-3.5 py-3 flex items-center justify-between gap-2">
+            <div class="rounded-xl bg-[#141925] border ${theme.border} px-3.5 py-3 flex flex-wrap items-center justify-between gap-2">
               <div class="inline-flex items-center gap-1.5 min-w-0">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${theme.accentHex};"></span>
-                <span class="text-[12px] font-extrabold ${theme.text} truncate">${pvEsc(favShort)} 승리 유력 · 우세 유지</span>
+                <span class="text-[12px] font-extrabold ${theme.text} break-keep leading-snug">${pvEsc(favShort)} 승리 유력 · 우세 유지</span>
               </div>
-              <span class="text-[10.5px] font-semibold text-slate-400 shrink-0">1차 우세 (+${baseDiffAbs}) 유지</span>
+              <span class="text-[10.5px] font-semibold text-slate-400 shrink-0 whitespace-nowrap">1차 ${baseDiffAbs}점 차 → 최종 ${finalGap}점 차</span>
             </div>`;
 
           const tipStr = p.tipoff_kst ? `${String(p.tipoff_kst).slice(0, 5)} 팁오프` : '팁오프 예정';
@@ -3027,6 +3037,7 @@
                 <div class='flex justify-center'><span class='px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border whitespace-nowrap ${theme.statusPill}'>최종 예상</span></div>
                 <div class='text-center text-[22px] font-black tabular-nums whitespace-nowrap ${!homeFinalFav ? theme.text : 'text-slate-400'}'>${hasFinal ? finalA : '-'}</div>
               </div>
+              ${gapRow}
               <div class='mt-2 text-right text-[11px] font-bold text-slate-400 whitespace-nowrap'>상세 전술 보기 ›</div>`;
             return listCard.replace('</button>', finalRow + '</button>');
           }
@@ -3074,6 +3085,7 @@
                       </div>
                       <div class="text-center text-3xl font-black tracking-tight tabular-nums ${!homeFinalFav ? theme.text : 'text-[#94a3b8]'}">${finalA}</div>
                     </div>
+                    ${gapRow}
                     ${shiftBanner}
                     <div class="space-y-1.5 pt-0.5">
                       <div class="text-[11.5px] font-bold text-slate-200 px-0.5">최종 판도 · ${pvEsc(favShort)} ${theme.statusLabel}</div>
@@ -3194,8 +3206,8 @@
                 <span>전일</span>
               </button>
               <div class="text-center min-w-0">
-                <div class="text-[13px] font-extrabold text-white tracking-tight truncate">${pvEsc(dateTitle)}</div>
-                <div class="text-[10px] text-slate-400 font-medium truncate mt-0.5">${pvEsc(dateSub)}</div>
+                <div class="text-[13px] font-extrabold text-white tracking-tight break-keep leading-snug">${pvEsc(dateTitle)}</div>
+                <div class="text-[10px] text-slate-400 font-medium break-keep leading-snug mt-0.5">${pvEsc(dateSub)}</div>
               </div>
               <button id="prev-date-next-btn" type="button" class="px-2.5 h-8 rounded-full bg-[#171d2b] border border-white/[0.08] flex items-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer shrink-0 ${hasNewer ? '' : 'opacity-35 pointer-events-none'}">
                 <span>내일</span>
