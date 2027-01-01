@@ -177,10 +177,16 @@
     #lineup-ticker .lineup-ticker-track, #lineup-ticker [class~="text-[11.5px]"] { font-size: 14.5px !important; line-height: 1.6 !important; }
 
     /* 경기 카드: 팀명·팁오프·스코어·부상자 */
-    .game-card > div:first-child { flex-wrap: wrap; }
-    .game-card > div:first-child > div { flex: 1 1 100%; }
-    .game-card > div:first-child > button { margin-left: auto; }
-    .game-card > div:first-child .truncate { white-space: normal; }
+    .game-card > div:first-child { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 6px; }
+    .game-card > div:first-child > div { flex: 1 1 0%; min-width: 0; gap: 4px; }
+    .game-card .fav-star-btn { flex-shrink: 0; }
+    .game-card .gc-time { flex-shrink: 0; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .game-card .gc-title { min-width: 0; font-size: 12.5px; font-weight: 900; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .game-card .alert-bell-btn { font-size: 11px; line-height: 1.4; padding: 3px 8px; gap: 3px; white-space: nowrap; flex-shrink: 0; }
+    .game-card .alert-prm-tag { font-size: 9px; padding: 0 3px; }
+    @media (max-width: 389px) {
+      .game-card .gc-time, .game-card .gc-title { font-size: 11px; }
+    }
     .game-card [class~="text-[12px]"] { font-size: 15.5px !important; font-weight: 900 !important; }
     .game-card [class~="text-[11.5px]"] { font-size: 14px !important; color: #f1f5f9 !important; }
     .game-card [class~="text-[11px]"] { font-size: 14.5px !important; line-height: 1.6 !important; }
@@ -321,7 +327,8 @@
     <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-[#000000]/95 backdrop-blur-xl border-t border-white/[0.08] px-1 py-2">
       <div class="grid grid-cols-5 gap-0">
         <!-- 1. 1차 프리뷰 -->
-        <button type="button" data-tab="games" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-white transition-colors cursor-pointer">
+        <button type="button" data-tab="games" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-white transition-colors relative cursor-pointer">
+          <span class="absolute -top-1.5 right-0 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-[#FACC15] text-[#111827] border border-[#EAB308] leading-none">BASIC</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3.5" y="5" width="17" height="15" rx="2.2"></rect>
             <path d="M8 3.5V7"></path>
@@ -347,7 +354,7 @@
 
         <!-- 3. 최종 프리뷰 (PREMIUM 골드) -->
         <button type="button" data-tab="preview" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[#6b7280] transition-colors relative cursor-pointer">
-          <span class="absolute top-0.5 right-0.5 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3] border border-[#d4af37]/45 leading-none">PRM</span>
+          <span class="absolute top-0.5 right-0.5 px-1 py-[0.5px] rounded text-[7px] font-extrabold bg-gradient-to-br from-[#A855F7] to-[#7C3AED] text-white border border-[#A855F7] leading-none">PRM</span>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="8.2"></circle>
             <circle cx="12" cy="12" r="3.1"></circle>
@@ -2388,11 +2395,11 @@
                     <div class="flex items-center justify-between gap-2 mb-3">
                       <div class="flex items-center gap-1.5 min-w-0">
                         <button type="button" data-fav-id="${g.id}" class="fav-star-btn text-[16px] leading-none cursor-pointer ${isFav ? 'text-[#fbbf24]' : 'text-[#4b5563] hover:text-[#9ca3af]'}" title="관심 경기 최상단 고정">${isFav ? '★' : '☆'}</button>
-                        <span class="text-[11.5px] font-extrabold text-[#9ca3af] tabular-nums">${g.time}</span>
-                        <span class="text-[12px] font-extrabold text-white truncate">${hM.name} vs ${aM.name}</span>
+                        <span class="gc-time text-[#9ca3af] tabular-nums">${g.time}</span>
+                        <span class="gc-title text-white" title="${hM.name} vs ${aM.name}">${hM.short} vs ${aM.short}</span>
                       </div>
-                      <button type="button" data-alert-id="${g.id}" class="alert-bell-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-colors shrink-0 cursor-pointer ${isAlert && state.userTier === 'PREMIUM' ? 'bg-[#d4af37]/20 border-[#d4af37]/50 text-[#ead5a3]' : 'bg-white/[0.05] border-white/10 text-[#8e8e93] hover:text-white'}" title="PREMIUM 전용 · 팁오프 30분 전 라인업 변동 알림">
-                        <span>🔔</span><span>30분 전 알림</span>${state.userTier !== 'PREMIUM' ? '<span class="px-1 rounded text-[8px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">PRM</span>' : ''}
+                      <button type="button" data-alert-id="${g.id}" class="alert-bell-btn inline-flex items-center rounded-full font-bold border transition-colors cursor-pointer ${isAlert && state.userTier === 'PREMIUM' ? 'bg-[#d4af37]/20 border-[#d4af37]/50 text-[#ead5a3]' : 'bg-white/[0.05] border-white/10 text-[#8e8e93] hover:text-white'}" title="PREMIUM 전용 · 팁오프 30분 전 라인업 변동 알림">
+                        <span>🔔</span><span>30분 전 알림</span>${state.userTier !== 'PREMIUM' ? '<span class="alert-prm-tag rounded font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">PRM</span>' : ''}
                       </button>
                     </div>
 
