@@ -4523,23 +4523,50 @@ function renderGameDetail(container) {
   const make = (tag, txt, css, parent) => { const n = document.createElement(tag); n.textContent = txt; n.style.cssText = css; return parent.appendChild(n); };
   make('style', '.scope-edit-sel{outline:2px dashed #38bdf8!important;outline-offset:2px;user-select:text!important;-webkit-user-select:text!important}.preview-game-card button *{pointer-events:auto!important}body{padding-top:44px}#main-header{top:44px!important}', '', document.head);
   const bar = make('div', '', 'position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:44px;z-index:2147483647;display:flex;gap:4px;align-items:center;justify-content:center;background:#111318;border-bottom:1px solid #38bdf8', document.body);
-  const btn = (label, fn) => { const b = make('button', label, 'padding:6px 8px;font-size:12px;font-weight:700;color:#fff;border:1px solid #475569;border-radius:8px;white-space:nowrap', bar); b.type = 'button'; b.onclick = () => { if (E.sel) E.sel.blur(); fn(b); }; };
+  const btn = (label, fn) => { const b = make('button', label, 'padding:6px 8px;font-size:12px;font-weight:700;color:#fff;border:1px solid #475569;border-radius:8px;white-space:nowrap', bar); b.type = 'button'; b.onclick = () => { if (E.sel) E.sel.blur(); mini.style.display = 'none'; fn(b); }; };
   let editing = true; const text = el => el.textContent.replace(/\s+/g, ' ').trim();
   const snap = n => ({ n, v: n.nodeValue, kids: [...n.childNodes].map(snap) });
   const restore = s => { if (s.n.nodeType === 1) { s.n.replaceChildren(...s.kids.map(k => k.n)); s.kids.forEach(restore); } else s.n.nodeValue = s.v; };
   btn('직접 편집 모드', b => { editing = !editing; b.textContent = editing ? '직접 편집 모드' : '화면 이동 모드'; });
-  btn('되돌리기', () => { const u = E.undoStack.pop(); if (u) { restore(u); E.log.pop(); } });
+  btn('되돌리기', () => { const u = E.undoStack.pop(); if (u) { typeof u === 'function' ? u() : restore(u); E.log.pop(); } });
   btn('수정내역 복사', () => {
     const out = E.log.map((l, i) => `${i + 1}. "${l.before}" → "${l.after}"`).join('\n') || '수정 내역 없음';
     const fallback = () => window.prompt('아래 내용을 복사하세요', out);
     navigator.clipboard ? navigator.clipboard.writeText(out).then(() => alert('복사했습니다'), fallback) : fallback();
   });
   btn('종료', () => { const u = new URL(location.href); u.searchParams.delete('edit'); location.replace(u.href); });
+  const mini = make('div', '', 'position:fixed;z-index:2147483647;display:none;width:max-content;gap:4px;align-items:center;padding:4px;background:#111318;color:#fff;border:1px solid #38bdf8;border-radius:8px;font-size:12px;white-space:nowrap', document.body);
+  const NO = '.ci-text-silverGold,.ci-wordmark-main,.ci-wordmark-sub,#header-ci-symbol,#entry-ci-symbol'; let target = null;
+  const rec = (n, after, undo) => { E.pushUndo(undo); E.addLog({ before: `${n.tagName.toLowerCase()}${n.id ? '#' + n.id : ''} ${text(n).slice(0, 20)}`, after }); };
+  const styleUndo = n => { const s = n.getAttribute('style'); return () => s === null ? n.removeAttribute('style') : n.setAttribute('style', s); };
+  const act = k => {
+    const n = target; if (E.sel) E.sel.blur(); if (!n || !n.isConnected) return;
+    if (k === '삭제') { const u = styleUndo(n); n.style.setProperty('display', 'none', 'important'); mini.style.display = 'none'; rec(n, k, u); return; }
+    const sib = k === '위로' ? n.previousElementSibling : n.nextElementSibling, p = n.parentNode, next = n.nextSibling;
+    if (!sib || sib === bar || sib === mini || sib.matches(`script,style,${NO}`) || sib.querySelector(NO)) return;
+    p.insertBefore(n, k === '위로' ? sib : sib.nextSibling);
+    rec(n, k, () => p.insertBefore(n, next && next.parentNode === p ? next : null));
+  };
+  ['삭제', '위로', '아래로'].forEach(k => { const b = make('button', k, 'padding:4px 6px', mini); b.type = 'button'; b.onclick = () => act(k); });
+  [['글자색', 'color'], ['배경색', 'background']].forEach(([k, prop]) => {
+    const i = make('input', '', 'width:24px;height:24px', make('label', k, 'display:flex;gap:2px;align-items:center', mini)); i.type = 'color';
+    let n = null, undo = null;
+    i.oninput = () => { if (!undo && target) { if (E.sel) E.sel.blur(); n = target; undo = styleUndo(n); } if (n) n.style.setProperty(prop, i.value, 'important'); };
+    i.onchange = () => { if (undo) rec(n, `${k} ${i.value}`, undo); n = undo = null; };
+  });
+  const showMini = el => {
+    const ok = el instanceof Element && !el.matches('html,body,#app-shell,#main-content') && !el.closest(NO) && !el.querySelector(NO);
+    target = ok ? el : null; mini.style.display = ok ? 'flex' : 'none'; if (!ok) return;
+    const r = el.getBoundingClientRect(), top = r.top - mini.offsetHeight - 6;
+    mini.style.left = Math.max(4, Math.min(r.left, innerWidth - mini.offsetWidth - 4)) + 'px';
+    mini.style.top = Math.max(48, Math.min(top < 48 ? r.bottom + 6 : top, innerHeight - mini.offsetHeight - 4)) + 'px';
+  };
   document.addEventListener('click', e => {
-    const el = e.target; if (!editing || bar.contains(el)) return;
+    const el = e.target; if (!editing || bar.contains(el) || mini.contains(el)) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (E.sel && E.sel.contains(el)) return;
     if (E.sel) E.sel.blur();
+    showMini(el);
     if (!(el instanceof HTMLElement) || ![...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) return;
     const old = snap(el), before = text(el);
     E.sel = el; el.contentEditable = 'true'; el.classList.add('scope-edit-sel'); el.focus();
