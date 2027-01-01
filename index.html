@@ -1096,8 +1096,8 @@
       }
 
       const FALLBACK_DATES = [
-        { key: '2026-12-24', label: '12.24 (목) 어제 경기' },
-        { key: '2026-12-25', label: '12.25 (금) 오늘의 경기' }
+        { key: '2026-12-24', label: '12.24 (목)' },
+        { key: '2026-12-25', label: '12.25 (금)' }
       ];
 
       const FALLBACK_GAMES = [
@@ -1605,7 +1605,7 @@
           const todayKst = getKstTodayYmd();
           state.dates = activeDates.map(d => ({
             key: d,
-            label: formatKoreanDateLabel(d)
+            label: formatKoreanDateLabel(d).split(' ').slice(0, 2).join(' ')
           }));
           const todayIdx = state.dates.findIndex(x => x.key === todayKst);
           state.dateIdx = todayIdx !== -1 ? todayIdx : (state.dates.length - 1);
@@ -2279,8 +2279,8 @@
             <div class="flex items-center justify-between bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
               <button id="date-prev-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${state.dateIdx === 0 ? 'opacity-30' : ''}">&lsaquo;</button>
               <div class="text-center">
-                <div class="text-[13.5px] font-extrabold text-white">${curDate ? curDate.label : '오늘의 경기'}</div>
-                <div class="text-[10px] text-[#8e8e93] font-medium mt-0.5">각 경기 시작 30분 전 최종 라인업 반영</div>
+                <div class="text-[13.5px] font-extrabold text-white">${curDate ? curDate.label : formatKoreanDateLabel(getKstTodayYmd()).split(' ').slice(0, 2).join(' ')}</div>
+                
               </div>
               <button id="date-next-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${state.dateIdx >= state.dates.length - 1 ? 'opacity-30' : ''}">&rsaquo;</button>
             </div>
