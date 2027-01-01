@@ -2543,10 +2543,13 @@
         }
 
         const allPrevs = Array.isArray(state.previews) ? state.previews : [];
-        const dates = [...new Set(allPrevs.map(p => p.game_date).filter(Boolean))]
+        const dataDates = [...new Set(allPrevs.map(p => p.game_date).filter(Boolean))]
           .sort((a, b) => (a < b ? 1 : -1))
           .slice(0, 3);
-        const activeDate = (state.previewDate && dates.includes(state.previewDate)) ? state.previewDate : (dates[0] || '');
+        const todayYmd = getKstTodayYmd();
+        const tomorrowYmd = new Date(Date.parse(`${todayYmd}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+        const dates = [...new Set([...dataDates, todayYmd, tomorrowYmd])].sort((a, b) => (a < b ? 1 : -1));
+        const activeDate = (state.previewDate && dates.includes(state.previewDate)) ? state.previewDate : (dataDates[0] || todayYmd);
         const curDatePos = Math.max(0, dates.indexOf(activeDate));
         const hasOlder = curDatePos < dates.length - 1;
         const hasNewer = curDatePos > 0;
@@ -2555,15 +2558,7 @@
         const switchCnt = dayPrevs.filter(p => String(p.verdict_type || '').toUpperCase() === 'SWITCH').length;
         const holdCnt = dayPrevs.length - switchCnt;
 
-        const dateTitle = activeDate
-          ? (typeof formatKoreanDateLabel === 'function' ? formatKoreanDateLabel(activeDate) : activeDate)
-          : '예정 경기 최종 프리뷰';
-        const isStaleLatest = curDatePos === 0 && !!activeDate && activeDate < getKstTodayYmd();
-        const dateSub = isStaleLatest
-          ? '오늘 최종 프리뷰 미수신 · 지난 경기일 자료 표시 중'
-          : curDatePos === 0
-            ? '최종 프리뷰 · 경기 시작 30분 전 최종 라인업 반영'
-            : `지난 최종 프리뷰 (${curDatePos}일 전 · 최근 3일 보관)`;
+        const dateTitle = formatKoreanDateLabel(activeDate).split(' ').slice(0, 2).join(' ');
 
         const alertIconSVG = (isSwitch) => {
           const color = 'currentColor';
@@ -3122,18 +3117,11 @@
         container.innerHTML = `
           <div class="animate-view space-y-3 pb-4">
             <div class="rounded-2xl bg-[#10141e] border border-white/[0.08] px-2.5 py-2 flex items-center justify-between gap-2">
-              <button id="prev-date-back-btn" type="button" class="px-2.5 h-8 rounded-full bg-[#171d2b] border border-white/[0.08] flex items-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer shrink-0 ${hasOlder ? '' : 'opacity-35 pointer-events-none'}">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                <span>전일</span>
-              </button>
+              <button id="prev-date-back-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer shrink-0 ${hasOlder ? '' : 'opacity-30 pointer-events-none'}">&lsaquo;</button>
               <div class="text-center min-w-0">
-                <div class="text-[13px] font-extrabold text-white tracking-tight break-keep leading-snug">${pvEsc(dateTitle)}</div>
-                <div class="text-[10px] text-slate-400 font-medium break-keep leading-snug mt-0.5">${pvEsc(dateSub)}</div>
+                <div class="text-[13.5px] font-extrabold text-white">${pvEsc(dateTitle)}</div>
               </div>
-              <button id="prev-date-next-btn" type="button" class="px-2.5 h-8 rounded-full bg-[#171d2b] border border-white/[0.08] flex items-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer shrink-0 ${hasNewer ? '' : 'opacity-35 pointer-events-none'}">
-                <span>내일</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
+              <button id="prev-date-next-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer shrink-0 ${hasNewer ? '' : 'opacity-30 pointer-events-none'}">&rsaquo;</button>
             </div>
 
             <div class="px-3 py-2 rounded-xl bg-[#0a0d15] border border-white/[0.07] flex items-center justify-between gap-2">
@@ -3159,8 +3147,7 @@
             <div class="space-y-3">
               ${dayPrevs.length ? dayPrevs.map(renderCard).join('') : `
                 <div class="rounded-2xl bg-[#0e121b] border border-white/[0.08] px-5 py-12 text-center space-y-2">
-                  <div class="text-[13.5px] font-extrabold text-white">${state.previewLoading ? '최종 프리뷰를 불러오는 중...' : '표시할 최종 프리뷰가 없습니다'}</div>
-                  <p class="text-[11.5px] text-slate-400">잠시 후 오른쪽 새로고침 버튼을 눌러주세요.</p>
+                  <div class="text-[13.5px] font-extrabold text-white">${state.previewLoading ? '최종 프리뷰를 불러오는 중...' : '2차 예상 생성 대기 중'}</div>
                 </div>`}
             </div>
           </div>`;
@@ -3172,6 +3159,7 @@
         const refBtn = document.getElementById('prev-refresh-btn');
         if (refBtn) refBtn.onclick = async () => {
           await loadPreviewAndGradeData();
+          state.previewDate = activeDate;
           if (typeof showToast === 'function') showToast('최신 최종 프리뷰 데이터를 반영했습니다');
           if (state.activeTab === 'preview') renderPreviewTab(container);
         };
