@@ -174,7 +174,10 @@
     .text-slate-300, [class~="text-[#9ca3af]"], [class~="text-[#94a3b8]"] { color: #d5dde8 !important; }
 
     /* 실시간 전광판 */
-    #lineup-ticker .lineup-ticker-track, #lineup-ticker [class~="text-[11.5px]"] { font-size: 14.5px !important; line-height: 1.6 !important; }
+    #lineup-ticker [class~="text-[11.5px]"] { font-size: 14.5px !important; line-height: 1.6 !important; }
+    #lineup-ticker .lineup-slides { display: grid; grid-template-columns: minmax(0, 1fr); }
+    #lineup-ticker .lineup-slide { grid-area: 1 / 1; visibility: hidden; }
+    #lineup-ticker .lineup-slide.on { visibility: visible; animation: fadeSlideUp 0.4s ease both; }
 
     /* 경기 카드: 팀명·팁오프·스코어·부상자 */
     .game-card > div:first-child { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 6px; }
@@ -405,10 +408,6 @@
             객관적인 데이터 분석으로<br>오늘의 기분 좋은 희망을 전합니다
           </p>
         </div>
-        <style>
-          .lineup-ticker-track { display: flex; gap: 18px; width: max-content; animation: lineupTickerMove 120s linear infinite; }
-          @keyframes lineupTickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        </style>
 
         <!-- 2 Sport Entry Cards: Silver x Gold Metallic Tone + Realistic Balls + Left Aligned -->
         <div class="relative z-10 space-y-3.5 my-auto py-5">
@@ -2303,12 +2302,12 @@
           const players = teamMap.get(tc);
           const key = normPlayerKey(name);
           if (players.has(key) && st !== 'OUT') return;
-          players.set(key, `${name} <span class="font-extrabold ${st === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${st}</span>`);
+          players.set(key, `<div class="flex items-center justify-between gap-2"><span class="truncate min-w-0">${name}</span><span class="font-extrabold shrink-0 ${st === 'OUT' ? 'text-[#f87171]' : 'text-[#fbbf24]'}">${st}</span></div>`);
         });
         teamMap.forEach((players, tc) => {
-          items.push(`<strong class="font-black text-[#ead5a3]">[${getTeamMeta(tc).name}]</strong> ${[...players.values()].join(', ')}`);
+          items.push(`<div class="font-black text-[#ead5a3] mb-0.5">${getTeamMeta(tc).short}</div>${[...players.values()].join('')}`);
         });
-        (dayGames || []).forEach(g => {
+        (items.length ? [] : dayGames).forEach(g => {
           const note = String(g.statusNote || '').replace(/\s*·?\s*\d{1,2}:\d{2}\s*갱신/g, '').trim();
           if (note && !/변동\s*없음/.test(note)) items.push(`${getTeamMeta(g.home).name} vs ${getTeamMeta(g.away).name} · ${note}`);
         });
@@ -2322,14 +2321,12 @@
               <div class="text-[11.5px] font-semibold text-[#9ca3af]">${!dayGames.length ? '예정된 라인업 속보 없음' : (state.liveInjuries || []).length ? '당일 라인업 변동 없음 · 정상' : '라인업 데이터 수신 대기 중'}</div>
             </div>`;
         }
-        const sep = '<span class="text-[#6b7280]">|</span>';
-        const line = items.map(t => `<span class="whitespace-nowrap">${t}</span>`).join(sep) + sep;
+        const cur = (state.tickerIdx || 0) % items.length;
+        const slides = items.map((t, i) => `<div class="lineup-slide min-w-0${i === cur ? ' on' : ''}">${t}</div>`).join('');
         return `
           <div id="lineup-ticker" data-live="${liveKey}" class="bg-[#0d0f14] border border-[#d4af37]/30 rounded-2xl px-3 py-2.5 overflow-hidden">
             ${headerHtml}
-            <div class="overflow-hidden">
-              <div class="lineup-ticker-track text-[11px] font-semibold text-[#e5e7eb]">${line}${line}</div>
-            </div>
+            <div class="lineup-slides text-[11.5px] font-semibold text-[#e5e7eb]">${slides}</div>
           </div>`;
       }
 
@@ -2475,11 +2472,14 @@
               </div>` : ''}
           </div>`;
 
-        const applyTickerSpeed = () => {
-          const tickerTrack = container.querySelector('.lineup-ticker-track');
-          if (tickerTrack) tickerTrack.style.animationDuration = `${Math.max(120, Math.ceil(tickerTrack.scrollWidth / 2 / 24))}s`;
-        };
-        applyTickerSpeed();
+        clearInterval(state.tickerRotTimer);
+        state.tickerRotTimer = setInterval(() => {
+          if (!container.querySelector('#lineup-ticker')) { clearInterval(state.tickerRotTimer); return; }
+          const slides = container.querySelectorAll('#lineup-ticker .lineup-slide');
+          if (slides.length < 2) return;
+          state.tickerIdx = ((state.tickerIdx || 0) + 1) % slides.length;
+          slides.forEach((el, i) => el.classList.toggle('on', i === state.tickerIdx));
+        }, 4500);
 
         clearInterval(state.tickerTimer);
         state.tickerTimer = setInterval(() => {
@@ -2487,7 +2487,6 @@
           if (!ticker) { clearInterval(state.tickerTimer); return; }
           if (ticker.dataset.live === getUpcomingTickerGames(dayGames).map(g => g.id).join(',')) return;
           ticker.outerHTML = buildLineupTickerHtml(dayGames);
-          applyTickerSpeed();
         }, 10000);
 
         document.getElementById('date-prev-btn').onclick = () => { state.dateIdx = Math.max(0, state.dateIdx - 1); renderCurrentView(); };
