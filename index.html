@@ -147,7 +147,10 @@
     .pv-tactical-arrow { stroke-dasharray: 4 4; animation: pvTacticalDash 1.35s linear infinite; }
     .pv-grid-matchup { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; }
     #detail-players-card { padding: 12px; scroll-margin-top: 16px !important; }
-    #detail-players-card .sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+    #detail-players-card .sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+    #detail-players-card .sim-grid > div:first-child { padding-right: 7px; }
+    #detail-players-card .sim-grid > div + div { padding-left: 7px; border-left: 1px solid rgba(255,255,255,0.12); }
+    #detail-players-card .sim-team-head { text-align: center; white-space: nowrap; }
     #detail-players-card .sim-player-row { gap: 4px; min-width: 0; padding: 7px 8px; }
     #detail-players-card .sim-player-info { flex: 1; min-width: 0; }
     #detail-players-card .sim-player-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-size: 12.5px; font-weight: 800; line-height: 1.4; }
@@ -3304,9 +3307,9 @@ function renderGameDetail(container) {
 
             <!-- 1단. 점수판 -->
             <div class="elevated-card bg-gradient-to-b from-[#141720] to-[#0b0d12] border border-white/12 rounded-3xl p-4">
-              <div class="flex items-center justify-between text-[11.5px] mb-2.5">
+              <div class="flex flex-col items-center justify-center text-center gap-0.5 text-[11.5px] mb-2.5">
                 <span class="text-[#9ca3af] font-bold">${g.time} 팁오프</span>
-                <span class="text-white font-extrabold">${hM.name} vs ${aM.name}</span>
+                <span class="text-white font-extrabold whitespace-nowrap">${hM.short} vs ${aM.short}</span>
               </div>
               <div class="grid grid-cols-[72px_1fr_72px] items-center gap-1 mb-2.5">
                 <div class="flex flex-col items-center gap-1">
@@ -3364,8 +3367,8 @@ function renderGameDetail(container) {
               </div>
               ${renderRadarSvg(c.hRadar, c.aRadar)}
               <div class="flex items-center justify-center gap-4 text-[11px] font-bold mb-3">
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#60a5fa]"></span>${hM.name}</span>
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#30d158]"></span>${aM.name}</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#60a5fa]"></span>${hM.short}</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#30d158]"></span>${aM.short}</span>
               </div>
               <div class="space-y-2.5 pt-3 border-t border-white/[0.07]">
                 ${statRows.map(s => {
@@ -3393,7 +3396,7 @@ function renderGameDetail(container) {
                 <span class="text-[13px] font-extrabold text-white">핵심 선수 출전/결장 시뮬레이션</span>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">PRO</span>
               </div>
-              <div class="text-[11px] text-[#8e8e93] mb-3">스위치를 조절하면 위 점수판과 아래 육각형·5대 스탯이 즉시 재산출됩니다</div>
+              <div class="text-[11px] text-[#8e8e93] mb-3">스위치를 조절하면 위 점수판과 육각형·5대 스탯이 즉시 재산출됩니다</div>
 
               <div class="text-[11px] font-extrabold text-[#60a5fa] mb-1.5">${hM.name} (홈 · 주전 5인 + 부상자)</div>
               <div class="space-y-2 mb-3.5">
@@ -3432,7 +3435,7 @@ function renderGameDetail(container) {
           </div>`;
 
         const simCard = document.getElementById('detail-players-card');
-        simCard.previousElementSibling.before(simCard);
+        // 순서 유지: 점수판 → 육각형 레이더 → 선수 시뮬레이션
         const [, , homeLabel, homeList, awayLabel, awayList] = simCard.children;
         const simGrid = document.createElement('div');
         simGrid.className = 'sim-grid';
@@ -3441,7 +3444,7 @@ function renderGameDetail(container) {
           const col = document.createElement('div');
           col.style.minWidth = '0';
           label.textContent = `${side} · ${meta.short}`;
-          label.classList.add('truncate');
+          label.classList.add('truncate', 'sim-team-head');
           list.classList.remove('mb-3.5');
           col.append(label, list);
           simGrid.append(col);
