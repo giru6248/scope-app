@@ -1096,8 +1096,8 @@
       }
 
       const FALLBACK_DATES = [
-        { key: '2026-12-24', label: '12.24 (목)' },
-        { key: '2026-12-25', label: '12.25 (금)' }
+        { key: '2026-12-24', label: '26.12.24 (목)' },
+        { key: '2026-12-25', label: '26.12.25 (금)' }
       ];
 
       const FALLBACK_GAMES = [
@@ -1491,7 +1491,7 @@
         if (diffDays === 0) suffix = '오늘의 경기';
         else if (diffDays === 1) suffix = '내일 경기';
         else if (diffDays === -1) suffix = '어제 경기';
-        return `${mm}.${dd} (${days[d.getUTCDay()]}) ${suffix}`;
+        return `${String(parts[0]).slice(-2)}.${mm}.${dd} (${days[d.getUTCDay()]}) ${suffix}`;
       }
 
       function setConnectionUI(mode, bannerText) {
