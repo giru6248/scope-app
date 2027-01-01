@@ -2933,26 +2933,8 @@
           };
           const slateGrad = 'linear-gradient(90deg, #2b3447 0%, #374258 100%)';
 
-          const rawQs = Array.isArray(p.quarter_breakdown) ? p.quarter_breakdown : [];
-          let rH = 0, rA = 0;
-          const quarters = rawQs.map((q, idx) => {
-            const qH = Math.round(Number(q.home_pts != null ? q.home_pts : (q.qH || 0)));
-            const qA = Math.round(Number(q.away_pts != null ? q.away_pts : (q.qA || 0)));
-            rH += qH; rA += qA;
-            return {
-              ...q,
-              label: q.label || `${idx + 1}쿼터`,
-              qH, qA,
-              cumH: q.cum_home != null ? Math.round(Number(q.cum_home)) : rH,
-              cumA: q.cum_away != null ? Math.round(Number(q.cum_away)) : rA,
-              note: q.pace_note || q.note || q.tactical_note || ''
-            };
-          });
-          const qIdx = Math.min(Math.max(0, state.previewQuarterMap[gid] || 0), Math.max(0, quarters.length - 1));
-          const curQ = quarters[qIdx] || null;
-          const cumText = curQ
-            ? (qIdx === quarters.length - 1 ? `최종 ${curQ.cumH} : ${curQ.cumA}` : `${curQ.label} 누적 ${curQ.cumH} : ${curQ.cumA}`)
-            : `최종 ${finalH} : ${finalA}`;
+          // 쿼터별 예상 점수 · 로테이션 득점 · 2D 코트 존은 표시하지 않음 (quarter_breakdown 미사용)
+          const curQ = null;
 
           const shiftBanner = isSwitch ? (homeFinalFav ? `
             <div class="rounded-xl bg-[#141925] border border-white/[0.08] px-3 py-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
