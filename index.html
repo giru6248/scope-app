@@ -3869,7 +3869,7 @@ function renderGameDetail(container) {
 
               <div class="grid grid-cols-2 gap-2.5 mb-3.5">
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
-                  <div class="text-[10.5px] text-[#8e8e93]">해당일 승패 적중</div>
+                  <div class="text-[10.5px] text-[#8e8e93]">금일 승패 적중</div>
                   <div class="text-[17px] font-black text-white mt-1 tabular-nums">${dayHits}승 ${dayMiss}패 <span class="text-[#4ade80] text-[13px]">(${dayPct}%)</span></div>
                 </div>
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
@@ -3885,22 +3885,25 @@ function renderGameDetail(container) {
                   const aName = getTeamMeta(r.away).name;
                   const grade = resolveOfficialReviewGrade(r);
                   const has3Stage = !!(r.conflictNote || r.tacticalAnalysis || r.nextGameNote);
-                  const officialLabel = grade.source === 'final' ? '최종 프리뷰 공식 픽' : '1차 기본 예상 참고 채점';
-                  const scoreLine = `${officialLabel} ${Number(grade.officialH).toFixed(grade.source === 'final' ? 0 : 1)}:${Number(grade.officialA).toFixed(grade.source === 'final' ? 0 : 1)} &nbsp;|&nbsp; <strong class="text-white whitespace-nowrap">실제 ${grade.actH}:${grade.actA}</strong>`;
-                  const baseRef = `1차 기본 예상 ${Number(r.predH || 0).toFixed(1)}:${Number(r.predA || 0).toFixed(1)}`;
+                  const hasFinal = grade.source === 'final';
+                  const baseErr = hasFinal ? Math.abs((Number(r.predH || 0) - Number(r.predA || 0)) - (grade.actH - grade.actA)) : Number(grade.err);
+                  const scoreRow = (label, score, dev, tone) => `<div class="grid grid-cols-[1fr_auto_68px] items-center gap-x-2"><span class="font-semibold whitespace-nowrap ${tone}">${label}</span><strong class="text-right text-white">${score}</strong><span class="text-right whitespace-nowrap text-[#9ca3af]">${dev}</span></div>`;
+                  const scoreRows = [
+                    scoreRow('1차 기본 예상', `${Number(r.predH || 0).toFixed(1)} : ${Number(r.predA || 0).toFixed(1)}`, `오차 ${baseErr.toFixed(1)}`, 'text-[#cbd5e1]'),
+                    scoreRow('최종 프리뷰', hasFinal ? `${grade.officialH} : ${grade.officialA}` : '기록 없음 · 1차 채점', hasFinal ? `오차 ${Number(grade.err).toFixed(1)}` : '-', 'text-[#ead5a3]'),
+                    scoreRow('실제 결과', `${grade.actH} : ${grade.actA}`, '확정', 'text-[#4ade80]')
+                  ].join('');
                   return `
                     <div data-rid="${r.id}" class="rev-item bg-[#141822] border border-white/[0.07] rounded-xl p-3 cursor-pointer">
                       <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                           <div class="text-[13px] font-extrabold text-white truncate">${hName} vs ${aName}</div>
-                          <div class="text-[11px] text-[#8e8e93] mt-0.5 tabular-nums">${scoreLine}</div>
-                          <div class="text-[10.5px] text-[#6b7280] mt-0.5 tabular-nums">${baseRef}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                          <span class="text-[10.5px] text-[#9ca3af] tabular-nums">오차 ${Number(grade.err).toFixed(1)}</span>
                           <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${grade.hit ? 'bg-[#30d158]/20 text-[#4ade80]' : 'bg-[#ef4444]/20 text-[#f87171]'}">${grade.hit ? '적중' : '미적중'}</span>
                         </div>
                       </div>
+                      <div class="mt-2 space-y-1 text-[11px] tabular-nums">${scoreRows}</div>
                       ${open ? (has3Stage ? `
                         <div class="mt-2.5 pt-2.5 border-t border-white/[0.07] space-y-2 text-[11.5px] text-[#d1d5db] leading-relaxed">
                           ${r.conflictNote ? `<div><span class="px-1.5 py-0.5 rounded bg-[#ef4444]/20 text-[#fca5a5] text-[10px] font-extrabold mr-1.5">① 예측 상충 인정</span>${koreanizeTeamText(r.conflictNote)}</div>` : ''}
