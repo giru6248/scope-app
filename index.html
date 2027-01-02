@@ -537,7 +537,7 @@
         <div class="space-y-2.5 text-[12px] text-[#d1d5db] leading-relaxed">
           <p><strong class="text-white">SCOPE · SPORTS DATA ENGINE</strong>은 팀 전력·일정 피로도·부상자 변수를 반영해 예상 스코어를 산출하는 리얼 블랙 스포츠 분석 엔진입니다.</p>
           <div class="bg-[#0b0d12] border border-[#1e222b] rounded-xl p-3 space-y-1.5 text-[11.5px]">
-            <div><span class="text-white font-bold">FREE (무료·광고):</span> 1차 프리뷰 하루 2경기 선택 열람 · 복기(당일분은 결과 등록 후 공개)</div>
+            <div><span class="text-white font-bold">FREE (무료·광고):</span> 1차 프리뷰 하루 2경기 선택 열람 · 복기(당일분은 마지막 경기 종료 2시간 후 공개)</div>
             <div><span class="text-[#4ade80] font-bold">BASIC (월 3,900원):</span> 광고 제거 · 1차 프리뷰 전 경기 무제한 열람</div>
             <div><span class="text-[#60a5fa] font-bold">PRO (월 7,900원):</span> 경기 상세(육각·스탯 비교·주전 결장 토글) · 팀 흐름 추세 밴드 &amp; 2라인 비교</div>
             <div><span class="text-[#ead5a3] font-bold">PREMIUM (월 12,900원):</span> 최종 프리뷰(2차 예상·우세 전환·쿼터별 2D 전개) · 30분 전 알림</div>
@@ -1348,7 +1348,7 @@
           screenTag: '복기 탭 (전 등급 공개)',
           focusLabel: '경기 터치 시 3단 복기 펼침',
           title: '복기 경기 & 최종 프리뷰 자동 채점 확인 (전 등급 공개)',
-          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개되며, 당일 경기 복기는 결과 등록 후 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 복기와 최종 프리뷰의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
+          desc: '복기 탭은 무료 회원을 포함한 전 등급에 공개되며, 당일 경기 복기는 당일 마지막 경기 종료 2시간 후 공개됩니다. 각 경기 카드를 터치하면 적중·오차 원인이 담긴 복기와 최종 프리뷰의 실제 채점 결과까지 투명하게 확인할 수 있습니다.',
           tip: '상단 ? 버튼이나 하단 [메뉴 → 튜토리얼 다시 보기]에서 언제든 이 가이드를 다시 볼 수 있습니다.'
         }
       ];
@@ -1709,6 +1709,7 @@
         }
 
         state.summary45d = summary || null;
+        state.reviewDate = null;
       }
 
       async function sbFetchWithTimeout(path, signal) {
@@ -1874,7 +1875,7 @@
         if (!forceSheetTest) try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
-          const [snaps, revs, sumArr, rosters, injuries, teamFlows, teamsData, rests] = await Promise.all([
+          const [snaps, revs, sumArr, rosters, injuries, teamFlows, teamsData, rests, results] = await Promise.all([
             sbFetchWithTimeout('prediction_snapshots?league=eq.NBA&select=league,game_date,tipoff_kst,home_team_code,away_team_code,matchup,home_proj_score,away_proj_score,proj_total,final_margin,predicted_winner,home_b2b,away_b2b,status_note,is_locked&order=game_date.desc,tipoff_kst.asc&limit=120', ctrl.signal),
             sbFetchOptional('game_reviews?select=*&order=game_date.desc&limit=200', ctrl.signal),
             sbFetchOptional('v_nba_review_45d_summary?league=eq.NBA&limit=1', ctrl.signal),
@@ -1882,12 +1883,22 @@
             sbFetchOptional('player_injuries?league_code=eq.NBA&select=*&limit=1000', ctrl.signal),
             sbFetchOptional('team_flow_snapshots?select=*&order=as_of_date.desc&limit=120', ctrl.signal),
             sbFetchOptional('teams?team_code=like.NBA_*&select=team_code,axis_1,axis_2,axis_3,axis_4,axis_5,axis_6,axis_scores,ft_pct,tov_pg,season_ft_pct,season_tov&limit=50', ctrl.signal),
-            sbFetchOptional('prediction_snapshots?league=eq.NBA&select=game_date,home_team_code,away_team_code,home_rest_days,away_rest_days&order=game_date.desc&limit=120', ctrl.signal)
+            sbFetchOptional('prediction_snapshots?league=eq.NBA&select=game_date,home_team_code,away_team_code,home_rest_days,away_rest_days&order=game_date.desc&limit=120', ctrl.signal),
+            sbFetchOptional('game_results?select=*&order=game_date.desc&limit=200', ctrl.signal)
           ]);
           clearTimeout(timer);
           const restKey = r => `${r.game_date}_${r.home_team_code}_${r.away_team_code}`;
           const restMap = new Map(rests.map(r => [restKey(r), r]));
           (snaps || []).forEach(s => Object.assign(s, restMap.get(restKey(s))));
+          const gameKey = o => `${String(o.game_date).slice(0, 10)}_${shortCode(o.home_team_code || o.home_team)}_${shortCode(o.away_team_code || o.away_team)}`;
+          results.forEach(x => {
+            const aH = x.actual_home_score ?? x.home_score, aA = x.actual_away_score ?? x.away_score, key = gameKey(x);
+            const i = revs.findIndex(r => gameKey(r) === key), old = revs[i], s = (snaps || []).find(v => gameKey(v) === key);
+            const pH = old?.pred_home_score ?? s?.home_proj_score, pA = old?.pred_away_score ?? s?.away_proj_score;
+            if ([aH, aA, pH, pA].some(v => v == null) || (x.league && String(x.league).toUpperCase() !== 'NBA') || (old && old.actual_home_score != null && old.actual_away_score != null)) return;
+            const row = { ...old, game_date: String(x.game_date).slice(0, 10), home_team_code: x.home_team_code || x.home_team, away_team_code: x.away_team_code || x.away_team, pred_home_score: pH, pred_away_score: pA, actual_home_score: aH, actual_away_score: aA, is_winner_hit: (Number(pH) >= Number(pA)) === (Number(aH) >= Number(aA)), mae: +Math.abs((pH - pA) - (aH - aA)).toFixed(1) };
+            if (old) revs[i] = row; else revs.push(row);
+          });
           const summary = (Array.isArray(sumArr) && sumArr[0]) ? sumArr[0] : null;
           if ((snaps && snaps.length) || (revs && revs.length)) {
             applyDataset(snaps, revs, summary, rosters, injuries, teamFlows, teamsData);
@@ -3695,8 +3706,7 @@ function renderGameDetail(container) {
       // =========================================================================
       function isReviewLocked(date) {
         const d = String(date || '').slice(0, 10);
-        const today = getKstTodayYmd();
-        return d > today;
+        return !(state.reviews || []).some(r => String(r.date).slice(0, 10) === d);
       }
 
       function findGradedFinalPreview(date, home, away) {
@@ -3791,6 +3801,7 @@ function renderGameDetail(container) {
               
               
 
+              ${!openRevs.length || state.games.some(g => g.date === getKstTodayYmd() && isReviewLocked(g.date)) ? '<div class="mb-3 text-center text-[12px] text-[#ead5a3]">당일 마지막 경기 종료 2시간 후 공개됩니다</div>' : ''}
               <div class="grid grid-cols-2 gap-2.5 mb-3.5">
                 <div class="bg-[#141822] border border-white/[0.06] rounded-xl p-3">
                   <div class="text-[10.5px] text-[#8e8e93]">승패 적중</div>
