@@ -399,7 +399,7 @@
           <div class="w-40 h-[1px] my-1.5" style="background: linear-gradient(90deg, transparent, rgba(212,175,98,0.88), transparent);"></div>
           <div class="ci-wordmark-sub text-[9px] uppercase leading-none text-[#b8a57a]">SPORTS DATA ENGINE</div>
           <p class="text-[13px] text-[#e5e7eb] mt-5 font-semibold leading-relaxed">
-            객관적인 데이터 분석으로<br>오늘의 기분 좋은 희망을 전합니다
+            스코프만의 데이터 분석으로<br>오늘의 기분 좋은 희망을 전합니다
           </p>
         </div>
 
@@ -2817,8 +2817,8 @@
           const gapRow = (p.final_home_score != null && p.final_away_score != null && shownBaseH > 0 && shownBaseA > 0) ? `
             <div class="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] font-bold text-slate-300 tabular-nums">
               <span class="text-[#ead5a3] whitespace-nowrap">${finalGap}점 차 예상</span>
-              <span class="whitespace-nowrap">1차 대비 ${pvEsc(homeShort)} ${signedPts(finalH - shownBaseH)}점</span>
-              <span class="whitespace-nowrap">${pvEsc(awayShort)} ${signedPts(finalA - shownBaseA)}점</span>
+              <span class="whitespace-nowrap">[1차 대비 ${pvEsc(homeShort)} ${signedPts(finalH - shownBaseH)}점]</span>
+              <span class="whitespace-nowrap">[${pvEsc(awayShort)} ${signedPts(finalA - shownBaseA)}점]</span>
             </div>` : '';
 
           const stage3H = p.final_locked_home_score ?? p.stage3_home_score;
@@ -2830,7 +2830,7 @@
               <div class="text-[12px] font-extrabold text-[#ead5a3]">최종 예상</div>
               ${hasStage3
                 ? `<div class="text-[22px] font-black text-white tabular-nums whitespace-nowrap">${Math.round(Number(stage3H))} : ${Math.round(Number(stage3A))}</div>`
-                : '<div class="text-[11.5px] text-slate-300 leading-relaxed break-keep">경기 시작 1시간 전 등재 예정 · 결장자 및 라인업에 따라 경기 시작 전까지 변동될 수 있습니다.</div>'}
+                : '<div class="text-[11.5px] text-slate-300 leading-relaxed break-keep">경기 시작 1시간 전 업데이트 예정 · 최종 라인업 반영후 예상 점수.</div>'}
             </div>`;
 
           const homeFinalFav = p.final_fav_team ? (pvCode(p.final_fav_team) === homeCode) : (finalH >= finalA);
