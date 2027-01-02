@@ -2281,6 +2281,23 @@
         return { ok: true, used: arr.length + 1, limit: lim };
       }
 
+      let scopeNewsHtml = '', scopeNewsAt = 0;
+      async function loadScopeNews() {
+        if (Date.now() - scopeNewsAt < 60000) return;
+        scopeNewsAt = Date.now();
+        const rows = await sbFetchOptional('scope_news_intel?league=eq.NBA&status=eq.ACTIVE&is_public=eq.true&claude_verified=eq.true&select=*&order=created_at.desc&limit=5');
+        const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const cat = v => ({ LATE_SCRATCH: '긴급결장', OUT: '긴급결장', MINUTES_LIMIT: '출전시간제한', MINUTES_RESTRICTION: '출전시간제한', LINEUP: '라인업', INJURY: '부상' }[String(v || '').toUpperCase()] || (/[가-힣]/.test(v) ? v : '속보'));
+        const kst = v => { const t = Date.parse(v); return Number.isFinite(t) ? new Date(t + 32400000).toISOString().slice(5, 16).replace('-', '.').replace('T', ' ') : ''; };
+        const items = rows.filter(n => n.title_ko || n.headline_ko).map(n => '<details class="bg-black/40 rounded-xl border border-white/[0.07] px-2.5 py-2"><summary class="list-none [&::-webkit-details-marker]:hidden flex items-center gap-1.5 cursor-pointer">'
+          + '<span class="shrink-0 px-1.5 rounded text-[9px] font-extrabold bg-[#d4af37]/20 text-[#ead5a3]">' + esc(cat(n.category)) + '</span><span class="shrink-0 px-1.5 rounded text-[9px] font-extrabold bg-white/10 text-[#e5e7eb]">' + (/^(확정|CONFIRMED|OFFICIAL)$/i.test(n.reliability || '') ? '확정' : '현장') + '</span>'
+          + '<span class="flex-1 min-w-0 truncate text-[12px] font-bold text-white">' + esc(n.title_ko || n.headline_ko) + '</span><span class="shrink-0 text-[10px] text-[#9ca3af] tabular-nums">' + kst(n.published_at || n.created_at) + '</span></summary>'
+          + (n.summary_ko ? '<div class="line-clamp-2 mt-1.5 pt-1.5 border-t border-white/10 text-[11.5px] text-[#d1d5db]">' + esc(n.summary_ko) + '</div>' : '') + '</details>').join('');
+        scopeNewsHtml = items ? '<div class="metallic-card rounded-2xl p-3 space-y-1.5"><div class="text-[12.5px] font-extrabold ci-text-silverGold">SCOPE 현장 속보</div>' + items + '</div>' : '';
+        const slot = document.getElementById('scope-news-slot');
+        if (slot) { slot.innerHTML = scopeNewsHtml; slot.hidden = !scopeNewsHtml; }
+      }
+
       function renderGamesList(container) {
         const curDate = state.dates[state.dateIdx] || state.dates[state.dates.length - 1];
         let dayGames = state.games.filter(g => !curDate || g.date === curDate.key);
@@ -2301,6 +2318,7 @@
 
         container.innerHTML = `
           <div class="animate-view space-y-3">
+            <div id="scope-news-slot" ${scopeNewsHtml ? '' : 'hidden'}>${scopeNewsHtml}</div>
             <!-- Date Bar (어제 / 오늘 2일 고정) -->
             <div class="flex items-center justify-between bg-[#0d0f14] border border-white/[0.08] rounded-2xl px-3 py-2.5">
               <button id="date-prev-btn" type="button" class="w-7 h-7 rounded-lg bg-white/5 text-[#d1d5db] hover:text-white flex items-center justify-center cursor-pointer ${state.dateIdx === 0 ? 'opacity-30' : ''}">&lsaquo;</button>
@@ -2421,6 +2439,7 @@
               </div>` : ''}
           </div>`;
 
+        loadScopeNews();
         document.getElementById('date-prev-btn').onclick = () => { state.dateIdx = Math.max(0, state.dateIdx - 1); renderCurrentView(); };
         document.getElementById('date-next-btn').onclick = () => { state.dateIdx = Math.min(state.dates.length - 1, state.dateIdx + 1); renderCurrentView(); };
         document.getElementById('toggle-fav-only-btn').onclick = () => { state.onlyFavorites = !state.onlyFavorites; renderCurrentView(); };
