@@ -311,6 +311,15 @@
       </div>
     </header>
 
+    <div id="soft-maintenance-banner" class="hidden bg-[#1e1b10] border-b border-[#d4af37]/30 px-2 py-1.5 text-center text-[#ead5a3] font-semibold whitespace-nowrap" style="font-size:clamp(9.5px,2.7vw,11px); letter-spacing:-0.03em;">정기 데이터 검수 중 (매일 23:30~23:50) · 기존 화면은 정상 열람 가능합니다</div>
+    <div id="hard-maintenance-overlay" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-5">
+      <div class="metallic-card w-full max-w-[345px] rounded-3xl p-6 text-center">
+        <div class="ci-wordmark-main ci-text-silverGold text-[20px] mb-3">SCOPE</div>
+        <div class="text-[16px] font-black text-white mb-1.5">시스템 정기 점검 중입니다</div>
+        <div class="text-[12px] text-[#d5dde8]">잠시 후 다시 이용해 주세요</div>
+      </div>
+    </div>
+
     <!-- Emergency Read-Only Mode Banner (Shown automatically only during server fallback) -->
     <div id="emergency-banner" class="hidden bg-[#1e1b10] border-b border-[#d4af37]/40 px-4 py-2 text-[11px] text-[#ead5a3] flex items-center justify-between gap-2">
       <span id="emergency-banner-text" class="font-semibold">비상 읽기 전용 모드 가동 중 · 저장된 최신 예측 스냅샷을 표시합니다.</span>
@@ -4522,6 +4531,25 @@ function renderGameDetail(container) {
         renderCurrentView();
         loadDataWithEmergencyRecovery(false);
       }
+
+      let maintenanceMode = '';
+      async function checkMaintenanceMode() {
+        const apply = () => {
+          const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+          const inWindow = kst.getUTCHours() === 23 && kst.getUTCMinutes() >= 30 && kst.getUTCMinutes() <= 50;
+          const hard = maintenanceMode === 'hard';
+          document.getElementById('hard-maintenance-overlay').classList.toggle('hidden', !hard);
+          document.getElementById('soft-maintenance-banner').classList.toggle('hidden', hard || !(inWindow || maintenanceMode === 'soft'));
+        };
+        apply();
+        try {
+          const rows = await sbFetchWithTimeout('app_config?key=eq.maintenance_mode&select=value&limit=1');
+          maintenanceMode = String((rows[0] && rows[0].value) || '').toLowerCase();
+          apply();
+        } catch (e) {}
+      }
+      checkMaintenanceMode();
+      setInterval(checkMaintenanceMode, 30000);
 
       if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', initApp);
